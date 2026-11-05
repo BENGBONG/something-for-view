@@ -9,7 +9,7 @@
   const ids = new Set(['maple','bright','harbor','cedar','lumen','quick']);
   const fields = ['term','apr','rate','monthly','total','fee','feeAmt'];
   const owner = name => String(name || '').normalize('NFKC').trim().toLowerCase();
-  const key = name => 'credy_v4_products:' + encodeURIComponent(owner(name));
+  const key = name => 'credy_v5_mvp_products:' + encodeURIComponent(owner(name));
   function clean(value){
     if (!value || value.version !== 1 || typeof value.id !== 'string' || value.id.length > 100) return null;
     if (!Number.isFinite(value.createdAt) || value.createdAt <= 0 || value.createdAt > now()+60000 || !Number.isFinite(value.expiresAt) || value.expiresAt <= value.createdAt || value.expiresAt > value.createdAt+TTL) return null;

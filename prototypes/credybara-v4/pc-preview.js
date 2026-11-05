@@ -1,10 +1,10 @@
 (() => {
-  const WIDTH = 1600, HEIGHT = 1000;
+  const WIDTH = 1600, HEIGHT = 1000, BUILD = 'v5-bb7f445567f9';
   const stage = document.querySelector('.desktop-stage');
   const frame = document.getElementById('desktopApp');
   const base = new URL('./', location.href);
   const appBase = new URL('app/', base);
-  const pages = new Set(['index.html','flow.html','lender.html','motion-review.html','walkthrough.html']);
+  const pages = new Set(['index.html','flow.html','lender.html','config.html','walkthrough.html']);
   const entry = pages.has(frame.dataset.page) ? frame.dataset.page : 'index.html';
   function fit(){
     const gap = innerWidth <= 600 ? 12 : 24;
@@ -15,7 +15,7 @@
   }
   function appURL(page){
     const url = new URL(page,appBase);
-    url.search = location.search; url.hash = location.hash;
+    url.search = location.search; url.hash = location.hash; url.searchParams.set('_build',BUILD);
     return url;
   }
   function syncRoute(){
@@ -33,6 +33,21 @@
   }
   frame.addEventListener('load',()=>{
     syncRoute();
+    try {
+      frame.contentDocument.addEventListener('click',event=>{
+        const anchor=event.target.closest('a[href]');
+        if(!anchor)return;
+        const inner=new URL(anchor.href,frame.contentWindow.location.href);
+        if(inner.origin!==location.origin||!inner.pathname.startsWith(appBase.pathname))return;
+        const file=inner.pathname.slice(appBase.pathname.length)||'index.html';
+        if(!pages.has(file))return;
+        inner.searchParams.set('_build',BUILD);
+        if(anchor.target==='_blank'){
+          const outer=new URL(file==='index.html'?'./':file,base);
+          outer.search=inner.search;outer.hash=inner.hash;anchor.href=outer.href;
+        }else anchor.href=inner.href;
+      },true);
+    } catch {}
     try {
       frame.contentWindow.addEventListener('hashchange',syncRoute);
       frame.contentWindow.addEventListener('popstate',syncRoute);

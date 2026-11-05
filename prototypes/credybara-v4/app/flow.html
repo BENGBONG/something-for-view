@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Credybara · Find my options</title>
+<title>Credybara · V5-MVP · Find my options</title>
 <meta name="description" content="Compare personal loan options and check your estimated rates with Bara.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link href="flow.css" rel="stylesheet">
-<link href="site.css" rel="stylesheet">
-<script src="flow.js" defer></script>
-<script src="saved-products.js" defer></script>
-<script src="account.js" defer></script>
+<link href="flow.css?_build=v5-bb7f445567f9" rel="stylesheet">
+<link href="site.css?_build=v5-bb7f445567f9" rel="stylesheet">
+<script src="mvp-config.js?_build=v5-bb7f445567f9" defer></script>
+<script src="mvp-engine.js?_build=v5-bb7f445567f9" defer></script>
+<script src="mvp-client.js?_build=v5-bb7f445567f9" defer></script>
+<script src="cards.js?_build=v5-bb7f445567f9" defer></script>
+<script src="flow.js?_build=v5-bb7f445567f9" defer></script>
+<script src="saved-products.js?_build=v5-bb7f445567f9" defer></script>
+<script src="account.js?_build=v5-bb7f445567f9" defer></script>
+<link href="mvp.css?_build=v5-bb7f445567f9" rel="stylesheet">
 </head>
 <body class="loan-flow">
 
@@ -40,7 +45,7 @@
     <nav aria-label="Main"><a href="#side" data-es="Cómo funciona">How it works</a><a href="#disclosures" data-es="Tasas y divulgaciones">Rates &amp; disclosures</a><a href="#adv" data-es="Divulgación de anunciantes">Advertiser disclosure</a></nav>
     <div class="top-right">
       <div class="account-nav flow-account-actions" data-account-nav></div>
-      <span class="lang" aria-label="Language"><a href="#" data-lang="en">EN</a><a href="#" data-lang="es">ES</a></span>
+      <span hidden class="lang" aria-label="Language"><a href="#" data-lang="en">EN</a><a href="#" data-lang="es">ES</a></span>
     </div>
   </div>
 </header>
@@ -48,7 +53,7 @@
 <main class="wrap">
   <section class="intro" aria-labelledby="h1">
     <h1 id="h1" data-es="¿Necesitas un préstamo? <em>Empieza aquí.</em>">Need a loan? <em>Start here.</em></h1>
-    <p class="sub" data-es="Dile a Bara para qué es. Compara opciones de préstamos personales y revisa tus ofertas precalificadas, todo en un solo lugar.">Tell Bara what it's for. Compare personal loan options side by side, then check your pre-qualified offers in one place.</p>
+    <p class="sub" data-es="Dile a Bara para qué es. Compara opciones de préstamos personales y revisa tus ofertas precalificadas, todo en un solo lugar.">Choose your loan purpose, compare estimated terms and check available options step by step.</p>
     <ul class="trust">
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-es="Compara sin SSN">No SSN to compare</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg><span data-es="Puedes empezar sin cuenta">No account needed to start</span></li>
@@ -65,9 +70,10 @@
       <button class="guide-btn" id="guideBtn" type="button" aria-label="Show me how it works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span class="gl">Guide</span></button>
       <button class="restart" id="restart" type="button">Start over</button>
     </div>
+    <div class="mock-banner">Test products · No credit check, real application or funding</div>
     <div class="chat" id="chat" tabindex="0" aria-label="Conversation with Bara" aria-live="polite">
       <div class="msg"><svg class="av" aria-hidden="true"><use href="#bara"/></svg>
-        <div class="bubble" id="hello" data-es="Hola, soy Bara. <b>¿Para qué necesitas el préstamo?</b> Toca una opción para empezar; puedes cambiar el monto después.">Hi, I'm Bara. <b>What do you need the loan for?</b> Tap one to start. You can change the amount later.</div>
+        <div class="bubble" id="hello" data-es="Hola, soy Bara. <b>¿Para qué necesitas el préstamo?</b> Toca una opción para empezar; puedes cambiar el monto después."><b>What do you need the loan for?</b> Choose a card to start. You can adjust the amount next.</div>
       </div>
       <div class="block" id="tplBlock">
         <div class="tpl-grid" id="tplGrid"></div>
@@ -75,40 +81,11 @@
     </div>
     <div class="conversation-composer">
         <section id="finalProductsDock" class="final-products-dock" aria-label="Your available products" hidden></section>
-        <div id="pendingChoice" class="pending-choice" hidden>
-          <button id="pendingToggle" class="pending-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="pendingPopover"><span class="pending-icon">↗</span><span><b id="pendingTitle"></b><small id="pendingSummary"></small></span><span class="pending-chevron" aria-hidden="true">Open</span></button>
-        </div>
         <div id="composerActions"></div>
-        <form class="free" id="freeForm" autocomplete="off">
-          <label class="sr" for="freeInput">Message Bara</label>
-          <textarea id="freeInput" rows="2" placeholder="Or type it: “$1,500 for a car repair”" maxlength="500"></textarea>
-          <button type="submit" id="freeBtn" disabled>Go</button>
-        </form>
-        <p class="hint" data-es="Pregunta a Bara o responde aquí. No incluyas datos sensibles como tu SSN.">Ask Bara or reply here. Please don't include sensitive details like your SSN.</p>
+        <p class="hint">Choose a card to continue. You can review your answers before sending.</p>
     </div>
   </section>
 </main>
-
-<dialog id="pendingPopover" class="choice-dialog" aria-labelledby="pendingHeading">
-  <div class="choice-dialog-head"><div><span class="choice-kicker">Estimates, not final offers</span><h2 id="pendingHeading"></h2><p id="choiceDescription"></p></div><button id="pendingClose" type="button" aria-label="Close choices">×</button></div>
-  <div id="pendingContent" class="pending-content"></div>
-  <div class="choice-dialog-footer"><span id="choiceSelection" aria-live="polite"></span><button id="choiceSelectAll" type="button"></button><div class="choice-dialog-buttons"><button id="choiceDone" type="button">Back to conversation</button><button id="choiceContinue" class="btn primary" type="button">Check real options</button></div></div>
-</dialog>
-
-<div class="tour-ring" id="tourRing" aria-hidden="true"><span class="tour-badge" id="tourBadge">1</span></div>
-<div class="tour-tip" id="tourTip" role="dialog" aria-live="polite" aria-label="Guide"></div>
-<div class="tour-dim" id="tourDim" aria-hidden="true"></div>
-<div class="welcome" id="welcome" role="dialog" aria-labelledby="wTitle">
-  <svg aria-hidden="true"><use href="#bara"/></svg>
-  <div>
-    <h4 id="wTitle" data-es="¿Nuevo en Credybara?">New to Credybara?</h4>
-    <p data-es="Bara te muestra cómo funciona en unos 30 segundos.">A 30-second tour of how this works.</p>
-    <div class="wb"><button class="btn primary" type="button" id="wYes" data-es="Muéstrame">Show me around</button><button class="btn ghost" type="button" id="wNo" data-es="No, gracias">No thanks</button></div>
-  </div>
-  <button class="x" type="button" id="wX" aria-label="Close">×</button>
-</div>
-<div class="tour-pill" id="tourPill"><svg aria-hidden="true"><use href="#bara"/></svg><span id="tourPillTxt"></span><button type="button" id="tourPillSkip">End guide</button></div>
-
 
 <footer class="disc" id="disclosures">
   <div class="disc-in">
@@ -127,7 +104,7 @@
     </div>
     <div id="adv" style="grid-column:1/-1">
       <h3>Advertiser disclosure</h3>
-      <p>Credybara is a free service supported by compensation from lenders in our network. Compensation may influence which offers appear and the order they appear in. Our “Best overall” ranking uses total cost, monthly payment, payoff speed and credit fit, but we don't show every lender or every loan available in the market.</p>
+      <p>Credybara is a free service supported by compensation from lenders in our network. Compensation may influence which offers appear and the order they appear in. Comparison order follows your selected cost, monthly payment, payoff speed or credit preference. Provider routing priority is configured separately. We do not show every loan in the market.</p>
     </div>
     <div class="privacy" style="grid-column:1/-1">
       <a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Licenses &amp; disclosures</a>

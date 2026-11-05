@@ -2,7 +2,7 @@
   const frame = document.getElementById('walkthroughFrame');
   const progress = [...document.querySelectorAll('[data-scene-step]')];
   let previewVisible = true;
-  const captions = ['Describe it in your own words', 'Bara picks up the details', 'Confirm only what’s needed', 'Compare your options'];
+  const captions = ['Choose a loan purpose', 'Pick your priority', 'Select your credit range', 'Compare your options'];
   window.addEventListener('message', event => {
     if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
     const {type, step, duration, elapsed} = event.data || {};

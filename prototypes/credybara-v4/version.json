@@ -1,0 +1,10 @@
+{
+  "version": "V5-MVP",
+  "build": "v5-bb7f445567f9",
+  "source_sha256": "bb7f445567f9453392d8d5b35933227d07a2e452dbaf6b1fdc92f482b3c195f1",
+  "runtime": "static-mock",
+  "canvas": [
+    1600,
+    1000
+  ]
+}

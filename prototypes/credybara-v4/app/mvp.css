@@ -1,0 +1,71 @@
+/* V5-MVP overrides. Values follow the Credybara design system (tokens + Field / Button / ActionBar / ComparisonTable / Notice / LeaveNotice). */
+.mock-banner{padding:8px 16px;background:var(--honey-soft,#FBF0CF);color:var(--honey-ink,#5B4210);font-size:12px;line-height:18px;font-weight:700;border-bottom:1px solid var(--line)}
+:root{--honey-soft:#FBF0CF;--honey-ink:#5B4210;--peach-soft:#FCE6D8;--warning-ink:#7A3B16}
+
+/* Field — 16px controls, 1px line border, radius-sm, 13px ink-2 help, 13px err message replacing help position */
+.field-error{display:block;color:var(--err);font-size:13px;line-height:1.5;margin:0}
+.field-error:empty{display:none}
+.field input[aria-invalid=true],.field select[aria-invalid=true]{border-color:var(--err)}
+.field select{width:100%;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;background:var(--paper);color:var(--ink);font:400 16px/24px 'Plus Jakarta Sans',system-ui,sans-serif}
+.field select:focus{outline:none;border-color:var(--green-2);box-shadow:0 0 0 3px var(--mint)}
+.field .help,.form .help{font-size:13px;line-height:1.5;color:var(--ink-2);margin:0}
+.form>.help{margin-top:8px}
+.field:has(.field-error:not(:empty)) .help{display:none}
+.mvp-details .field input{min-width:0}.row2>*{min-width:0}
+.row2{column-gap:12px}
+
+/* Panel heading */
+.form h3{font-size:17px;line-height:25.5px;font-weight:700;color:var(--green-ink)}
+.mvp-details>h3{margin:8px 0 12px}.mvp-details>.edit{float:right}
+
+/* Button — ghost = paper + line border; disabled .4 (ActionBar apply keeps .45 from flow.css) */
+.btn.ghost{background:var(--paper);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--line-green)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.applybar .btn:disabled{opacity:.45}
+.block button:disabled{cursor:default}
+
+/* Consent — checkbox and copy on one line, policy links read as inline links */
+.consent>span{flex:1;min-width:0}
+.consent .edit{display:inline;padding:0;font:inherit;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:2px;vertical-align:baseline}
+
+/* Review & empty states */
+.review-grid{display:grid;grid-template-columns:95px 1fr;gap:10px;font-size:13px}.review-grid dt{color:var(--ink-2)}.review-grid dd{margin:0}
+.empty-card h3{margin:10px 0}.empty-icon svg{width:28px;height:28px;color:var(--green-2)}.empty-card p{font-size:13px;line-height:1.7}.empty-card .form-foot{flex-wrap:wrap}
+.empty-card .alternatives{margin:0 0 12px;padding:10px 12px;border-radius:var(--r-sm);background:var(--honey-soft);color:var(--honey-ink);font-size:13px;line-height:1.55}
+.connection-card{border:1px solid var(--line);padding:18px;border-radius:var(--r-md);margin:12px 0}
+
+/* LeaveNotice — mint-tint, 1px dashed green-2, radius-md; dashed border only used for leaving Credybara */
+.leave{border:1px dashed var(--green-2);border-radius:var(--r-md);background:var(--mint-tint);padding:12px 14px;font-size:14px;line-height:1.5;color:var(--ink)}
+.leave b{color:var(--green-ink)}
+.leave p{margin:4px 0 8px;font-size:12px;color:var(--ink-2)}
+.leave .form-foot{margin-top:10px}
+.hopbar{height:6px;border-radius:var(--r-xs);background:var(--mint);overflow:hidden}
+.hopbar span{display:block;height:100%;width:0;background:var(--green-2);animation:none}
+/* StatusBadge — dot + text, neutral for pending */
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.leave.going .hopbar span{animation:hop 1.2s ease forwards}
+@keyframes hop{to{width:100%}}
+
+/* Layout */
+.conversation-composer{padding-bottom:8px}.conversation-composer:has(#composerActions:empty){padding:4px 16px}.conversation-composer .hint{margin:6px 0}
+.chat .form-foot{gap:8px}.block .form{max-width:100%}.tpl-grid .tpl:last-child:nth-child(odd){grid-column:1/-1}
+.mock-banner+.chat{flex:1;min-height:0}.panel .cmp{min-width:0}.panel .cmp.go .cv{opacity:1}
+.srow{flex-wrap:wrap}.srow>.btn{margin-left:auto}.srow .nm{min-width:100px}
+.cmp-top .adv{flex-basis:100%;margin:2px 0 0}
+/* Cap column width so one or two options don't stretch across the panel; 3+ columns stay equal width */
+.chat .cmp-grid{grid-template-columns:136px repeat(var(--n),minmax(0,220px))}
+@media(max-width:640px){.chat .cmp-grid{grid-template-columns:repeat(var(--n),minmax(0,220px))}}
+.results [data-expiry]{font-size:12px;color:var(--ink-2);line-height:1.7}
+.past-comparison{border:1px solid var(--line);border-radius:var(--r-md);padding:12px;font-size:12px;color:var(--ink-2)}.past-comparison>summary{cursor:pointer;font-weight:700}.past-comparison[open]>.results{margin-top:12px}
+.chat .applybar{position:static;inset:auto;margin:12px 0;box-shadow:none}.chat .results>.cmp-learn{margin-bottom:12px}
+
+/* Small text uses ink-2 (ink-3 is below 4.5:1 at small sizes) */
+.hint,.fine,.steps,.restart,.panel-head .who small,.opt .h,.opt .k,.side p,.side li.todo,.adv summary,.pending-toggle small,.final-product-copy small,.final-dock-meta,.bar-row .nm small,.chart .cap,.preview-bottom,.srow .nm small{color:var(--ink-2)}
+.final-product-copy small,.final-dock-meta{font-size:12px}
+
+@media(min-width:1024px){body.loan-flow .wrap>.intro{min-height:810px}body.loan-flow .wrap>.panel{height:880px;display:flex;flex-direction:column;overflow:hidden}body.loan-flow .chat{overflow:auto;overscroll-behavior:contain}body.loan-flow .conversation-composer{flex:none}body.loan-flow .panel-head{flex:none}}
+/* ≤640 the ComparisonTable puts row labels on their own cream row and keeps all columns side by side (flow.css); no horizontal scrolling */
+@media(max-width:600px){.row2{grid-template-columns:1fr}.chat .results{overflow:hidden}.panel .srow .badge{margin-left:auto}.review-grid{grid-template-columns:80px 1fr}}
+@media(max-width:640px){.chat .cmp-grid>.cmp-h,.chat .cmp-grid>.cmp-c,.chat .cmp-grid>.cmp-f{padding-left:6px;padding-right:6px}.chat .cmp-h .box{width:22px;height:22px}}

@@ -1,5 +1,5 @@
 (() => {
-  const SESSION = 'credy_v4_account', DRAFT = 'credy_v4_loan_preferences';
+  const SESSION = 'credy_v5_mvp_account', DRAFT = 'credy_v5_mvp_loan_preferences';
   const products = window.CredybaraSavedProducts;
   const encode = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function read(key) { try { return JSON.parse(sessionStorage.getItem(key) || 'null'); } catch { return null; } }
