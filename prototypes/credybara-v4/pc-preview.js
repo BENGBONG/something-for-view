@@ -1,5 +1,5 @@
 (() => {
-  const WIDTH = 1600, HEIGHT = 1000, BUILD = 'v5-6a4755a0d46f';
+  const WIDTH = 1600, HEIGHT = 1000, BUILD = 'v5-bcefe36aec52';
   const stage = document.querySelector('.desktop-stage');
   const frame = document.getElementById('desktopApp');
   const base = new URL('./', location.href);
