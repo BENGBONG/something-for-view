@@ -1,1 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Test provider · Credybara V5-MVP</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="site.css?_build=v5-bb7f445567f9" rel="stylesheet"><style>main{max-width:600px;margin:60px auto;padding:24px}h1{color:var(--green-ink);letter-spacing:-.025em}h2{font-size:17px;line-height:25.5px;color:var(--green-ink)}p{color:var(--ink-2)}.test-note{padding:12px 14px;background:#FBF0CF;color:#5B4210;border-radius:var(--r-sm);font-size:14px;line-height:1.55}button{margin-top:18px}nav{display:flex;gap:16px;flex-wrap:wrap;margin:22px 0}</style><script src="mvp-config.js?_build=v5-bb7f445567f9" defer></script><script defer src="lender-mock.js?_build=v5-bb7f445567f9"></script></head><body><main><a class="site-brand" href="index.html?_build=v5-bb7f445567f9"><img src="bara.svg?_build=v5-bb7f445567f9" width="36" height="36" alt="">Credybara · Test provider</a><h1 id="provider">Continue your test journey</h1><p class="test-note">This is a simulated provider. No credit check, real application, signature or payment will occur.</p><section id="providerStep"><h2>Request received</h2><p>The mock provider has received your request. Confirm below to finish the handoff test.</p><button class="site-btn primary" type="button" id="complete">Complete test handoff</button></section><nav><a class="site-btn secondary" href="flow.html?_build=v5-bb7f445567f9">Start a new search</a><button class="site-text-btn" type="button" onclick="window.close()">Close this tab</button></nav><p>You can return to your original Credybara tab to continue with other selected providers.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal loan application (test)</title>
+<meta name="description" content="Test provider website for the Credybara V5-MVP prototype. Fictional lender.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="lender.css?_build=v5-6a4755a0d46f" rel="stylesheet">
+<script src="mvp-config.js?_build=v5-6a4755a0d46f" defer></script>
+<script src="lender.js?_build=v5-6a4755a0d46f" defer></script>
+</head>
+<body>
+<div class="demo-bar"><b>Test provider</b> · Credybara V5-MVP prototype. Fictional lender — no credit check, application, signature or money movement happens here.<span id="sourceNote"></span> <a href="flow.html?_build=v5-6a4755a0d46f">Back to Credybara</a></div>
+<header class="lh"><div class="in">
+  <span class="logo"><span class="mk" id="logoMk">L</span><span><span id="logoName">Lender</span><small id="logoTag">Personal loans</small></span></span>
+  <div class="help">Questions?<b>(800) 555-0199</b></div>
+</div></header>
+<nav class="stepper" id="stepper" aria-label="Application progress"></nav>
+<main class="wrap">
+  <section id="view" aria-live="polite"></section>
+  <aside class="sum" id="sum"></aside>
+</main>
+<footer class="lf">
+  <p id="legal1"></p>
+  <p>Checking your rate uses a soft credit inquiry, which doesn’t affect your credit score. If you continue and submit an application, the lender requests your full credit report, which is a hard inquiry and may affect your score.</p>
+  <p>Test NMLS ID 0000000. Loans are subject to credit approval and are not available in all states. Fictional lender — for demonstration only.</p>
+</footer>
+</body>
+</html>

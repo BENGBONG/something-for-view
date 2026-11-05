@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V5-MVP 召回邮件预览</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="site.css?_build=v5-6a4755a0d46f" rel="stylesheet">
+<style>
+main{max-width:1240px;margin:24px auto;padding:0 24px}h1{font-size:28px;color:var(--green-ink);margin:0 0 6px}p{line-height:1.6;color:var(--ink-2)}
+.note{background:#FBF0CF;color:#5B4210;padding:12px 14px;border-radius:10px;font-size:13px}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start;margin-top:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font-size:16px;margin:0 0 10px;color:var(--green-ink)}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 4px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{color:var(--ink-2);font-weight:600}
+.meta{font-size:13px;line-height:1.7;margin-bottom:10px}.meta b{display:inline-block;width:72px;color:var(--ink-2);font-weight:600}
+iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:14px;background:#FBF7EF}
+pre{white-space:pre-wrap;font-size:12px;background:var(--cream);padding:12px;border-radius:10px;max-height:260px;overflow:auto}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}.tabs button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+<script src="recall-engine.js?_build=v5-6a4755a0d46f" defer></script><script src="email-preview.js?_build=v5-6a4755a0d46f" defer></script></head>
+<body><main>
+<h1>召回邮件预览（内部）</h1>
+<p>读取服务端配置 <code>recall-config.json</code>，用 <code>recall-engine.js</code> 计算发送时间并渲染邮件。修改配置文件后刷新本页即可查看效果。需通过 <code>node mock-server.cjs</code> 打开。</p>
+<p class="note">邮箱地址、公司地址、域名为占位；正式发送前需法务确认退订与营销同意口径。本页不发送任何邮件。</p>
+<div class="grid">
+  <section>
+    <div class="card"><h2>模拟用户</h2>
+      <label for="stage">停留阶段（furthest_stage）</label><select id="stage"></select>
+      <label for="first">名字</label><input id="first" value="Alex">
+      <label for="last">最后活跃时间（用户本地，America/Chicago）</label><input id="last" type="datetime-local" value="2026-11-03T14:00">
+      <label for="step">预览第几封</label><select id="step"></select>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>发送计划（用户不再回来时）</h2><table><thead><tr><th>#</th><th>本地时间</th><th>模板</th></tr></thead><tbody id="plan"></tbody></table><p id="planEnd" style="font-size:12px;margin:8px 0 0"></p></div>
+    <div class="card" style="margin-top:16px"><h2>受众与频率</h2><div id="rules" style="font-size:13px;line-height:1.7"></div></div>
+  </section>
+  <section>
+    <div class="card"><div class="meta" id="meta"></div>
+      <div class="tabs"><button type="button" data-v="html" aria-pressed="true">HTML</button><button type="button" data-v="text" aria-pressed="false">纯文本</button></div>
+      <iframe id="html" title="邮件 HTML 预览"></iframe><pre id="text" hidden></pre></div>
+  </section>
+</div>
+<p id="err" class="note" hidden></p>
+</main></body></html>

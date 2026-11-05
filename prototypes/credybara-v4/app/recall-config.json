@@ -1,0 +1,102 @@
+{
+  "version": "recall-v1",
+  "enabled": true,
+  "_note": "Server-side email recall (断点召回 · 邮件). Edit this file to change audience, frequency and content. Placeholders in {braces} are filled at send time. support_email / company_address / domain are placeholders until confirmed.",
+
+  "sender": {
+    "from_name": "Bara at Credybara",
+    "from_email": "hello@credybara.example",
+    "reply_to": "support@credybara.example"
+  },
+  "links": {
+    "base_url": "https://credybara.example",
+    "resume_path": "/flow.html?restore=1",
+    "unsubscribe_path": "/email/unsubscribe?token={unsubscribe_token}",
+    "preferences_path": "/email/preferences?token={unsubscribe_token}",
+    "utm": "utm_source=email&utm_medium=recall&utm_campaign={template_id}&utm_content=step{step_number}"
+  },
+  "support_email": "support@credybara.example",
+  "company_address": "Credybara, [mailing address to be added]",
+
+  "audience": {
+    "require_account": true,
+    "require_verified_email": true,
+    "require_marketing_consent": false,
+    "excluded_states": ["NY", "VT", "WV"],
+    "exclude_if": ["application_submitted", "unsubscribed", "email_bounced", "spam_complaint", "account_closed", "data_mode_mock"],
+    "_note": "require_marketing_consent=false relies on CAN-SPAM opt-out; set to true if legal requires opt-in at sign-up."
+  },
+
+  "segments": [
+    {"id": "logged_in_no_start", "label": "Logged in, flow not started", "stages": ["none"], "template": "start_reminder"},
+    {"id": "needs_in_progress", "label": "Started choosing needs", "stages": ["purpose", "amount", "priority", "credit", "example_compare"], "template": "continue_reminder"},
+    {"id": "details_in_progress", "label": "Started details or permission", "stages": ["details", "review_consent"], "template": "finish_details"},
+    {"id": "options_not_sent", "label": "Has estimated options, not sent", "stages": ["prequalified", "apply_confirm"], "template": "options_ready"}
+  ],
+
+  "schedule": {
+    "evaluate_every_minutes": 15,
+    "anchor": "last_activity_at",
+    "steps": [
+      {"day_offset": 0, "send_at": "19:00", "min_delay_minutes": 120},
+      {"day_offset": 1, "send_at": "10:00"},
+      {"day_offset": 3, "send_at": "10:00"},
+      {"day_offset": 7, "send_at": "10:00"}
+    ],
+    "send_window": {"start": "09:00", "end": "20:00"},
+    "default_timezone": "America/Chicago",
+    "min_gap_hours": 12,
+    "max_per_week": 4,
+    "restart_on_new_activity": true,
+    "stop_after_days": 8
+  },
+
+  "templates": {
+    "start_reminder": {
+      "subjects": ["Your Credybara account is ready", "Compare loan options in a few minutes", "Still looking for a personal loan?", "We’ll stop reminding you soon"],
+      "preheader": "Tell Bara what you need and compare estimated terms — no SSN to compare.",
+      "heading": "Hi {first_name}, ready when you are",
+      "body": [
+        "You created a Credybara account but haven’t started comparing yet.",
+        "It takes a few minutes: choose what the loan is for, pick what matters most, and compare example terms side by side. Comparing doesn’t affect your credit score."
+      ],
+      "cta_label": "Start comparing"
+    },
+    "continue_reminder": {
+      "subjects": ["Pick up where you left off, {first_name}", "Your loan comparison is saved", "A few steps left to see your options", "Last reminder: your comparison is waiting"],
+      "preheader": "You stopped at {stage_label}. Your answers are saved.",
+      "heading": "Pick up where you left off",
+      "body": [
+        "You stopped at {stage_label}. Your answers are saved, so you can continue from there.",
+        "Next, compare example terms and choose which options you’d like to check. Comparing doesn’t affect your credit score."
+      ],
+      "cta_label": "Continue"
+    },
+    "finish_details": {
+      "subjects": ["You’re one step from checking your options", "Finish your details to see your options", "Your details are almost done", "Last reminder: finish checking your options"],
+      "preheader": "Nothing is sent to providers until you confirm.",
+      "heading": "You’re almost there, {first_name}",
+      "body": [
+        "You started your details but haven’t checked your options yet.",
+        "Finish the remaining fields and review your permission. Nothing is sent to providers until you confirm, and checking your options doesn’t guarantee approval."
+      ],
+      "cta_label": "Finish my details"
+    },
+    "options_ready": {
+      "subjects": ["Your estimated options are waiting", "Choose a provider to continue", "Your estimates may expire soon", "Last reminder: your estimates expire soon"],
+      "preheader": "Choose which providers you want to continue with.",
+      "heading": "Your estimated options are waiting",
+      "body": [
+        "Some providers returned estimated options for you. Choose the ones you want to continue with — each provider reviews your application and sets final terms.",
+        "Estimates expire. If they have, you can check again for current options."
+      ],
+      "cta_label": "View my options"
+    }
+  },
+
+  "footer": [
+    "You’re receiving this because you have a Credybara account at {email_masked}.",
+    "Credybara is not a lender and does not make credit decisions. Checking options doesn’t guarantee approval, a specific rate or funding.",
+    "{company_address}"
+  ]
+}
