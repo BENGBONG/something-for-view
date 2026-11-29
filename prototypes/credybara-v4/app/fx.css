@@ -14,7 +14,7 @@
 .fx-done b{color:var(--green-ink);font-weight:700;white-space:nowrap}
 .fx-done span{flex:1;min-width:0;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fx .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
-.fx .row-zip{display:grid;grid-template-columns:120px minmax(0,1fr) 96px;column-gap:12px}
+.fx .row-zip{display:grid;grid-template-columns:120px minmax(0,1fr) 200px;column-gap:12px}
 .fx .field{position:relative}
 .fx .field select{border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;font-size:16px;background:#fff;width:100%}
 .fx .field .opt{font-weight:500;color:var(--ink-2)}
