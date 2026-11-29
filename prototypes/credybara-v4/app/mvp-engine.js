@@ -19,7 +19,7 @@
   }
   function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
   function candidates(config, need, applicationRef){
-    const list=config.products.filter(p=>p.enabled && need.amount>=p.min && need.amount<=p.max && (!need.state || !p.excluded.includes(need.state)));
+    const list=config.products.filter(p=>p.enabled && (p.clampAmount || (need.amount>=p.min && need.amount<=p.max)) && (!need.state || !p.excluded.includes(need.state)));
     const score=p=>-Math.log((hash(`${config.routing.seed}:${applicationRef}:${p.id}`)+1)/4294967297)/p.weight;
     list.sort(config.routing.strategy==='priority' ? (a,b)=>a.priority-b.priority || a.id.localeCompare(b.id) : (a,b)=>score(a)-score(b) || a.id.localeCompare(b.id));
     return list.slice(0,config.routing.maxCandidates);
@@ -36,13 +36,17 @@
     if(states.some(x=>x==='error')) return 'failed';
     return 'no_match';
   }
+  // Amount sent to a provider: the user's amount raised to its minimum or lowered to its maximum (clamp products only).
+  const sentAmount=(p,amount)=>p.clampAmount?Math.max(p.min,Math.min(p.max,amount)):amount;
+  function ageOn(dob,now){const d=new Date(`${dob}T00:00:00Z`),t=new Date(now);if(!Number.isFinite(+d))return null;let a=t.getUTCFullYear()-d.getUTCFullYear();if(t.toISOString().slice(5,10)<String(dob).slice(5))a--;return a;}
   function precheck(config,need,ids,ref,now=Date.now()){
     const allowed=candidates(config,{...need,state:''},ref), requested=new Set(ids);
     if(ids.some(id=>!allowed.some(p=>p.id===id))) throw Error('STALE_CANDIDATES');
     const provider_results=allowed.filter(p=>requested.has(p.id)).map(p=>{
-      const eligible=!p.excluded.includes(need.state) && (need.credit==='' || need.credit==null || +need.credit>=p.minCredit) && need.monthlyIncome>=p.minIncome;
+      const age=need.dob?ageOn(need.dob,now):null;
+      const eligible=!p.excluded.includes(need.state) && (need.credit==='' || need.credit==null || +need.credit>=p.minCredit) && need.monthlyIncome>=p.minIncome && (!p.maxAge || age==null || age<=p.maxAge) && (!p.noMilitary || need.military!=='Y');
       const state=eligible?p.precheck:'declined';
-      return {provider_id:p.providerId,product_id:p.id,capability:p.capability,precheck_status:state,provider_ref:`mock-ping-${ref}-${p.id}`,reason_code:eligible ? (state==='declined'?'NOT_QUALIFIED':null) : 'NOT_ELIGIBLE',offer:state==='qualified' && p.capability==='prequalification'?quote(p,need.amount,now):null,is_mock:true};
+      return {provider_id:p.providerId,product_id:p.id,capability:p.capability,precheck_status:state,provider_ref:`mock-ping-${ref}-${p.id}`,reason_code:eligible ? (state==='declined'?'NOT_QUALIFIED':null) : 'NOT_ELIGIBLE',offer:state==='qualified' && p.capability==='prequalification' && p.quoteAtPrecheck!==false?quote(p,sentAmount(p,need.amount),now):null,result_type:state==='qualified' && p.quoteAtPrecheck===false?'apply_to_see_terms':undefined,sent_amount:sentAmount(p,need.amount),expires_at:new Date(now+p.expiresHours*3600000).toISOString(),is_mock:true};
     });
     return {application_ref:ref,overall_status:overall(provider_results,'precheck_status'),provider_results,is_mock:true,checked_at:new Date(now).toISOString()};
   }
@@ -77,5 +81,5 @@
     if(!['own','rent','other'].includes(a.housing))errors.housing='Choose your housing status: own, rent or other.';
     return errors;
   }
-  return {validateConfig,candidates,quote,overall,precheck,deliver,validateApplicant,copy};
+  return {validateConfig,candidates,quote,overall,precheck,deliver,validateApplicant,copy,sentAmount};
 });
