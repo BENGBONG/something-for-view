@@ -1,7 +1,7 @@
 {
   "version": "V5-MVP",
-  "build": "v5-20e00b6cd1de",
-  "source_sha256": "20e00b6cd1de5e12e5b5ab47ccff50e2e2052af0caf9fa1839072dbe9d4ece6a",
+  "build": "v5-6169fb4590de",
+  "source_sha256": "6169fb4590de745cb279671179d2130dca405b97d520a6f211c621eeaac3de3b",
   "runtime": "static-mock",
   "canvas": [
     1600,

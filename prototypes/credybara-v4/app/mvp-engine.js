@@ -11,15 +11,16 @@
     for(const p of config.products){
       if(!/^[a-z0-9-]+$/.test(p.id) || ids.has(p.id) || !p.providerId || typeof p.name!=='string' || !/^#[0-9a-f]{6}$/i.test(p.color)) throw Error('INVALID_PRODUCT');
       ids.add(p.id);
-      if(typeof p.enabled!=='boolean' || !Number.isFinite(p.priority) || !Number.isFinite(p.weight) || p.weight<=0 || !Number.isFinite(p.min) || !Number.isFinite(p.max) || p.min<=0 || p.max<p.min || !Number.isInteger(p.minCredit) || p.minCredit<0 || p.minCredit>3 || !Number.isFinite(p.minIncome) || p.minIncome<0 || !Array.isArray(p.excluded) || !Number.isFinite(p.expiresHours) || p.expiresHours<=0 || p.expiresHours>168) throw Error('INVALID_PRODUCT_RULE');
+      if(typeof p.enabled!=='boolean' || !Number.isFinite(p.priority) || !Number.isFinite(p.weight) || p.weight<=0 || !Number.isFinite(p.min) || !Number.isFinite(p.max) || p.min<=0 || p.max<p.min || !Number.isInteger(p.minCredit) || p.minCredit<0 || p.minCredit>3 || !Number.isFinite(p.minIncome) || p.minIncome<0 || !Array.isArray(p.excluded) || (p.allowedStates!=null && !Array.isArray(p.allowedStates)) || !Number.isFinite(p.expiresHours) || p.expiresHours<=0 || p.expiresHours>168) throw Error('INVALID_PRODUCT_RULE');
       if(!['prequalification','lead_acceptance'].includes(p.capability) || !['qualified','declined','pending','error'].includes(p.precheck) || !['accepted','unavailable','pending','error'].includes(p.delivery)) throw Error('INVALID_RESPONSE');
       if(p.capability==='prequalification' && (!(p.apr>0 && p.apr<100) || !Number.isInteger(p.term) || p.term<1 || p.fee!==0)) throw Error('INVALID_TERMS');
     }
     return copy(config);
   }
   function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+  function stateAllowed(p,state){return !state || (!p.excluded.includes(state) && (!p.allowedStates || !p.allowedStates.length || p.allowedStates.includes(state)));}
   function candidates(config, need, applicationRef){
-    const list=config.products.filter(p=>p.enabled && (p.clampAmount || (need.amount>=p.min && need.amount<=p.max)) && (!need.state || !p.excluded.includes(need.state)));
+    const list=config.products.filter(p=>p.enabled && (p.clampAmount || (need.amount>=p.min && need.amount<=p.max)) && stateAllowed(p,need.state));
     const score=p=>-Math.log((hash(`${config.routing.seed}:${applicationRef}:${p.id}`)+1)/4294967297)/p.weight;
     list.sort(config.routing.strategy==='priority' ? (a,b)=>a.priority-b.priority || a.id.localeCompare(b.id) : (a,b)=>score(a)-score(b) || a.id.localeCompare(b.id));
     return list.slice(0,config.routing.maxCandidates);
@@ -44,7 +45,7 @@
     if(ids.some(id=>!allowed.some(p=>p.id===id))) throw Error('STALE_CANDIDATES');
     const provider_results=allowed.filter(p=>requested.has(p.id)).map(p=>{
       const age=need.dob?ageOn(need.dob,now):null;
-      const eligible=!p.excluded.includes(need.state) && (need.credit==='' || need.credit==null || +need.credit>=p.minCredit) && need.monthlyIncome>=p.minIncome && (!p.maxAge || age==null || age<=p.maxAge) && (!p.noMilitary || need.military!=='Y');
+      const eligible=stateAllowed(p,need.state) && (need.credit==='' || need.credit==null || +need.credit>=p.minCredit) && need.monthlyIncome>=p.minIncome && (!p.maxAge || age==null || age<=p.maxAge) && (!p.noMilitary || need.military!=='Y');
       const state=eligible?p.precheck:'declined';
       return {provider_id:p.providerId,product_id:p.id,capability:p.capability,precheck_status:state,provider_ref:`mock-ping-${ref}-${p.id}`,reason_code:eligible ? (state==='declined'?'NOT_QUALIFIED':null) : 'NOT_ELIGIBLE',offer:state==='qualified' && p.capability==='prequalification' && p.quoteAtPrecheck!==false?quote(p,sentAmount(p,need.amount),now):null,result_type:state==='qualified' && p.quoteAtPrecheck===false?'apply_to_see_terms':undefined,sent_amount:sentAmount(p,need.amount),expires_at:new Date(now+p.expiresHours*3600000).toISOString(),is_mock:true};
     });

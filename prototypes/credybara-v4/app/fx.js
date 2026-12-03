@@ -13,9 +13,8 @@ const fxMaskMoney = raw => { const d = fxDigits(raw).replace(/^0+/, '').slice(0,
 const fxParseDate = s => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); if (!m) return null; const d = new Date(+m[3], +m[1] - 1, +m[2]); return d.getMonth() === +m[1] - 1 && d.getDate() === +m[2] ? d : null; };
 const fxFmt = d => `${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}/${d.getFullYear()}`;
 const fxAba = r => { if (!/^\d{9}$/.test(r)) return false; const n = r.split('').map(Number); return (3 * (n[0] + n[3] + n[6]) + 7 * (n[1] + n[4] + n[7]) + n[2] + n[5] + n[8]) % 10 === 0; };
-const FX_BANKS = {'021000021':'JPMorgan Chase Bank','111000025':'Bank of America','111900659':'Wells Fargo Bank','114000093':'Frost Bank','063216608':'Test Bank of Texas','031100209':'Example Savings Bank'};
-// Texas lender's declined routing numbers. Prototype sample only; the real list comes from the lender (Q14).
-const FX_BLOCKED = {'031100209': true};
+// Texas lender's declined 9-digit ABA routing numbers (cleaned from Pony Money list, 42 unique entries).
+const FX_BLOCKED = Object.fromEntries('124071889 125108697 122287675 021000018 067092886 042287027 103101195 103113315 031101279 091302966 031919225 114909165 036076299 051504739 031100649 256072691 124303162 124303120 101089742 114903174 114924742 084106768 071922476 122244184 124085244 073972181 091409669 273970116 026014928 084003997 125109006 091408843 121000248 071922457 062201601 264171241 096017418 041215663 063192874 124303201 113024588 113011258'.split(' ').map(r => [r, true]));
 const FX_ZIPS = {'78701':['Austin','TX'],'78205':['San Antonio','TX'],'75201':['Dallas','TX'],'75001':['Addison','TX'],'77002':['Houston','TX'],'76102':['Fort Worth','TX'],'79901':['El Paso','TX'],'10001':['New York','NY'],'90012':['Los Angeles','CA']};
 const FX_FREQ = [['W','Weekly'],['B','Every 2 weeks'],['S','Twice a month'],['M','Monthly']];
 const FX_FREQ_NAME = {W:'weekly',B:'every 2 weeks',S:'twice a month',M:'monthly'};
@@ -195,7 +194,7 @@ renderPrecheck = function(keep){
 };
 
 /* ---------- Provider details: union of the chosen providers' fields, asked once ---------- */
-const fxNewExtra = () => ({idType:'DL', idNum:'', idState:'', routing:'', acctType:'C', acct:'', acct2:'', bankAge:'', pay:'', dd:'', jobAge:'', occ:'', eStreet:'', eZip:'', eCity:'', eState:''});
+const fxNewExtra = () => ({idType:'DL', idNum:'', idState:'', routing:'', acctType:'C', acct:'', acct2:'', bankAge:'', pay:'', dd:'', jobAge:''});
 let fxX = fxNewExtra();
 function fxPayGuess(freq){
   const t = new Date(); t.setHours(0, 0, 0, 0);
@@ -236,7 +235,7 @@ function fxShowExtra(ids){
       h += `<div class="fx-sec"><h4>Payday</h4>${by('payday')}</div><div class="field" data-f="pay"><span class="label">Next payday</span><div class="quick">${guess.map(g => `<button type="button" data-pay="${fxFmt(g)}" class="${cur && +cur === +g ? 'on' : ''}">${g.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'})}</button>`).join('')}</div><input id="fx-pay" inputmode="numeric" maxlength="10" placeholder="MM/DD/YYYY" aria-label="Next payday" style="max-width:260px;margin-top:6px" value="${esc(X.pay)}"><span class="help">You’re paid ${FX_FREQ_NAME[applicant.freq] || 'regularly'}, so it’s likely one of these. Tap one or type the date.</span><span class="field-error" data-err="pay" role="alert"></span></div>`;
       if (need.dd) h += fxSeg('dd', 'Is your pay deposited directly into this account?', [['Y', 'Yes'], ['N', 'No']], X.dd, 'two') + '<span data-warn="dd"></span></div>';
     }
-    if (need.job) h += `<div class="fx-sec"><h4>Job details</h4>${by('job')}</div>${rules.length ? fxSeg('jobAge', 'How long have you worked there?', FX_AGE, X.jobAge, 'four') + '<span data-warn="jobAge"></span></div>' : ''}${fxField('occ', 'Job title', `<input id="fx-occ" autocomplete="organization-title" placeholder="Store manager" value="${esc(X.occ)}">`)}${fxField('eStreet', 'Employer street address', `<input id="fx-eStreet" autocomplete="off" placeholder="1204 Elm Street" value="${esc(X.eStreet)}">`)}<div class="row-zip">${fxField('eZip', 'ZIP code', `<input id="fx-eZip" inputmode="numeric" maxlength="5" placeholder="78701" value="${esc(X.eZip)}">`)}${fxField('eCity', 'City', `<input id="fx-eCity" value="${esc(X.eCity)}">`)}${fxField('eState', 'State', fxStateSelect('eState', X.eState))}</div>`;
+    if (need.job) h += `<div class="fx-sec"><h4>Job details</h4>${by('job')}</div>${rules.length ? fxSeg('jobAge', 'How long have you worked there?', FX_AGE, X.jobAge, 'four') + '<span data-warn="jobAge"></span></div>' : ''}`;
     h += `<div class="fx-foot"><span class="fine" data-send-note></span><button class="btn ghost" type="button" data-back>Change providers</button><button class="btn primary" type="button" data-send></button></div><p class="field-error" role="alert"></p>`;
     return h;
   }
@@ -251,16 +250,15 @@ function fxShowExtra(ids){
     send.textContent = !active.length ? 'Send' : active.length > 1 ? `Send to ${active.length} providers` : `Send to ${active[0].name.replace(/ Test$/, '')}`;
     send.setAttribute('aria-disabled', !active.length);
     const bh = root.querySelector('[data-bank-help]');
-    if (bh){ const ok = X.routing.length === 9 && fxAba(X.routing); bh.className = 'help' + (ok ? ' good' : ''); bh.textContent = ok ? (FX_BANKS[X.routing] || 'Routing number found') + ' ✓' : 'On a check, it’s the 9 digits at the bottom left.'; }
+    if (bh){ const verified = X.routing.length === 9 && fxAba(X.routing) && !w.routing; bh.className = 'help' + (verified ? ' good' : ''); bh.textContent = verified ? 'Routing number verified ✓' : (w.routing ? '' : 'On a check, it’s the 9 digits at the bottom left.'); }
   }
   refresh();
   root.querySelectorAll('input,select').forEach(input => input.oninput = input.onchange = () => {
     const f = input.id.slice(3); let v = input.value;
     if (['routing', 'acct', 'acct2'].includes(f)) v = fxDigits(v).slice(0, f === 'routing' ? 9 : 17);
-    if (['idState', 'eState'].includes(f)) v = v.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 2);
+    if (f === 'idState') v = v.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 2);
     if (f === 'idNum') v = v.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 20);
     if (f === 'pay') v = fxMaskDate(v);
-    if (f === 'eZip'){ v = fxDigits(v).slice(0, 5); const z = FX_ZIPS[v]; if (z){ if (!X.eCity){ X.eCity = z[0]; root.querySelector('#fx-eCity').value = z[0]; } if (!X.eState){ X.eState = z[1]; root.querySelector('#fx-eState').value = z[1]; } } }
     if (v !== input.value) input.value = v;
     X[f] = v;
     const err = root.querySelector(`[data-err="${f}"]`); if (err && err.textContent){ err.textContent = ''; err.closest('.field').classList.remove('bad'); }
@@ -277,10 +275,10 @@ function fxShowExtra(ids){
     if (need.bank){ if (!/^\d{9}$/.test(X.routing)) e.routing = 'Enter the 9-digit routing number.'; else if (!fxAba(X.routing)) e.routing = 'This routing number doesn’t look right. Check the 9 digits on your check.'; if (!/^\d{4,17}$/.test(X.acct)) e.acct = 'Enter your account number (4–17 digits).'; if (X.acct2 !== X.acct || !X.acct2) e.acct2 = 'Account numbers don’t match.'; if (rules.length && !X.bankAge) e.bankAge = 'Choose one.'; }
     if (need.payday){ const pd = fxParseDate(X.pay); if (!X.pay) e.pay = 'Choose your next payday.'; else if (!pd) e.pay = 'Use MM/DD/YYYY.'; else if (!fxPayOk(pd)) e.pay = 'Pick a weekday within the next 45 days.'; }
     if (need.dd && !X.dd) e.dd = 'Choose Yes or No.';
-    if (need.job){ if (rules.length && !X.jobAge) e.jobAge = 'Choose one.'; if (!X.occ.trim()) e.occ = 'Enter your job title.'; if (!X.eStreet.trim()) e.eStreet = 'Enter your employer’s street address.'; if (!/^\d{5}$/.test(X.eZip)) e.eZip = 'Enter a 5-digit ZIP code.'; if (!X.eCity.trim()) e.eCity = 'Enter the city.'; if (!FX_STATE_NAMES[X.eState]) e.eState = 'Choose the state.'; }
+    if (need.job && rules.length && !X.jobAge) e.jobAge = 'Choose one.';
     if (Object.keys(e).length){ fxShowErrors(root, e); return; }
     const active = activeOf(warnOf()); if (!active.length) return;
-    applicant = {...applicant, idType:X.idType, idState:X.idState, accountType:X.acctType, accountLast4:X.acct.slice(-4), bankName:FX_BANKS[X.routing] || '', nextPayday:X.pay, directDeposit:X.dd, monthsWithBank:X.bankAge, monthsInEmployment:X.jobAge, occupation:X.occ};
+    applicant = {...applicant, idType:X.idType, idState:X.idState, accountType:X.acctType, accountLast4:X.acct.slice(-4), nextPayday:X.pay, directDeposit:X.dd, monthsWithBank:X.bankAge, monthsInEmployment:X.jobAge};
     send(active.map(p => p.id), b);
   };
 }
