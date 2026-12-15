@@ -1,0 +1,11 @@
+{
+  "product": "Credybara Android App",
+  "version": "V1.0-1216",
+  "build": "appv1-173618a131",
+  "viewport": [
+    390,
+    844
+  ],
+  "screens": 36,
+  "runtime": "static-interactive"
+}
