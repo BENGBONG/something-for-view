@@ -817,16 +817,17 @@
   // SVG ICON HELPERS
   // =========================================================================
   const ICO = {
-    sparkle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>',
-    up: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>',
-    back: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
-    close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>',
-    check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
-    shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
-    home: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
-    user: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
-    fp: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 11c0 3.5-1.5 6.5-4 8.5"/><path d="M12 11a2 2 0 0 1 4 0c0 3.5-1.2 7-3.5 9.5"/><path d="M8 11a4 4 0 0 1 8 0"/><path d="M5 11a7 7 0 0 1 14 0c0 2.5-.6 5-1.8 7"/><path d="M8.5 15.5c-.8 1.5-1.8 2.8-3 3.8"/></svg>',
-    face: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M12 10v3h-1"/><path d="M9.5 16c1.5 1.3 3.5 1.3 5 0"/></svg>'
+    sparkle: '<svg style="width:1rem;height:1rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>',
+    up: '<svg style="width:0.9375rem;height:0.9375rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>',
+    back: '<svg style="width:1.1875rem;height:1.1875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
+    close: '<svg style="width:1.125rem;height:1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>',
+    check: '<svg style="width:0.8125rem;height:0.8125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    shield: '<svg style="width:0.8125rem;height:0.8125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    home: '<svg style="width:1.1875rem;height:1.1875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
+    user: '<svg style="width:1.1875rem;height:1.1875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+    fp: '<svg style="width:1.625rem;height:1.625rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 11c0 3.5-1.5 6.5-4 8.5"/><path d="M12 11a2 2 0 0 1 4 0c0 3.5-1.2 7-3.5 9.5"/><path d="M8 11a4 4 0 0 1 8 0"/><path d="M5 11a7 7 0 0 1 14 0c0 2.5-.6 5-1.8 7"/><path d="M8.5 15.5c-.8 1.5-1.8 2.8-3 3.8"/></svg>',
+    face: '<svg style="width:1.625rem;height:1.625rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M12 10v3h-1"/><path d="M9.5 16c1.5 1.3 3.5 1.3 5 0"/></svg>',
+    curveArrow: '<svg style="width:1.1875rem;height:0.8125rem" viewBox="0 0 22 14" fill="none" stroke="#B7AEA0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5c5-4.8 11-4.8 17-1"/><path d="M16 4.8L19.5 8.5 15.3 10.8"/></svg>'
   };
 
   // =========================================================================
@@ -866,8 +867,8 @@
     return `
       <div class="bottom-dock">
         ${blocked ? `
-          <div style="background:var(--err-bg);border:1px solid var(--err);border-radius:11px;padding:8px 10px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-            <span style="font-size:11.2px;font-weight:700;color:var(--err);line-height:1.35;">🛡 Looks like an SSN or account #. Not sent — enter SSN securely in Step 5.</span>
+          <div style="background:var(--err-bg);border:1px solid var(--err);border-radius:0.6875rem;padding:0.5rem 0.625rem;margin-bottom:0.4375rem;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <span style="font-size:0.7rem;font-weight:700;color:var(--err);line-height:1.35;">🛡 Looks like an SSN or account #. Not sent — enter SSN securely in Step 5.</span>
             <button type="button" class="q-chip" style="border-color:var(--err);color:var(--err);background:#FFF;" data-act="scrub-input" data-target="${inputId}">Remove digits</button>
           </div>` : (chipsHtml ? `<div class="quick-chips-scroll">${chipsHtml}</div>` : "")}
         <form data-act="composer-submit" data-target="${inputId}" style="margin:0;">
@@ -879,7 +880,7 @@
           </div>
         </form>
         <div class="guard-hint">🔒 Don’t include your SSN or bank details in chat.</div>
-        <div class="gesture-bar" style="height:12px;"><i></i></div>
+        <div class="gesture-bar" style="height:0.75rem;"><i></i></div>
       </div>`;
   }
 
@@ -896,7 +897,7 @@
           <div style="width:100%;">
             <div class="splash-loader"><i></i></div>
             <div class="trust-pill">${ICO.shield} Soft check only · Direct US lenders</div>
-            <div class="gesture-bar" style="margin-top:10px;"><i></i></div>
+            <div class="gesture-bar" style="margin-top:0.625rem;"><i></i></div>
           </div>
         </div>
       </div>`;
@@ -911,10 +912,13 @@
       const blocked = hasSensitiveDigits(app.promptText);
       mainContent = `
         <div class="bara-hero-row">
-          <div class="bara-mascot-lg bara-breathe"></div>
+          <div class="bara-live-stage">
+            <span class="bara-ground-shadow" aria-hidden="true"></span>
+            <div class="bara-mascot-lg bara-breathe"></div>
+          </div>
           <div class="comic-bubble">
             <b>Hi! I’m Bara. Need a loan?</b>
-            <span>Tap a goal or type your plan below. Checking options won’t hurt your credit.</span>
+            <span>Tap a goal or tell me your plan. Checking options won’t hurt your credit.</span>
           </div>
         </div>
 
@@ -928,26 +932,38 @@
               <button type="button" class="goal-card" data-act="pick-goal" data-goal="${item.id}">
                 <b>${esc(item.label)}</b>
                 <span class="goal-range">${esc(item.range)}</span>
+                <i class="goal-arch" aria-hidden="true"></i>
                 <i class="goal-art" style="background-image:url('${item.art}')"></i>
               </button>`).join("")}
           </div>
           <form data-act="home-bara-submit" style="margin:0;">
-            <div class="composer-pill ${blocked ? "is-error" : ""}">
+            <div class="home-composer-card ${blocked ? "is-error" : ""}">
               <span class="sparkle-ico">${ICO.sparkle}</span>
               <input id="homeBaraInput" class="composer-input" type="text" maxlength="300" autocomplete="off"
                 value="${esc(app.promptText)}" placeholder='Or tell Bara: "$3k for cards, ~$150/mo"' />
-              <button type="submit" class="send-circle" ${blocked ? "disabled" : ""} aria-label="Send">${ICO.up}</button>
+              <button type="submit" class="home-send-sq" ${blocked ? "disabled" : ""} aria-label="Send">${ICO.up}</button>
             </div>
           </form>
-          ${blocked ? `<div class="field-err-msg" style="padding:2px 6px 0;">🛡 SSN / card digits blocked locally. <button type="button" class="gp-link" data-act="scrub-input" data-target="homeBaraInput">Remove digits</button></div>` : ""}
+          ${blocked ? `<div class="field-err-msg" style="padding:0.25rem 0.375rem 0;">🛡 SSN / card digits blocked locally. <button type="button" class="gp-link" data-act="scrub-input" data-target="homeBaraInput">Remove digits</button></div>` : ""}
         </div>
 
         <div class="how-box">
           <div class="how-divider">How a calm check works</div>
           <div class="how-grid">
-            <div class="how-item"><i style="background-image:url('how-1-plan.png')"></i><b>Set your plan</b><span>Amount &amp; budget</span></div>
-            <div class="how-item"><i style="background-image:url('how-2-compare.png')"></i><b>Compare offers</b><span>Real APR &amp; cost</span></div>
-            <div class="how-item"><i style="background-image:url('how-3-lender.png')"></i><b>Finish direct</b><span>On lender’s site</span></div>
+            <div class="how-item">
+              <span class="how-stage"><em class="how-disc"></em><i style="background-image:url('how-1-plan.png')"></i></span>
+              <b>Set your plan</b><span>Amount &amp; budget</span>
+            </div>
+            <span class="how-arrow" aria-hidden="true">${ICO.curveArrow}</span>
+            <div class="how-item">
+              <span class="how-stage"><em class="how-disc"></em><i style="background-image:url('how-2-compare.png')"></i></span>
+              <b>Compare offers</b><span>Real APR &amp; cost</span>
+            </div>
+            <span class="how-arrow" aria-hidden="true">${ICO.curveArrow}</span>
+            <div class="how-item">
+              <span class="how-stage"><em class="how-disc"></em><i style="background-image:url('how-3-lender.png')"></i></span>
+              <b>Finish direct</b><span>On lender’s site</span>
+            </div>
           </div>
         </div>`;
     } else if (app.homeState === "draft") {
@@ -965,21 +981,21 @@
       const [sIdx, sLabel] = stepMap[app.flowStep] || [5, "Step 5 of 6 · Your details"];
       mainContent = `
         <div>
-          <h2 style="margin:2px 0 3px;font-size:20px;font-weight:800;">Pick up where you left off</h2>
-          <p style="margin:0;font-size:12.2px;color:var(--muted);">Saved locally on this Android phone · ~1 min left.</p>
+          <h2 style="margin:2px 0 0.1875rem;font-size:1.25rem;font-weight:800;">Pick up where you left off</h2>
+          <p style="margin:0;font-size:0.7625rem;color:var(--muted);">Saved locally on this Android phone · ~1 min left.</p>
         </div>
         <div class="card-box" style="border:1.5px solid var(--green);">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5625rem;">
             <div>
-              <b style="font-size:16px;font-weight:800;">${money(app.amount)} · ${esc(g.label)}</b>
-              <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px;">Paused at ${esc(sLabel)}</span>
+              <b style="font-size:1rem;font-weight:800;">${money(app.amount)} · ${esc(g.label)}</b>
+              <span style="display:block;font-size:0.7188rem;color:var(--muted);margin-top:2px;">Paused at ${esc(sLabel)}</span>
             </div>
             <span class="tag-pick">Draft</span>
           </div>
-          <div class="seg-track" style="margin-bottom:12px;">
+          <div class="seg-track" style="margin-bottom:0.75rem;">
             ${[1, 2, 3, 4, 5, 6].map((n) => `<i class="seg-bar ${n <= sIdx ? "done" : ""}"></i>`).join("")}
           </div>
-          <div style="background:var(--paper);border-radius:12px;padding:9px 11px;margin-bottom:12px;font-size:12px;display:flex;flex-direction:column;gap:5px;">
+          <div style="background:var(--paper);border-radius:0.75rem;padding:0.5625rem 0.6875rem;margin-bottom:0.75rem;font-size:0.75rem;display:flex;flex-direction:column;gap:0.3125rem;">
             <div style="display:flex;justify-content:space-between;"><span>Step 1–3 · Need &amp; credit</span><b>${money(app.amount)} · ${esc(creditObj(app.credit).label)}</b></div>
             <div style="display:flex;justify-content:space-between;"><span>Soft credit check</span><b style="color:var(--green);">Not run yet</b></div>
           </div>
@@ -987,84 +1003,84 @@
         </div>
         <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;width:100%;" data-act="fresh-start">
           <div>
-            <b style="display:block;font-size:13.2px;">Start a new loan check</b>
-            <span style="font-size:11.3px;color:var(--muted);">Replaces current draft and starts a fresh check</span>
+            <b style="display:block;font-size:0.825rem;">Start a new loan check</b>
+            <span style="font-size:0.7063rem;color:var(--muted);">Replaces current draft and starts a fresh check</span>
           </div>
-          <span style="font-size:18px;color:var(--muted);">›</span>
+          <span style="font-size:1.125rem;color:var(--muted);">›</span>
         </button>`;
     } else if (app.homeState === "active") {
       mainContent = `
         <div>
-          <h2 style="margin:2px 0 3px;font-size:20px;font-weight:800;">2 lenders accepted your request</h2>
-          <p style="margin:0;font-size:12.2px;color:var(--muted);">Valid for 6 more days · Finish signing on lender’s site.</p>
+          <h2 style="margin:2px 0 0.1875rem;font-size:1.25rem;font-weight:800;">2 lenders accepted your request</h2>
+          <p style="margin:0;font-size:0.7625rem;color:var(--muted);">Valid for 6 more days · Finish signing on lender’s site.</p>
         </div>
         <div class="card-box" style="border:1.5px solid var(--green);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <b style="font-size:15px;">${money(app.amount)} · ${esc(g.label)}</b>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
+            <b style="font-size:0.9375rem;">${money(app.amount)} · ${esc(g.label)}</b>
             <span class="tag-pick">2 Accepted · 6d left</span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
-            <div style="display:flex;align-items:center;gap:9px;background:var(--paper);padding:9px 10px;border-radius:12px;cursor:pointer;" data-act="open-cct" data-lender="cedar">
+          <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.75rem;">
+            <div style="display:flex;align-items:center;gap:0.5625rem;background:var(--paper);padding:0.5625rem 0.625rem;border-radius:0.75rem;cursor:pointer;" data-act="open-cct" data-lender="cedar">
               <span class="lc-monogram" style="background:#1F4D3A;">C</span>
               <div style="flex:1;min-width:0;">
-                <b style="display:block;font-size:13px;">Cedar &amp; Pine Finance</b>
-                <span style="font-size:11.3px;color:var(--muted);">Est. $${cedar.monthly}/mo · 24 mo · 15.50% APR</span>
+                <b style="display:block;font-size:0.8125rem;">Cedar &amp; Pine Finance</b>
+                <span style="font-size:0.7063rem;color:var(--muted);">Est. $${cedar.monthly}/mo · 24 mo · 15.50% APR</span>
               </div>
-              <span style="font-size:12px;font-weight:800;color:var(--green);">Open ↗</span>
+              <span style="font-size:0.75rem;font-weight:800;color:var(--green);">Open ↗</span>
             </div>
-            <div style="display:flex;align-items:center;gap:9px;background:var(--paper);padding:9px 10px;border-radius:12px;cursor:pointer;" data-act="open-cct" data-lender="lonestar">
+            <div style="display:flex;align-items:center;gap:0.5625rem;background:var(--paper);padding:0.5625rem 0.625rem;border-radius:0.75rem;cursor:pointer;" data-act="open-cct" data-lender="lonestar">
               <span class="lc-monogram" style="background:#7A4B27;">L</span>
               <div style="flex:1;min-width:0;">
-                <b style="display:block;font-size:13px;">LoneStar Direct (TX)</b>
-                <span style="font-size:11.3px;color:var(--muted);">TX CAB direct lender · Final terms on site</span>
+                <b style="display:block;font-size:0.8125rem;">LoneStar Direct (TX)</b>
+                <span style="font-size:0.7063rem;color:var(--muted);">TX CAB direct lender · Final terms on site</span>
               </div>
-              <span style="font-size:12px;font-weight:800;color:var(--green);">Open ↗</span>
+              <span style="font-size:0.75rem;font-weight:800;color:var(--green);">Open ↗</span>
             </div>
           </div>
           <button type="button" class="btn-primary" data-act="open-cct" data-lender="cedar">Continue to Cedar &amp; Pine ↗</button>
         </div>
 
-        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;border:1.5px solid #CFE3D6;background:#F5FBF7;" data-act="go-state" data-id="06">
-          <div style="display:flex;align-items:center;gap:9px;text-align:left;">
+        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;width:100%;cursor:pointer;border:1.5px solid #CFE3D6;background:#F5FBF7;" data-act="go-state" data-id="06">
+          <div style="display:flex;align-items:center;gap:0.5625rem;text-align:left;">
             <span class="bara-av-sm"></span>
-            <b style="font-size:13px;color:var(--ink);">Ask Bara to compare these 2 options</b>
+            <b style="font-size:0.8125rem;color:var(--ink);">Ask Bara to compare these 2 options</b>
           </div>
-          <span class="tag-pick" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-size:11.5px;">${ICO.sparkle} Ask</span>
+          <span class="tag-pick" style="display:inline-flex;align-items:center;gap:0.25rem;padding:0.25rem 0.625rem;font-size:0.7188rem;">${ICO.sparkle} Ask</span>
         </button>
 
-        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;width:100%;padding:11px 14px;" data-act="fresh-start">
+        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;width:100%;padding:0.6875rem 0.875rem;" data-act="fresh-start">
           <div>
-            <b style="display:block;font-size:13px;">Start a new loan check</b>
-            <span style="font-size:11px;color:var(--muted);">Need a different loan amount? Start fresh</span>
+            <b style="display:block;font-size:0.8125rem;">Start a new loan check</b>
+            <span style="font-size:0.6875rem;color:var(--muted);">Need a different loan amount? Start fresh</span>
           </div>
-          <span style="font-size:18px;color:var(--muted);">›</span>
+          <span style="font-size:1.125rem;color:var(--muted);">›</span>
         </button>`;
     } else {
       mainContent = `
         <div>
-          <h2 style="margin:2px 0 3px;font-size:20px;font-weight:800;">Welcome back, ${esc(app.profile.firstName)}</h2>
-          <p style="margin:0;font-size:12.2px;color:var(--muted);">Your saved estimates from Nov 28 have expired.</p>
+          <h2 style="margin:2px 0 0.1875rem;font-size:1.25rem;font-weight:800;">Welcome back, ${esc(app.profile.firstName)}</h2>
+          <p style="margin:0;font-size:0.7625rem;color:var(--muted);">Your saved estimates from Nov 28 have expired.</p>
         </div>
         <div class="card-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
             <div>
-              <b style="font-size:15px;">${money(app.amount)} · ${esc(g.label)}</b>
-              <span style="display:block;font-size:11.2px;color:var(--muted);">2 prequalified offers · Expired Dec 5</span>
+              <b style="font-size:0.9375rem;">${money(app.amount)} · ${esc(g.label)}</b>
+              <span style="display:block;font-size:0.7rem;color:var(--muted);">2 prequalified offers · Expired Dec 5</span>
             </div>
-            <span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#EFEAE0;color:var(--muted);">Expired</span>
+            <span style="font-size:0.6562rem;font-weight:800;padding:0.1875rem 0.5rem;border-radius:6.1875rem;background:#EFEAE0;color:var(--muted);">Expired</span>
           </div>
-          <p style="font-size:12px;color:var(--ink-2);line-height:1.45;margin:0 0 12px;">
+          <p style="font-size:0.75rem;color:var(--ink-2);line-height:1.45;margin:0 0 0.75rem;">
             Lender rates update weekly and expired links are disabled for your protection. Your profile details are saved — re-checking takes 1 tap and won’t hurt your credit score.
           </p>
           <button type="button" class="btn-primary" data-act="go-state" data-id="16">Check current ${money(app.amount)} options →</button>
-          <button type="button" class="btn-text" style="width:100%;margin-top:5px;" data-act="go-state" data-id="10">Or change loan amount &amp; goal</button>
+          <button type="button" class="btn-text" style="width:100%;margin-top:0.3125rem;" data-act="go-state" data-id="10">Or change loan amount &amp; goal</button>
         </div>
-        <div class="card-box" style="padding:11px 13px;">
-          <b style="display:block;font-size:12px;color:var(--muted);margin-bottom:7px;">PAST ACTIVITY</b>
-          <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #EFEAE0;">
+        <div class="card-box" style="padding:0.6875rem 0.8125rem;">
+          <b style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:0.4375rem;">PAST ACTIVITY</b>
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;padding:0.3125rem 0;border-bottom:1px solid #EFEAE0;">
             <span>${money(app.amount)} · ${esc(g.label)} (Nov 28)</span><span style="color:var(--muted);">Expired</span>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0 0;">
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;padding:0.3125rem 0 0;">
             <span>$1,500 · Car repair (Oct 12)</span><span style="color:var(--green);font-weight:700;">Visited lender</span>
           </div>
         </div>`;
@@ -1117,18 +1133,18 @@
                 </div>
               </div>
               ${idx === 0 ? `
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <div class="card-box" style="padding:11px;border:1.5px solid var(--green);cursor:pointer;" data-act="open-cct" data-lender="cedar">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+                  <div class="card-box" style="padding:0.6875rem;border:1.5px solid var(--green);cursor:pointer;" data-act="open-cct" data-lender="cedar">
                     <span class="tag-pick">Lowest fixed cost</span>
-                    <b style="display:block;font-size:13px;margin:6px 0 2px;">Cedar &amp; Pine</b>
-                    <b style="display:block;font-size:15px;color:var(--green);">$${cedar.monthly}/mo · 24m</b>
-                    <span style="font-size:11px;color:var(--muted);">15.50% APR · $${cedar.total.toLocaleString()} total</span>
+                    <b style="display:block;font-size:0.8125rem;margin:0.375rem 0 2px;">Cedar &amp; Pine</b>
+                    <b style="display:block;font-size:0.9375rem;color:var(--green);">$${cedar.monthly}/mo · 24m</b>
+                    <span style="font-size:0.6875rem;color:var(--muted);">15.50% APR · $${cedar.total.toLocaleString()} total</span>
                   </div>
-                  <div class="card-box" style="padding:11px;cursor:pointer;" data-act="open-cct" data-lender="lonestar">
+                  <div class="card-box" style="padding:0.6875rem;cursor:pointer;" data-act="open-cct" data-lender="lonestar">
                     <span class="stage-pill">TX direct CAB</span>
-                    <b style="display:block;font-size:13px;margin:6px 0 2px;">LoneStar (TX)</b>
-                    <b style="display:block;font-size:13px;color:var(--ink);">Terms on portal</b>
-                    <span style="font-size:11px;color:var(--muted);">Fast direct-deposit funding</span>
+                    <b style="display:block;font-size:0.8125rem;margin:0.375rem 0 2px;">LoneStar (TX)</b>
+                    <b style="display:block;font-size:0.8125rem;color:var(--ink);">Terms on portal</b>
+                    <span style="font-size:0.6875rem;color:var(--muted);">Fast direct-deposit funding</span>
                   </div>
                 </div>` : ""}
             `).join("")}
@@ -1193,10 +1209,10 @@
             <b>Tap an example or type below</b>
             <button type="button" class="gp-link" data-act="go-state" data-id="10">Or pick cards ›</button>
           </div>
-          <div style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;flex-direction:column;gap:0.5625rem;">
             ${examples.map((ex) => `
-              <button type="button" class="card-box" style="padding:13px 14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-radius:13px;" data-act="use-example" data-val="${esc(ex)}">
-                <span style="font-size:12.8px;font-weight:700;color:var(--ink);">“${esc(ex)}”</span>
+              <button type="button" class="card-box" style="padding:0.8125rem 0.875rem;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-radius:0.8125rem;" data-act="use-example" data-val="${esc(ex)}">
+                <span style="font-size:0.8rem;font-weight:700;color:var(--ink);">“${esc(ex)}”</span>
                 <span style="color:var(--green);font-weight:800;">↗</span>
               </button>`).join("")}
           </div>
@@ -1222,7 +1238,7 @@
         <div class="card-box">
           <h3>Here’s what I understood</h3>
           <p class="card-sub">Review before continuing — tap any row to edit.</p>
-          <div style="margin-bottom:13px;">
+          <div style="margin-bottom:0.8125rem;">
             ${rows.map((r) => `
               <div class="confirm-row ${app.editingConfirmField === r.key ? "editing" : ""}" data-act="edit-confirm-row" data-field="${r.key}">
                 <div class="cr-left">
@@ -1247,17 +1263,17 @@
         <div class="msg-user">
           <div class="user-bubble">
             My score is 620, SSN •••-••-••••
-            <div style="font-size:10.5px;color:var(--err);margin-top:3px;font-weight:800;">🛡 9-digit number masked on device</div>
+            <div style="font-size:0.6562rem;color:var(--err);margin-top:0.1875rem;font-weight:800;">🛡 9-digit number masked on device</div>
           </div>
         </div>
         <div class="card-box" style="border:1.5px solid var(--amber-bd);background:var(--amber-bg);">
-          <b style="display:block;font-size:13.5px;color:var(--amber-fg);margin-bottom:4px;">Blocked locally · Never sent to AI chat</b>
-          <p style="margin:0;font-size:12px;color:var(--amber-fg);line-height:1.42;">
+          <b style="display:block;font-size:0.8438rem;color:var(--amber-fg);margin-bottom:0.25rem;">Blocked locally · Never sent to AI chat</b>
+          <p style="margin:0;font-size:0.75rem;color:var(--amber-fg);line-height:1.42;">
             We scrubbed those 9 digits on your phone before sending anything. You’ll only enter your SSN in Step 5’s encrypted soft-check box.
           </p>
         </div>
         <div class="card-box">
-          <div class="radio-card selected" style="margin-bottom:12px;">
+          <div class="radio-card selected" style="margin-bottom:0.75rem;">
             <div class="rc-text">
               <b>Fair credit (matched from 620)</b>
               <span>580 – 659 · Raw score is not stored</span>
@@ -1272,7 +1288,7 @@
     // --- 10: Step 1 Select Amount (REAL Smoothly Draggable Range Slider!) ---
     else if (app.flowStep === "amount") {
       const pct = (((app.amount - 500) / (35000 - 500)) * 100).toFixed(2);
-      const presets = [1000, 2000, 3000, 5000, 10000];
+      const presets = [1000, 3000, 5000, 10000];
       bodyHtml = `
         <div class="msg-user">
           <button type="button" class="change-link" data-act="go-state" data-id="02">Change</button>
@@ -1280,12 +1296,12 @@
         </div>
         <div class="msg-bara">
           <span class="bara-av-sm"></span>
-          <div class="bara-bubble">Got it — <b>${esc(g.label.toLowerCase())}</b>. Drag the slider or type how much you’d like to borrow.</div>
+          <div class="bara-bubble">Got it — <b>${esc(g.label.toLowerCase())}</b>. How much would you like to borrow?</div>
         </div>
-        <div class="card-box">
+        <div class="card-box amount-card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3>Loan amount</h3>
-            <span style="font-size:11.5px;font-weight:700;color:var(--muted);">$500 – $35,000</span>
+            <span style="font-size:0.75rem;font-weight:700;color:var(--muted);">$500 – $35,000</span>
           </div>
 
           <div class="amt-big-row">
@@ -1300,12 +1316,11 @@
           <div class="range-box">
             <input id="amtRangeSlider" class="real-range" type="range" min="500" max="35000" step="100"
               value="${app.amount}" style="--pct:${pct}%" aria-label="Drag loan amount" />
-            <div class="range-ticks"><span>$500</span><span>Drag in $100 steps</span><span>$35,000</span></div>
           </div>
 
-          <div class="chip-row" id="amtPresetRow">
+          <div class="amt-preset-grid" id="amtPresetRow">
             ${presets.map((v) => `
-              <button type="button" class="choice-chip ${app.amount === v ? "selected" : ""}" data-act="amt-preset" data-val="${v}">
+              <button type="button" class="amt-preset-btn ${app.amount === v ? "selected" : ""}" data-act="amt-preset" data-val="${v}">
                 ${money(v)}
               </button>`).join("")}
           </div>
@@ -1314,57 +1329,61 @@
             Continue with ${money(app.amount)} →
           </button>
         </div>`;
-      footerDockHtml = renderBaraComposer("step1Input", 'Or type amount & budget, e.g. "$4,200 under $180/mo"…', [
-        { label: "$3,000 under $150/mo", val: "Need $3,000, can pay $150/mo", mode: "send" },
-        { label: "$1,500 emergency", val: "$1,500 emergency cash", mode: "send" }
+      footerDockHtml = renderBaraComposer("step1Input", 'Type amount or budget, e.g. "$3,500"…', [
+        { label: "$3,000, under $150/mo", val: "Need $3,000, can pay $150/mo", mode: "send" },
+        { label: "Around $2,500", val: "$2,500", mode: "send" }
       ]);
     }
 
-    // --- 11: Step 2 Repayment Priority (Strict Circular Radio) ---
+    // --- 11: Step 2 Repayment Priority (Sculpted Tray + Strict Circular Radio) ---
     else if (app.flowStep === "priority") {
       bodyHtml = `
-        <div class="msg-user">
+        <div class="prior-strip">
+          <b>${esc(g.label)} · ${money(app.amount)}</b>
           <button type="button" class="change-link" data-act="go-state" data-id="10">Change</button>
-          <div class="user-bubble">${esc(g.label)} · ${money(app.amount)}</div>
         </div>
         <div class="msg-bara">
           <span class="bara-av-sm"></span>
           <div class="bara-bubble">What matters most to you for this <b>${money(app.amount)}</b> loan? Choose one — we’ll sort your examples by it.</div>
         </div>
-        <div class="radio-stack">
-          ${PRIORITIES.map((p) => `
-            <div class="radio-card ${app.priority === p.id ? "selected" : ""}" data-act="pick-priority" data-id="${p.id}" role="radio" aria-checked="${app.priority === p.id}">
-              <i class="prio-ico" style="background-image:url('${p.art}')"></i>
-              <div class="rc-text"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></div>
-              <span class="radio-dot"></span>
-            </div>`).join("")}
+        <div class="sculpted-tray">
+          <div class="radio-stack">
+            ${PRIORITIES.map((p) => `
+              <div class="radio-card ${app.priority === p.id ? "selected" : ""}" data-act="pick-priority" data-id="${p.id}" role="radio" aria-checked="${app.priority === p.id}">
+                <i class="prio-ico" style="background-image:url('${p.art}')"></i>
+                <div class="rc-text"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></div>
+                <span class="radio-dot"></span>
+              </div>`).join("")}
+          </div>
         </div>`;
-      footerDockHtml = renderBaraComposer("step2Input", "Or tell Bara your repayment preference…", [
+      footerDockHtml = renderBaraComposer("step2Input", "Ask Bara or type your preference…", [
         { label: "Keep monthly under $150", val: "Keep monthly under $150/mo", mode: "send" },
-        { label: "Pay off in 18 months", val: "Pay off faster in 18 months", mode: "send" }
+        { label: "Pay off in 12 months", val: "Pay off faster in 12 months", mode: "send" }
       ]);
     }
 
-    // --- 12: Step 3 Self-Reported Credit (Strict Circular Radio) ---
+    // --- 12: Step 3 Self-Reported Credit (Sculpted Tray + Strict Circular Radio) ---
     else if (app.flowStep === "credit") {
       const pLabel = (PRIORITIES.find((p) => p.id === app.priority) || PRIORITIES[0]).label;
       bodyHtml = `
-        <div class="msg-user">
+        <div class="prior-strip">
+          <b>${esc(g.label)} · ${money(app.amount)} · ${esc(pLabel)}</b>
           <button type="button" class="change-link" data-act="go-state" data-id="11">Change</button>
-          <div class="user-bubble">${money(app.amount)} · ${esc(pLabel)}</div>
         </div>
         <div class="msg-bara">
           <span class="bara-av-sm"></span>
           <div class="bara-bubble">Roughly how would you describe your credit? <b>Self-reported only</b> — this doesn’t pull your credit.</div>
         </div>
-        <div class="radio-stack">
-          ${CREDITS.map((c) => `
-            <div class="radio-card ${app.credit === c.id ? "selected" : ""}" data-act="pick-credit" data-id="${c.id}" role="radio" aria-checked="${app.credit === c.id}">
-              <div class="rc-text"><b>${esc(c.label)}</b><span>${esc(c.desc)}</span></div>
-              <span class="radio-dot"></span>
-            </div>`).join("")}
+        <div class="sculpted-tray">
+          <div class="radio-stack">
+            ${CREDITS.map((c) => `
+              <div class="radio-card ${app.credit === c.id ? "selected" : ""}" data-act="pick-credit" data-id="${c.id}" role="radio" aria-checked="${app.credit === c.id}">
+                <div class="rc-text"><b>${esc(c.label)}</b><span>${esc(c.desc)}</span></div>
+                <span class="radio-dot"></span>
+              </div>`).join("")}
+          </div>
         </div>`;
-      footerDockHtml = renderBaraComposer("step3Input", 'Type score (e.g. "around 640") or question…', [
+      footerDockHtml = renderBaraComposer("step3Input", "Not sure? Ask Bara how credit affects APR…", [
         { label: "My score is around 630", val: "My credit score is around 630", mode: "send" },
         { label: "Not sure — continue", val: "not sure", mode: "send" }
       ]);
@@ -1392,12 +1411,12 @@
                 <input id="cmpEmailInput" class="real-input" type="email" value="${esc(app.profile.email)}" placeholder="name@example.com" />
               </div>
               ${app.errors.compareEmail ? `<p class="field-err-msg">${esc(app.errors.compareEmail)}</p>` : ""}
-              ${typoFix ? `<div style="margin-top:6px;"><button type="button" class="choice-chip selected" data-act="fix-email-typo" data-fix="${esc(typoFix)}">Did you mean ${esc(typoFix)}?</button></div>` : ""}
+              ${typoFix ? `<div style="margin-top:0.375rem;"><button type="button" class="choice-chip selected" data-act="fix-email-typo" data-fix="${esc(typoFix)}">Did you mean ${esc(typoFix)}?</button></div>` : ""}
             </div>
             <button type="submit" class="btn-primary">Show my comparison →</button>
           </form>
         ` : `
-          <div id="compareCardsTopAnchor" class="summary-acc" style="padding:8px 12px;">
+          <div id="compareCardsTopAnchor" class="summary-acc" style="padding:0.5rem 0.75rem;">
             <div class="sa-left">
               <span class="sa-done-dot">✓</span>
               <div class="sa-copy"><span>Copy sent to <b>${esc(app.profile.email)}</b></span></div>
@@ -1415,12 +1434,12 @@
 
           <div class="quick-chips-scroll" style="padding-bottom:2px;">
             ${PRIORITIES.map((p) => `
-              <button type="button" class="choice-chip ${app.sortBy === p.id ? "selected" : ""}" style="padding:5px 10px;font-size:11.3px;" data-act="sort-compare" data-sort="${p.id}">
+              <button type="button" class="choice-chip ${app.sortBy === p.id ? "selected" : ""}" style="padding:0.3125rem 0.625rem;font-size:0.7063rem;" data-act="sort-compare" data-sort="${p.id}">
                 ${esc(p.label)}
               </button>`).join("")}
           </div>
 
-          <div id="compareLenderList" style="display:flex;flex-direction:column;gap:9px;">
+          <div id="compareLenderList" style="display:flex;flex-direction:column;gap:0.5625rem;">
             ${quotes.map((q, idx) => {
               const checked = !!app.compareSelected[q.id];
               const limit = app.monthlyBudget || 150;
@@ -1441,13 +1460,13 @@
                     <div><span>Total repay</span><b>$${q.total.toLocaleString()}</b></div>
                   </div>
                   <div class="lc-foot">
-                    <span class="${under ? "budget-ok" : "budget-over"}">${under ? "Within $" + limit + "/mo budget" : "$" + (q.monthly - limit) + " over $" + limit + "/mo"}</span>
+                    <span class="budget-pill ${under ? "budget-pill-ok" : "budget-pill-over"}">${under ? "Within $" + limit + "/mo budget" : "$" + (q.monthly - limit) + " over $" + limit + "/mo"}</span>
                     <span>${money(app.amount)} + $${q.cost.toLocaleString()} interest</span>
                   </div>
                 </div>`;
             }).join("")}
 
-            <div style="font-size:11px;font-weight:800;color:var(--muted);margin-top:2px;">ALSO AVAILABLE TO CHECK (EXACT TERMS AFTER REVIEW)</div>
+            <div style="font-size:0.6875rem;font-weight:800;color:var(--muted);margin-top:2px;">ALSO AVAILABLE TO CHECK (EXACT TERMS AFTER REVIEW)</div>
             <div class="lender-card ${app.compareSelected.lonestar ? "is-checked" : ""}" data-act="toggle-cmp-lender" data-id="lonestar">
               <div class="lc-head" style="margin-bottom:0;">
                 <span class="lc-monogram" style="background:#7A4B27">L</span>
@@ -1478,9 +1497,9 @@
             <div class="msg-user"><div class="user-bubble">${esc(app.pendingQuestion || "What if I want to pay off early?")}</div></div>
             <div class="msg-bara">
               <span class="bara-av-sm bara-breathe"></span>
-              <div class="bara-bubble" style="display:flex;align-items:center;gap:9px;">
+              <div class="bara-bubble" style="display:flex;align-items:center;gap:0.5625rem;">
                 <span class="typing-dots"><i></i><i></i><i></i></span>
-                <span style="font-size:12px;color:var(--muted);font-weight:600;">Bara is checking example terms…</span>
+                <span style="font-size:0.75rem;color:var(--muted);font-weight:600;">Bara is checking example terms…</span>
               </div>
             </div>` : ""}
         `}`;
@@ -1491,11 +1510,11 @@
             <div class="bottom-dock">
               <div class="composer-pill" style="background:var(--paper);">
                 <span class="sparkle-ico">${ICO.sparkle}</span>
-                <span style="flex:1;font-size:12.5px;color:var(--muted);font-weight:600;padding:6px 0;">Bara is replying…</span>
+                <span style="flex:1;font-size:0.7812rem;color:var(--muted);font-weight:600;padding:0.375rem 0;">Bara is replying…</span>
                 <button type="button" class="send-circle" style="background:var(--err);" data-act="stop-ai-reply" title="Stop reply">■</button>
               </div>
               <div class="guard-hint">Tap ■ to stop reply · Don’t include SSN or bank details.</div>
-              <div class="gesture-bar" style="height:12px;"><i></i></div>
+              <div class="gesture-bar" style="height:0.75rem;"><i></i></div>
             </div>`;
         } else {
           footerDockHtml = renderBaraComposer("compareChatInput", "Ask Bara to compare these examples…", [
@@ -1516,7 +1535,7 @@
 
       bodyHtml = `
         ${errCount > 0 ? `
-          <div style="background:var(--err-bg);border:1.5px solid var(--err);border-radius:13px;padding:9px 12px;display:flex;align-items:center;gap:8px;color:var(--err);font-size:12px;font-weight:800;">
+          <div style="background:var(--err-bg);border:1.5px solid var(--err);border-radius:0.8125rem;padding:0.5625rem 0.75rem;display:flex;align-items:center;gap:0.5rem;color:var(--err);font-size:0.75rem;font-weight:800;">
             <span>!</span><span>Check the ${errCount} highlighted field${errCount > 1 ? "s" : ""} below — errors clear as you edit.</span>
           </div>` : `
           <div class="msg-bara">
@@ -1524,14 +1543,15 @@
             <div class="bara-bubble">Almost done. Review or edit your shared details and authorize a <b>soft credit check</b> — zero impact on your credit score.</div>
           </div>`}
 
+        <div class="sculpted-tray" style="gap:0.4375rem;padding:0.4375rem;border-radius:1.25rem;">
         <!-- Section 1/3: About You -->
         ${app.editingSection === "about" ? `
           <div class="card-box" style="border:1.5px solid var(--green);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
               <h3>1/3 · About you</h3>
               <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="save-section" data-sec="about">Done ✓</button>
             </div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
               <div class="form-group">
                 <label class="form-label">First name</label>
                 <div class="field-wrap ${app.errors.firstName ? "invalid" : ""}">
@@ -1577,7 +1597,7 @@
         <!-- Section 2/3: Phone & Home -->
         ${app.editingSection === "contact" ? `
           <div class="card-box" style="border:1.5px solid var(--green);">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
               <h3>2/3 · Phone &amp; home</h3>
               <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="save-section" data-sec="contact">Done ✓</button>
             </div>
@@ -1595,7 +1615,7 @@
               </div>
               ${app.errors.street ? `<p class="field-err-msg">${esc(app.errors.street)}</p>` : ""}
             </div>
-            <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;">
+            <div style="display:grid;grid-template-columns:6.875rem 1fr;gap:0.5rem;">
               <div class="form-group">
                 <label class="form-label">ZIP code</label>
                 <div class="field-wrap ${app.errors.zip ? "invalid" : ""}">
@@ -1630,12 +1650,13 @@
             </div>
             <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="open-section" data-sec="contact">Edit</button>
           </div>`}
+        </div>
 
         <!-- Section 3/3: Income + SSN Soft Check -->
         <div class="card-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
             <h3>3/3 · Income &amp; soft check</h3>
-            <span class="soft-badge" style="font-size:10.5px;">🔒 256-bit TLS</span>
+            <span class="soft-badge" style="font-size:0.6562rem;">🔒 256-bit TLS</span>
           </div>
 
           ${app.editingSection === "income" ? `
@@ -1648,7 +1669,7 @@
             <div class="form-group">
               <label class="form-label"><span>Monthly income (before taxes)</span><span style="color:var(--green);">~$${annualEst.toLocaleString()}/yr</span></label>
               <div class="field-wrap ${app.errors.monthlyIncome ? "invalid" : ""}">
-                <span style="font-weight:800;color:var(--green);margin-right:4px;">$</span>
+                <span style="font-weight:800;color:var(--green);margin-right:0.25rem;">$</span>
                 <input class="real-input" type="text" inputmode="numeric" data-pfield="monthlyIncome" value="${esc(p.monthlyIncome)}" placeholder="4500" />
               </div>
               ${Number(p.monthlyIncome) > 40000 ? `<div class="amber-notice">Please confirm $${Number(p.monthlyIncome).toLocaleString()} is your <b>monthly</b> (not annual) income.</div>` : ""}
@@ -1663,9 +1684,9 @@
               </div>
             </div>
           ` : `
-            <div style="display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:11px;padding:9px 11px;margin-bottom:11px;">
-              <div style="font-size:12px;">
-                <span style="color:var(--muted);display:block;font-size:10.8px;">Pre-tax monthly income · ${esc(freqLabel)}</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:0.6875rem;padding:0.5625rem 0.6875rem;margin-bottom:0.6875rem;">
+              <div style="font-size:0.75rem;">
+                <span style="color:var(--muted);display:block;font-size:0.675rem;">Pre-tax monthly income · ${esc(freqLabel)}</span>
                 <b>$${(Number(p.monthlyIncome) || 0).toLocaleString()} / mo</b> · ${esc(p.employer.trim())}
               </div>
               <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="open-section" data-sec="income">Edit</button>
@@ -1675,7 +1696,7 @@
           <div class="form-group">
             <label class="form-label">
               <span>Social Security number (9 digits)</span>
-              <span style="color:var(--green);font-size:11px;">Soft check only</span>
+              <span style="color:var(--green);font-size:0.6875rem;">Soft check only</span>
             </label>
             <div class="field-wrap ${app.errors.ssn ? "invalid" : ""}">
               <input id="ssnRealInput" class="real-input" type="${p.showSsn ? "text" : "password"}" inputmode="numeric"
@@ -1685,9 +1706,9 @@
             ${app.errors.ssn ? `<p class="field-err-msg">${esc(app.errors.ssn)}</p>` : `<p class="field-hint">Encrypted · Omitted from saved account summaries.</p>`}
           </div>
 
-          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:4px 0;">
-            <input type="checkbox" ${p.fcraConsent ? "checked" : ""} data-act="toggle-fcra" style="width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none;" />
-            <span style="font-size:11.6px;line-height:1.45;color:var(--ink-2);">
+          <label class="fcra-consent-box">
+            <input type="checkbox" ${p.fcraConsent ? "checked" : ""} data-act="toggle-fcra" style="width:1.1875rem;height:1.1875rem;margin-top:2px;accent-color:var(--green);flex:none;" />
+            <span style="font-size:0.725rem;line-height:1.45;color:var(--ink-2);">
               I authorize <b>soft credit inquiries</b> under the FCRA with my selected providers and agree to the
               <button type="button" class="gp-link" data-act="open-policy" data-tab="esign">E-Sign</button>,
               <button type="button" class="gp-link" data-act="open-policy" data-tab="privacy">Privacy Notice</button> &amp;
@@ -1698,27 +1719,27 @@
         </div>`;
 
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" data-act="submit-step5">Check available options →</button>
           <div class="guard-hint">Zero impact on your credit score · Not a loan application yet</div>
-          <div class="gesture-bar" style="height:12px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.75rem;"><i></i></div>
         </div>`;
     }
 
     // --- 32: Step 6 Precheck Polling Waiting State ---
     else if (app.flowStep === "checking") {
       bodyHtml = `
-        <div class="card-box" style="text-align:center;padding:20px 16px;">
-          <div style="width:108px;height:108px;margin:0 auto 10px;background:url('state-1-checking.png') center/contain no-repeat;" class="bara-breathe"></div>
-          <h3 style="font-size:17px;">Checking your options…</h3>
+        <div class="card-box" style="text-align:center;padding:1.25rem 1rem;">
+          <div style="width:6.75rem;height:6.75rem;margin:0 auto 0.625rem;background:url('state-1-checking.png') center/contain no-repeat;" class="bara-breathe"></div>
+          <h3 style="font-size:1.0625rem;">Checking your options…</h3>
           <p class="card-sub" style="margin-bottom:0;">Waiting for your selected providers on ${money(app.amount)} · Soft inquiry only.</p>
         </div>
-        <div class="card-box" style="display:flex;flex-direction:column;gap:9px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+        <div class="card-box" style="display:flex;flex-direction:column;gap:0.5625rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7812rem;">
             <span><b>Cedar &amp; Pine</b> · Fixed installment</span>
             <span class="tag-pick">Ready ✓</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7812rem;">
             <span><b>LoneStar Direct (TX)</b> · Verifying TX rules…</span>
             <span style="color:var(--muted);font-weight:700;">Pending…</span>
           </div>
@@ -1727,9 +1748,9 @@
           🛡 Do not submit a duplicate request — tap below to query this same request ID.
         </div>`;
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" data-act="go-state" data-id="18">Check request status</button>
-          <div class="gesture-bar" style="height:12px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.75rem;"><i></i></div>
         </div>`;
     }
 
@@ -1767,7 +1788,7 @@
         </div>
 
         <div class="lender-card ${txOk && app.matchedSelected.lonestar ? "is-checked" : ""} ${!txOk ? "is-disabled" : ""}" data-act="toggle-matched" data-id="lonestar">
-          <div class="lc-head" style="margin-bottom:7px;">
+          <div class="lc-head" style="margin-bottom:0.4375rem;">
             <span class="lc-monogram" style="background:#7A4B27">L</span>
             <div class="lc-title">
               <b>LoneStar Direct (TX) ${txOk ? '<span class="tag-pick">Matched</span>' : ""}</b>
@@ -1775,23 +1796,23 @@
             </div>
             ${txOk ? `<span class="chk-box ${app.matchedSelected.lonestar ? "checked" : ""}">${app.matchedSelected.lonestar ? ICO.check : ""}</span>` : ""}
           </div>
-          ${txOk ? `<div style="background:var(--paper);border-radius:9px;padding:7px 9px;font-size:11.3px;font-weight:700;color:var(--ink-2);">📋 Needs next: Photo ID · Bank &amp; tenure · Payday · Job tenure</div>` : ""}
+          ${txOk ? `<div style="background:var(--paper);border-radius:0.5625rem;padding:0.4375rem 0.5625rem;font-size:0.7063rem;font-weight:700;color:var(--ink-2);">📋 Needs next: Photo ID · Bank &amp; tenure · Payday · Job tenure</div>` : ""}
         </div>
 
-        <div style="font-size:11px;font-weight:800;color:var(--muted);">NOT MATCHED TODAY</div>
-        <div class="lender-card is-disabled" style="padding:10px 12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+        <div style="font-size:0.6875rem;font-weight:800;color:var(--muted);">NOT MATCHED TODAY</div>
+        <div class="lender-card is-disabled" style="padding:0.625rem 0.75rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
             <span><b>Brightpath Credit</b> · Did not match criteria</span>
             <span style="color:var(--muted);font-weight:700;">Unavailable</span>
           </div>
         </div>`;
 
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" ${selCount === 0 ? "disabled" : ""} data-act="continue-from-results">
             ${selCount === 0 ? "Choose at least 1 provider" : "Continue with " + selCount + (selCount === 1 ? " provider" : " providers") + " →"}
           </button>
-          <div class="gesture-bar" style="height:12px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.75rem;"><i></i></div>
         </div>`;
     }
 
@@ -1821,19 +1842,19 @@
         </div>
 
         <div class="card-box">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
             <h3>LoneStar Direct (TX) details</h3>
             <span class="tag-pick">Needed by LoneStar</span>
           </div>
 
           <!-- 1. Government Photo ID -->
-          <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">1. Government photo ID</div>
-          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:9px;">
+          <div style="font-size:0.7812rem;font-weight:800;margin-bottom:0.375rem;">1. Government photo ID</div>
+          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:0.5625rem;">
             ${[[2, "Driver’s license"], [11, "U.S. passport"], [9, "Military ID"], [20, "Green card"]].map(([v, l]) => `
               <button type="button" class="seg-pill ${p.photoIdType === v ? "selected" : ""}" data-act="set-photo-type" data-val="${v}">${l}</button>
             `).join("")}
           </div>
-          <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-bottom:13px;">
+          <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:0.5rem;margin-bottom:0.8125rem;">
             <div>
               <label class="form-label">ID number</label>
               <div class="field-wrap ${app.errors.photoIdNumber ? "invalid" : ""}">
@@ -1853,18 +1874,18 @@
           </div>
 
           <!-- 2. Bank Account & Tenure + 42 Excluded ABA Check -->
-          <div style="border-top:1px solid #EFEAE0;padding-top:11px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12.5px;font-weight:800;">2. Deposit bank account</span>
+          <div style="border-top:1px solid #EFEAE0;padding-top:0.6875rem;margin-bottom:0.375rem;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.7812rem;font-weight:800;">2. Deposit bank account</span>
             <button type="button" class="gp-link" data-act="test-chime-aba" title="Test 42-item excluded ABA list">Test Chime ABA</button>
           </div>
-          <div class="seg-pills" style="margin-bottom:9px;">
+          <div class="seg-pills" style="margin-bottom:0.5625rem;">
             <button type="button" class="seg-pill ${p.accountType === "C" ? "selected" : ""}" data-act="set-str" data-key="accountType" data-val="C">Checking</button>
             <button type="button" class="seg-pill ${p.accountType === "S" ? "selected" : ""}" data-act="set-str" data-key="accountType" data-val="S">Savings</button>
           </div>
           <div class="form-group">
             <label class="form-label">
               <span>9-digit ABA routing number</span>
-              ${abaChecksumOk && !excl.routingNumber ? `<span style="color:var(--green);font-size:11px;">Verified ✓</span>` : ""}
+              ${abaChecksumOk && !excl.routingNumber ? `<span style="color:var(--green);font-size:0.6875rem;">Verified ✓</span>` : ""}
             </label>
             <div class="field-wrap ${app.errors.routingNumber ? "invalid" : ""}">
               <input class="real-input" type="text" inputmode="numeric" maxlength="9" data-pfield="routingNumber" value="${esc(p.routingNumber)}" placeholder="111000025" />
@@ -1891,7 +1912,7 @@
           </div>
 
           <!-- 3. Direct Deposit & Soft-Mint Payday Chips -->
-          <div style="border-top:1px solid #EFEAE0;padding-top:11px;margin-bottom:6px;font-size:12.5px;font-weight:800;">3. Direct deposit &amp; next payday</div>
+          <div style="border-top:1px solid #EFEAE0;padding-top:0.6875rem;margin-bottom:0.375rem;font-size:0.7812rem;font-weight:800;">3. Direct deposit &amp; next payday</div>
           <div class="form-group">
             <label class="form-label">Is your pay deposited directly into this account?</label>
             <div class="seg-pills">
@@ -1902,7 +1923,7 @@
           </div>
           <div class="form-group">
             <label class="form-label">Next payday</label>
-            <div class="chip-row" style="margin-bottom:7px;">
+            <div class="chip-row" style="margin-bottom:0.4375rem;">
               ${paydays.map((d) => `
                 <button type="button" class="choice-chip ${p.nextPayDate === d.val ? "selected" : ""}" data-act="set-str" data-key="nextPayDate" data-val="${d.val}">
                   ${p.nextPayDate === d.val ? "✓ " : ""}${d.label}
@@ -1914,7 +1935,7 @@
           </div>
 
           <!-- 4. Employment Tenure -->
-          <div style="border-top:1px solid #EFEAE0;padding-top:11px;margin-bottom:6px;font-size:12.5px;font-weight:800;">4. Time at current employer</div>
+          <div style="border-top:1px solid #EFEAE0;padding-top:0.6875rem;margin-bottom:0.375rem;font-size:0.7812rem;font-weight:800;">4. Time at current employer</div>
           <div class="seg-pills" style="grid-template-columns:repeat(4,1fr);">
             ${[[0, "< 3m"], [3, "3–12m"], [12, "1–2y"], [24, "2+ yrs"]].map(([v, l]) => `
               <button type="button" class="seg-pill ${p.monthsInEmployment === v ? "selected" : ""}" data-act="set-num" data-key="monthsInEmployment" data-val="${v}">${l}</button>
@@ -1924,14 +1945,14 @@
         </div>`;
 
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" ${recipients.length === 0 ? "disabled" : ""} data-act="submit-tx-details">
             ${recipients.length === 0 ? "No eligible providers — change selection" : "Submit to " + (recipients.length === 2 ? "2 selected providers" : recipients[0]) + " →"}
           </button>
-          <div style="text-align:center;margin-top:4px;">
-            <button type="button" class="btn-text" style="font-size:11.5px;padding:3px;" data-act="go-state" data-id="18">Change selected providers</button>
+          <div style="text-align:center;margin-top:0.25rem;">
+            <button type="button" class="btn-text" style="font-size:0.7188rem;padding:0.1875rem;" data-act="go-state" data-id="18">Change selected providers</button>
           </div>
-          <div class="gesture-bar" style="height:10px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.625rem;"><i></i></div>
         </div>`;
     }
 
@@ -1952,7 +1973,7 @@
               <span>${money(app.amount)} · Est. $${cedar.monthly}/mo · 15.50% APR (24m)</span>
             </div>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--mint-soft);border-radius:10px;padding:7px 10px;margin-bottom:10px;font-size:11.5px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--mint-soft);border-radius:0.625rem;padding:0.4375rem 0.625rem;margin-bottom:0.625rem;font-size:0.7188rem;">
             <span id="txtDeliveryCountdown" style="font-weight:700;color:var(--green);">
               ${app.deliveryAutoCancelled ? "Auto-open cancelled · Tap below anytime" : "Auto-opening secure review in " + app.deliveryCountdown + "s…"}
             </span>
@@ -1964,7 +1985,7 @@
         </div>
 
         <div class="card-box">
-          <div class="lc-head" style="margin-bottom:10px;">
+          <div class="lc-head" style="margin-bottom:0.625rem;">
             <span class="lc-monogram" style="background:#7A4B27">L</span>
             <div class="lc-title">
               <b>LoneStar Direct (TX) <span class="tag-pick">✓ Accepted</span></b>
@@ -1976,18 +1997,18 @@
 
         ${!app.isSignedIn ? `
           <div class="card-box" style="background:var(--paper);">
-            <b style="display:block;font-size:13px;margin-bottom:3px;">Keep these accepted links for 7 days?</b>
-            <p style="margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.4;">Save your offer summary across sessions — we omit your SSN, phone &amp; bank numbers.</p>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-              <button type="button" class="btn-outline" style="height:38px;font-size:12px;border-color:var(--green);color:var(--green);" data-act="go-state" data-id="26">Create account</button>
-              <button type="button" class="btn-outline" style="height:38px;font-size:12px;" data-act="go-state" data-id="30">Log in</button>
+            <b style="display:block;font-size:0.8125rem;margin-bottom:0.1875rem;">Keep these accepted links for 7 days?</b>
+            <p style="margin:0 0 0.625rem;font-size:0.7188rem;color:var(--muted);line-height:1.4;">Save your offer summary across sessions — we omit your SSN, phone &amp; bank numbers.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+              <button type="button" class="btn-outline" style="height:2.375rem;font-size:0.75rem;border-color:var(--green);color:var(--green);" data-act="go-state" data-id="26">Create account</button>
+              <button type="button" class="btn-outline" style="height:2.375rem;font-size:0.75rem;" data-act="go-state" data-id="30">Log in</button>
             </div>
           </div>` : ""}`;
 
       footerDockHtml = `
         <div class="bottom-dock" style="text-align:center;">
           <button type="button" class="btn-text" data-act="fresh-start">Start a new search</button>
-          <div class="gesture-bar" style="height:10px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.625rem;"><i></i></div>
         </div>`;
     }
 
@@ -1999,27 +2020,27 @@
           <div class="bara-bubble">None of our direct lenders matched ${money(app.amount)} today (zero impact on your credit score). These vetted US partner networks may have additional options:</div>
         </div>
         <div class="card-box" style="border:1.5px solid var(--amber-bd);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
             <span class="stage-pill" style="background:var(--amber-bg);color:var(--amber-fg);">External partner · Leaves Credybara</span>
             ${!app.partnerAutoCancelled ? `<button type="button" class="gp-link" data-act="cancel-partner-auto">Cancel ${app.partnerCountdown}s</button>` : ""}
           </div>
-          <b style="font-size:15px;display:block;">Round Sky Loan Network</b>
-          <span style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:10px;">roundsky.com · $500 – $10,000 · All credit considered</span>
+          <b style="font-size:0.9375rem;display:block;">Round Sky Loan Network</b>
+          <span style="font-size:0.7188rem;color:var(--muted);display:block;margin-bottom:0.625rem;">roundsky.com · $500 – $10,000 · All credit considered</span>
           <button id="btnPartnerAuto" type="button" class="btn-primary" data-act="open-cct" data-lender="roundsky">
             ${app.partnerAutoCancelled ? "Check Round Sky ↗" : "Check Round Sky (" + app.partnerCountdown + "s) ↗"}
           </button>
         </div>
         <div class="card-box">
-          <b style="font-size:14px;display:block;">Lead Stack Media</b>
-          <span style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:10px;">leadstackmedia.com · $300 – $5,000 installment network</span>
+          <b style="font-size:0.875rem;display:block;">Lead Stack Media</b>
+          <span style="font-size:0.7188rem;color:var(--muted);display:block;margin-bottom:0.625rem;">leadstackmedia.com · $300 – $5,000 installment network</span>
           <button type="button" class="btn-outline" data-act="open-cct" data-lender="roundsky">Visit Lead Stack Media ↗</button>
         </div>
-        <p style="font-size:10.8px;color:var(--muted);line-height:1.4;margin:0 2px;">Advertiser disclosure: Credybara may receive referral compensation from partner networks. Source affiliate channels are automatically excluded to prevent redirect loops.</p>`;
+        <p style="font-size:0.675rem;color:var(--muted);line-height:1.4;margin:0 2px;">Advertiser disclosure: Credybara may receive referral compensation from partner networks. Source affiliate channels are automatically excluded to prevent redirect loops.</p>`;
       footerDockHtml = `
         <div class="bottom-dock" style="text-align:center;">
           <button type="button" class="btn-text" data-act="go-state" data-id="10">Change loan amount</button> ·
           <button type="button" class="btn-text" data-act="fresh-start">Start a new search</button>
-          <div class="gesture-bar" style="height:10px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.625rem;"><i></i></div>
         </div>`;
     }
 
@@ -2031,51 +2052,51 @@
           <span class="bara-av-sm"></span>
           <div class="bara-bubble"><b>None of these lenders can continue right now.</b> This soft check had zero impact on your credit score.</div>
         </div>
-        <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
-          <div style="display:flex;justify-content:space-between;font-size:12.2px;">
+        <div class="card-box" style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.7625rem;">
             <span><b>Cedar &amp; Pine</b> · No ${money(app.amount)} offer today</span>
             <span style="color:var(--muted);font-weight:700;">Unavailable</span>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:12.2px;border-top:1px solid #EFEAE0;padding-top:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.7625rem;border-top:1px solid #EFEAE0;padding-top:0.5rem;">
             <span><b>LoneStar Direct (TX)</b> · Criteria not met</span>
             <span style="color:var(--muted);font-weight:700;">Unavailable</span>
           </div>
         </div>
         <div class="card-box" style="background:var(--paper);">
-          <h3 style="font-size:14px;">Adjust your request &amp; re-check</h3>
+          <h3 style="font-size:0.875rem;">Adjust your request &amp; re-check</h3>
           <p class="card-sub">Your Step 1–5 profile is still filled in — no need to retype.</p>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <button type="button" class="card-box" style="padding:11px 12px;text-align:left;cursor:pointer;border:1.5px solid var(--green);background:var(--mint);" data-act="try-lower-amt" data-val="${lowerSuggestion}">
-              <b style="display:block;font-size:13px;color:#143327;">1. Try a smaller amount (e.g. ${money(lowerSuggestion)}) ›</b>
-              <span style="font-size:11.3px;color:var(--ink-2);">Smaller installment requests have broader approval thresholds</span>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <button type="button" class="card-box" style="padding:0.6875rem 0.75rem;text-align:left;cursor:pointer;border:1.5px solid var(--green);background:var(--mint);" data-act="try-lower-amt" data-val="${lowerSuggestion}">
+              <b style="display:block;font-size:0.8125rem;color:#143327;">1. Try a smaller amount (e.g. ${money(lowerSuggestion)}) ›</b>
+              <span style="font-size:0.7063rem;color:var(--ink-2);">Smaller installment requests have broader approval thresholds</span>
             </button>
-            <button type="button" class="card-box" style="padding:11px 12px;text-align:left;cursor:pointer;" data-act="go-state" data-id="16">
-              <b style="display:block;font-size:13px;">2. Double-check pre-tax income &amp; pay schedule ›</b>
-              <span style="font-size:11.3px;color:var(--muted);">Make sure you entered gross pre-tax income, not take-home pay</span>
+            <button type="button" class="card-box" style="padding:0.6875rem 0.75rem;text-align:left;cursor:pointer;" data-act="go-state" data-id="16">
+              <b style="display:block;font-size:0.8125rem;">2. Double-check pre-tax income &amp; pay schedule ›</b>
+              <span style="font-size:0.7063rem;color:var(--muted);">Make sure you entered gross pre-tax income, not take-home pay</span>
             </button>
-            <div style="font-size:11.2px;color:var(--muted);padding:4px 2px 0;line-height:1.4;">
+            <div style="font-size:0.7rem;color:var(--muted);padding:0.25rem 2px 0;line-height:1.4;">
               3. Facing urgent overdue bills? Free nonprofit credit counselors at <b>NFCC.org</b> can help without taking on debt.
             </div>
           </div>
         </div>`;
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" data-act="try-lower-amt" data-val="${lowerSuggestion}">Change loan amount →</button>
-          <div style="text-align:center;margin-top:3px;">
-            <button type="button" class="btn-text" style="font-size:12px;" data-act="go-state" data-id="16">Edit details</button> ·
-            <button type="button" class="btn-text" style="font-size:12px;" data-act="fresh-start">Start a new search</button>
+          <div style="text-align:center;margin-top:0.1875rem;">
+            <button type="button" class="btn-text" style="font-size:0.75rem;" data-act="go-state" data-id="16">Edit details</button> ·
+            <button type="button" class="btn-text" style="font-size:0.75rem;" data-act="fresh-start">Start a new search</button>
           </div>
-          <div class="gesture-bar" style="height:10px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.625rem;"><i></i></div>
         </div>`;
     }
 
     // --- 33: Connection Timeout / Offline Non-Credit-Decision ---
     else if (app.flowStep === "conn_error") {
       bodyHtml = `
-        <div class="card-box" style="text-align:center;padding:22px 16px;">
-          <div style="width:104px;height:104px;margin:0 auto 10px;background:url('state-2-connection.png') center/contain no-repeat;"></div>
-          <span class="soft-badge" style="margin-bottom:8px;">${ICO.shield} This is not a credit decision</span>
-          <h3 style="font-size:17px;">We couldn’t complete the check</h3>
+        <div class="card-box" style="text-align:center;padding:1.375rem 1rem;">
+          <div style="width:6.5rem;height:6.5rem;margin:0 auto 0.625rem;background:url('state-2-connection.png') center/contain no-repeat;"></div>
+          <span class="soft-badge" style="margin-bottom:0.5rem;">${ICO.shield} This is not a credit decision</span>
+          <h3 style="font-size:1.0625rem;">We couldn’t complete the check</h3>
           <p class="card-sub" style="margin-bottom:0;">A provider connection timed out or your phone lost signal. Your credit score was not affected.</p>
         </div>
         <div class="summary-acc">
@@ -2089,40 +2110,40 @@
           <span class="tag-pick">Draft safe</span>
         </div>`;
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" data-act="go-state" data-id="32">↻ Try checking again</button>
-          <div style="text-align:center;margin-top:3px;">
+          <div style="text-align:center;margin-top:0.1875rem;">
             <button type="button" class="btn-text" data-act="exit-flow-draft">Return to Home (resume anytime)</button>
           </div>
-          <div class="gesture-bar" style="height:10px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.625rem;"><i></i></div>
         </div>`;
     }
 
     // --- 34: Precheck No-Match without Partner ---
     else if (app.flowStep === "no_match") {
       bodyHtml = `
-        <div class="card-box" style="text-align:center;padding:20px 16px;">
-          <div style="width:104px;height:104px;margin:0 auto 10px;background:url('state-3-nomatch.png') center/contain no-repeat;"></div>
-          <h3 style="font-size:17px;">No matching options this time</h3>
+        <div class="card-box" style="text-align:center;padding:1.25rem 1rem;">
+          <div style="width:6.5rem;height:6.5rem;margin:0 auto 0.625rem;background:url('state-3-nomatch.png') center/contain no-repeat;"></div>
+          <h3 style="font-size:1.0625rem;">No matching options this time</h3>
           <p class="card-sub" style="margin-bottom:0;">Selected providers didn’t return an option for ${money(app.amount)} with your current profile. Your credit score was not affected.</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <button type="button" class="card-box" style="padding:12px 14px;text-align:left;cursor:pointer;border:1.5px solid var(--green);background:var(--mint);" data-act="try-lower-amt" data-val="1500">
-            <b style="display:block;font-size:13.2px;color:#143327;">Try a smaller loan amount ($1,500) ›</b>
-            <span style="font-size:11.3px;color:var(--ink-2);">Most Fair-credit matches fall between $1,000 and $5,000</span>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <button type="button" class="card-box" style="padding:0.75rem 0.875rem;text-align:left;cursor:pointer;border:1.5px solid var(--green);background:var(--mint);" data-act="try-lower-amt" data-val="1500">
+            <b style="display:block;font-size:0.825rem;color:#143327;">Try a smaller loan amount ($1,500) ›</b>
+            <span style="font-size:0.7063rem;color:var(--ink-2);">Most Fair-credit matches fall between $1,000 and $5,000</span>
           </button>
-          <button type="button" class="card-box" style="padding:12px 14px;text-align:left;cursor:pointer;" data-act="go-state" data-id="16">
-            <b style="display:block;font-size:13.2px;">Edit income or home details ›</b>
-            <span style="font-size:11.3px;color:var(--muted);">Double-check pre-tax monthly income &amp; ZIP code</span>
+          <button type="button" class="card-box" style="padding:0.75rem 0.875rem;text-align:left;cursor:pointer;" data-act="go-state" data-id="16">
+            <b style="display:block;font-size:0.825rem;">Edit income or home details ›</b>
+            <span style="font-size:0.7063rem;color:var(--muted);">Double-check pre-tax monthly income &amp; ZIP code</span>
           </button>
         </div>`;
       footerDockHtml = `
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" data-act="try-lower-amt" data-val="1500">Change loan amount →</button>
-          <div style="text-align:center;margin-top:3px;">
+          <div style="text-align:center;margin-top:0.1875rem;">
             <button type="button" class="btn-text" data-act="fresh-start">Start a new search from scratch</button>
           </div>
-          <div class="gesture-bar" style="height:10px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.625rem;"><i></i></div>
         </div>`;
     }
 
@@ -2177,38 +2198,38 @@
   function renderAccount() {
     return `
       <div class="app-view">
-        <div class="home-topbar" style="padding-top:6px;">
-          <span style="font-size:20px;font-weight:800;">Account</span>
+        <div class="home-topbar" style="padding-top:0.375rem;">
+          <span style="font-size:1.25rem;font-weight:800;">Account</span>
           ${app.isSignedIn
-            ? `<button type="button" class="choice-chip" style="padding:4px 11px;font-size:11.5px;" data-act="sign-out">Sign out</button>`
+            ? `<button type="button" class="choice-chip" style="padding:0.25rem 0.6875rem;font-size:0.7188rem;" data-act="sign-out">Sign out</button>`
             : `<span class="stage-pill">Not signed in</span>`}
         </div>
         <div class="scroll-y">
           <div class="home-body">
             ${!app.isSignedIn ? `
-              <div class="card-box" style="text-align:center;padding:16px;">
-                <div style="width:94px;height:84px;margin:0 auto 8px;background:url('account-saved-vault.png') center/contain no-repeat;"></div>
+              <div class="card-box" style="text-align:center;padding:1rem;">
+                <div style="width:5.875rem;height:5.25rem;margin:0 auto 0.5rem;background:url('account-saved-vault.png') center/contain no-repeat;"></div>
                 <span class="tag-pick">Free 7-day offer vault</span>
-                <h3 style="margin-top:7px;">Save your matched options</h3>
+                <h3 style="margin-top:0.4375rem;">Save your matched options</h3>
                 <p class="card-sub">Revisit accepted lender links for up to 7 days — we omit your SSN, phone &amp; bank numbers from saved summaries.</p>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button type="button" class="btn-primary" style="height:40px;font-size:13px;" data-act="go-state" data-id="26">Create account</button>
-                  <button type="button" class="btn-outline" style="height:40px;font-size:13px;" data-act="go-state" data-id="30">Log in</button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
+                  <button type="button" class="btn-primary" style="height:2.5rem;font-size:0.8125rem;" data-act="go-state" data-id="26">Create account</button>
+                  <button type="button" class="btn-outline" style="height:2.5rem;font-size:0.8125rem;" data-act="go-state" data-id="30">Log in</button>
                 </div>
               </div>
             ` : `
-              <div class="card-box" style="display:flex;align-items:center;gap:11px;">
-                <span class="lc-monogram" style="background:var(--green);border-radius:50%;width:42px;height:42px;">AR</span>
+              <div class="card-box" style="display:flex;align-items:center;gap:0.6875rem;">
+                <span class="lc-monogram" style="background:var(--green);border-radius:50%;width:2.625rem;height:2.625rem;">AR</span>
                 <div style="flex:1;min-width:0;">
-                  <b style="display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;">${esc(app.regEmail)}</b>
-                  <span style="font-size:11.3px;color:var(--muted);">@${esc(app.regUsername)} · SSN &amp; bank # omitted</span>
+                  <b style="display:block;font-size:0.875rem;overflow:hidden;text-overflow:ellipsis;">${esc(app.regEmail)}</b>
+                  <span style="font-size:0.7063rem;color:var(--muted);">@${esc(app.regUsername)} · SSN &amp; bank # omitted</span>
                 </div>
                 <span class="tag-pick">✓ Verified</span>
               </div>
 
               <div>
-                <div style="font-size:11px;font-weight:800;color:var(--muted);margin:0 0 6px 4px;">SECURITY &amp; ALERTS</div>
-                <div class="card-box" style="padding:4px 14px;">
+                <div style="font-size:0.6875rem;font-weight:800;color:var(--muted);margin:0 0 0.375rem 0.25rem;">SECURITY &amp; ALERTS</div>
+                <div class="card-box" style="padding:0.25rem 0.875rem;">
                   <label class="m3-switch-row">
                     <div class="m3-sw-copy"><b>Fingerprint &amp; face unlock</b><span>Use Android BiometricPrompt to unlock 7-day offers</span></div>
                     <span class="m3-switch"><input type="checkbox" ${app.biometricsEnabled ? "checked" : ""} data-act="toggle-sw" data-key="biometricsEnabled" /><i class="m3-slider"></i></span>
@@ -2230,22 +2251,22 @@
             `}
 
             <div>
-              <div style="font-size:11px;font-weight:800;color:var(--muted);margin:2px 0 6px 4px;">DISCLOSURES, PRIVACY &amp; SUPPORT</div>
-              <div class="card-box" style="padding:2px 14px;">
+              <div style="font-size:0.6875rem;font-weight:800;color:var(--muted);margin:2px 0 0.375rem 0.25rem;">DISCLOSURES, PRIVACY &amp; SUPPORT</div>
+              <div class="card-box" style="padding:2px 0.875rem;">
                 ${[
                   ["rates", "Rates, APR (5.99%–35.99%) & example", "61 days – 60 mos representative TILA cost"],
                   ["esign", "Advertiser disclosure & US lenders", "How marketplace compensation works"],
                   ["fcra", "Privacy Notice, Terms & FCRA Policy", "Soft credit inquiry & data retention rules"],
                   ["ccpa", "Do Not Sell or Share My Info (CCPA)", app.ccpaOptOut ? "Opt-out active (analytics restricted)" : "Manage state privacy preference"]
                 ].map(([tab, t, sub]) => `
-                  <button type="button" style="width:100%;border:0;background:none;padding:12px 0;border-bottom:1px solid #EFEAE0;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;" data-act="open-policy" data-tab="${tab}">
+                  <button type="button" style="width:100%;border:0;background:none;padding:0.75rem 0;border-bottom:1px solid #EFEAE0;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;" data-act="open-policy" data-tab="${tab}">
                     <div>
-                      <b style="display:block;font-size:13px;color:var(--ink);">${esc(t)}</b>
-                      <span style="font-size:11.2px;color:var(--muted);">${esc(sub)}</span>
+                      <b style="display:block;font-size:0.8125rem;color:var(--ink);">${esc(t)}</b>
+                      <span style="font-size:0.7rem;color:var(--muted);">${esc(sub)}</span>
                     </div>
-                    <span style="font-size:17px;color:var(--muted);">›</span>
+                    <span style="font-size:1.0625rem;color:var(--muted);">›</span>
                   </button>`).join("")}
-                <div style="padding:11px 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+                <div style="padding:0.6875rem 0;font-size:0.75rem;color:var(--muted);display:flex;justify-content:space-between;">
                   <span>Help &amp; Support</span><b style="color:var(--green);">support@credybara.com</b>
                 </div>
               </div>
@@ -2260,7 +2281,7 @@
     const isReg = app.authTab === "register";
     return `
       <div class="app-view">
-        <div class="flow-header" style="border-bottom:0;padding-bottom:4px;">
+        <div class="flow-header" style="border-bottom:0;padding-bottom:0.25rem;">
           <div class="fh-top" style="margin-bottom:0;">
             <div class="fh-left">
               <button type="button" class="icon-btn" data-act="tab-account" aria-label="Back">${ICO.back}</button>
@@ -2272,13 +2293,14 @@
         </div>
 
         <div class="scroll-y">
-          <div class="stream-pad" style="padding-top:4px;">
-            <div style="display:grid;grid-template-columns:1fr 1fr;background:var(--tray);padding:3px;border-radius:12px;border:1px solid var(--line);">
-              <button type="button" style="border:0;padding:8px;border-radius:9px;font-size:12.5px;font-weight:800;cursor:pointer;background:${isReg ? "#FFF" : "transparent"};color:${isReg ? "var(--ink)" : "var(--muted)"};" data-act="switch-auth" data-tab="register">Create account</button>
-              <button type="button" style="border:0;padding:8px;border-radius:9px;font-size:12.5px;font-weight:800;cursor:pointer;background:${!isReg ? "#FFF" : "transparent"};color:${!isReg ? "var(--ink)" : "var(--muted)"};" data-act="switch-auth" data-tab="login">Log in</button>
+          <div class="stream-pad" style="padding-top:0.375rem;">
+            <div class="auth-switcher">
+              <button type="button" class="auth-sw-tab ${isReg ? "active" : ""}" data-act="switch-auth" data-tab="register">Create account</button>
+              <button type="button" class="auth-sw-tab ${!isReg ? "active" : ""}" data-act="switch-auth" data-tab="login">Log in</button>
             </div>
 
             ${isReg && app.regStep === "form" ? `
+              <div class="sculpted-tray">
               <form class="card-box" data-act="submit-reg-step1">
                 <h3>Keep your options for 7 days</h3>
                 <p class="card-sub">Step 1 of 2 · Enter your details to get a 6-digit email verification code.</p>
@@ -2297,7 +2319,7 @@
                   ${app.errors.regEmail ? `<p class="field-err-msg">${esc(app.errors.regEmail)}</p>` : ""}
                 </div>
                 <div class="form-group">
-                  <label class="form-label"><span>Password</span><span style="font-size:11px;color:${app.regPassword.length >= 12 ? "var(--green)" : "var(--muted)"};">12+ chars ${app.regPassword.length >= 12 ? "✓" : ""}</span></label>
+                  <label class="form-label"><span>Password</span><span style="font-size:0.6875rem;color:${app.regPassword.length >= 12 ? "var(--green)" : "var(--muted)"};">12+ chars ${app.regPassword.length >= 12 ? "✓" : ""}</span></label>
                   <div class="field-wrap ${app.errors.regPassword ? "invalid" : ""}">
                     <input class="real-input" type="${app.showRegPwd ? "text" : "password"}" data-afield="regPassword" value="${esc(app.regPassword)}" placeholder="At least 12 characters" />
                     <button type="button" class="eye-btn" data-act="toggle-app-bool" data-key="showRegPwd">${app.showRegPwd ? "Hide" : "Show"}</button>
@@ -2311,13 +2333,14 @@
                   </div>
                   ${app.errors.regConfirm ? `<p class="field-err-msg">${esc(app.errors.regConfirm)}</p>` : ""}
                 </div>
-                <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:12px;">
-                  <input type="checkbox" ${app.regTerms ? "checked" : ""} data-act="toggle-app-bool" data-key="regTerms" style="width:17px;height:17px;margin-top:2px;accent-color:var(--green);" />
-                  <span style="font-size:11.5px;color:var(--ink-2);line-height:1.4;">I agree to the Credybara <button type="button" class="gp-link" data-act="open-policy" data-tab="esign">Terms of Use</button> and <button type="button" class="gp-link" data-act="open-policy" data-tab="privacy">Privacy Notice</button>.</span>
+                <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;margin-bottom:0.75rem;">
+                  <input type="checkbox" ${app.regTerms ? "checked" : ""} data-act="toggle-app-bool" data-key="regTerms" style="width:1.0625rem;height:1.0625rem;margin-top:2px;accent-color:var(--green);" />
+                  <span style="font-size:0.7188rem;color:var(--ink-2);line-height:1.4;">I agree to the Credybara <button type="button" class="gp-link" data-act="open-policy" data-tab="esign">Terms of Use</button> and <button type="button" class="gp-link" data-act="open-policy" data-tab="privacy">Privacy Notice</button>.</span>
                 </label>
-                ${app.errors.regTerms ? `<p class="field-err-msg" style="margin-bottom:10px;">${esc(app.errors.regTerms)}</p>` : ""}
+                ${app.errors.regTerms ? `<p class="field-err-msg" style="margin-bottom:0.625rem;">${esc(app.errors.regTerms)}</p>` : ""}
                 <button type="submit" class="btn-primary">Send verification code →</button>
               </form>
+              </div>
             ` : isReg && app.regStep === "otp" ? `
               <div class="summary-acc">
                 <div class="sa-left">
@@ -2330,14 +2353,15 @@
                 <button type="button" class="change-link" data-act="reg-change-email">Change</button>
               </div>
 
+              <div class="sculpted-tray">
               <form class="card-box" data-act="verify-otp-submit">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                  <h3 style="margin:0;font-size:14.5px;">Enter 6-digit email code</h3>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
+                  <h3 style="margin:0;font-size:0.9062rem;">Enter 6-digit email code</h3>
                   ${app.otpCooldown > 0
-                    ? `<span id="otpTimerLabel" style="font-size:12px;color:var(--muted);font-weight:700;">Resend in ${app.otpCooldown}s</span>`
-                    : `<button type="button" style="border:0;background:none;padding:0;color:var(--green);font-size:12.2px;font-weight:800;cursor:pointer;" data-act="resend-otp">↻ Resend code</button>`}
+                    ? `<span id="otpTimerLabel" style="font-size:0.75rem;color:var(--muted);font-weight:700;">Resend in ${app.otpCooldown}s</span>`
+                    : `<button type="button" style="border:0;background:none;padding:0;color:var(--green);font-size:0.7625rem;font-weight:800;cursor:pointer;" data-act="resend-otp">↻ Resend code</button>`}
                 </div>
-                <p class="card-sub" style="margin-bottom:8px;">Type digits directly (any 6 digits except 000000), or tap helper below.</p>
+                <p class="card-sub" style="margin-bottom:0.5rem;">Type digits directly (any 6 digits except 000000), or tap helper below.</p>
 
                 <div class="otp-boxes">
                   ${[0, 1, 2, 3, 4, 5].map((i) => `
@@ -2345,9 +2369,9 @@
                       data-otp-idx="${i}" value="${esc(app.otpDigits[i] || "")}" aria-label="Digit ${i + 1}" />
                   `).join("")}
                 </div>
-                ${app.otpError ? `<p class="field-err-msg" style="margin-bottom:8px;">${esc(app.otpError)}</p>` : ""}
+                ${app.otpError ? `<p class="field-err-msg" style="margin-bottom:0.5rem;">${esc(app.otpError)}</p>` : ""}
 
-                <div class="chip-row" style="margin-bottom:11px;">
+                <div class="chip-row" style="margin-bottom:0.6875rem;">
                   <button type="button" class="q-chip" data-act="fill-otp" data-code="482916">Fill valid 482916</button>
                   <button type="button" class="q-chip" data-act="fill-otp" data-code="000000">Test invalid 000000</button>
                   ${app.otpCooldown > 0 ? `<button type="button" class="q-chip" data-act="skip-otp-timer">Skip 42s timer →</button>` : ""}
@@ -2355,7 +2379,9 @@
 
                 <button type="submit" class="btn-primary" ${app.otpDigits.join("").length < 6 ? "disabled" : ""}>Verify &amp; create account →</button>
               </form>
+              </div>
             ` : `
+              <div class="sculpted-tray">
               <form class="card-box" data-act="login-submit">
                 <h3>Welcome back</h3>
                 <p class="card-sub">Sign in to view your saved 7-day loan options.</p>
@@ -2377,11 +2403,12 @@
                   </div>
                   ${app.errors.loginPassword ? `<p class="field-err-msg">${esc(app.errors.loginPassword)}</p>` : ""}
                 </div>
-                <button type="submit" class="btn-primary" style="margin-bottom:9px;">Log in</button>
+                <button type="submit" class="btn-primary" style="margin-bottom:0.5625rem;">Log in</button>
                 <button type="button" class="btn-outline" data-act="open-biometric-prompt">
                   Unlock with Fingerprint or Face
                 </button>
               </form>
+              </div>
             `}
           </div>
         </div>
@@ -2416,25 +2443,25 @@
                 <button type="submit" class="btn-primary">Send reset link →</button>
               </form>
             ` : `
-              <div class="card-box" style="text-align:center;padding:20px 16px;">
-                <div style="width:104px;height:96px;margin:0 auto 10px;background:url('state-4-resetmail.png') center/contain no-repeat;"></div>
+              <div class="card-box" style="text-align:center;padding:1.25rem 1rem;">
+                <div style="width:6.5rem;height:6rem;margin:0 auto 0.625rem;background:url('state-4-resetmail.png') center/contain no-repeat;"></div>
                 <span class="tag-pick">Reset link sent</span>
-                <h3 style="margin-top:8px;font-size:17px;">Check your inbox</h3>
-                <p class="card-sub" style="margin-bottom:10px;">
+                <h3 style="margin-top:0.5rem;font-size:1.0625rem;">Check your inbox</h3>
+                <p class="card-sub" style="margin-bottom:0.625rem;">
                   If an account matches <b>${esc(app.forgotEmail)}</b>, we sent a password reset link. Check your spam folder if it doesn’t arrive within 2 minutes.
                 </p>
-                <button type="button" class="btn-text" style="font-size:12px;" data-act="edit-forgot-email">Try a different email</button>
+                <button type="button" class="btn-text" style="font-size:0.75rem;" data-act="edit-forgot-email">Try a different email</button>
               </div>
               <div class="summary-acc">
-                <span style="font-size:12px;color:var(--muted);">Didn’t get the email?</span>
-                <button type="button" style="border:0;background:none;color:var(--green);font-size:12.2px;font-weight:800;cursor:pointer;" data-act="resend-forgot">↻ Resend reset link</button>
+                <span style="font-size:0.75rem;color:var(--muted);">Didn’t get the email?</span>
+                <button type="button" style="border:0;background:none;color:var(--green);font-size:0.7625rem;font-weight:800;cursor:pointer;" data-act="resend-forgot">↻ Resend reset link</button>
               </div>
             `}
           </div>
         </div>
-        <div class="bottom-dock" style="padding-top:10px;">
+        <div class="bottom-dock" style="padding-top:0.625rem;">
           <button type="button" class="btn-primary" data-act="back-to-password-login">Back to log in</button>
-          <div class="gesture-bar" style="height:12px;"><i></i></div>
+          <div class="gesture-bar" style="height:0.75rem;"><i></i></div>
         </div>
       </div>`;
   }
@@ -2451,7 +2478,7 @@
       let editorBody = "";
       if (f === "purpose") {
         editorBody = `
-          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:12px;">
+          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:0.75rem;">
             ${GOALS.map((g) => `<button type="button" class="seg-pill ${app.purpose === g.id ? "selected" : ""}" data-act="set-str" data-key="purpose" data-val="${g.id}">${esc(g.label)}</button>`).join("")}
           </div>`;
       } else if (f === "amount") {
@@ -2459,8 +2486,8 @@
           <div class="chip-row">
             ${[1500, 3000, 5000, 8000].map((v) => `<button type="button" class="choice-chip ${app.amount === v ? "selected" : ""}" data-act="set-num" data-key="amount" data-val="${v}">${money(v)}</button>`).join("")}
           </div>
-          <div class="field-wrap" style="margin-bottom:12px;">
-            <span style="font-weight:800;color:var(--green);margin-right:4px;">$</span>
+          <div class="field-wrap" style="margin-bottom:0.75rem;">
+            <span style="font-weight:800;color:var(--green);margin-right:0.25rem;">$</span>
             <input id="sheetNumInput" class="real-input" type="number" inputmode="numeric" min="500" max="35000" step="100" value="${app.amount}" />
           </div>`;
       } else if (f === "budget") {
@@ -2470,21 +2497,21 @@
               <button type="button" class="choice-chip ${(app.monthlyBudget || 0) === v ? "selected" : ""}" data-act="set-budget-chip" data-val="${v}">${l}</button>
             `).join("")}
           </div>
-          <div class="field-wrap" style="margin-bottom:12px;">
-            <span style="font-weight:800;color:var(--green);margin-right:4px;">$</span>
+          <div class="field-wrap" style="margin-bottom:0.75rem;">
+            <span style="font-weight:800;color:var(--green);margin-right:0.25rem;">$</span>
             <input id="sheetBudgetInput" class="real-input" type="number" inputmode="numeric" placeholder="No limit" value="${app.monthlyBudget || ""}" />
-            <span style="font-size:12px;color:var(--muted);">per month</span>
+            <span style="font-size:0.75rem;color:var(--muted);">per month</span>
           </div>`;
       } else if (f === "term") {
         editorBody = `
-          <div class="chip-row" style="margin-bottom:12px;">
+          <div class="chip-row" style="margin-bottom:0.75rem;">
             ${[[12, "12 mos"], [24, "24 mos"], [36, "36 mos"], [48, "48 mos"], [0, "No preference"]].map(([v, l]) => `
               <button type="button" class="choice-chip ${(app.desiredTerm || 0) === v ? "selected" : ""}" data-act="set-term-chip" data-val="${v}">${l}</button>
             `).join("")}
           </div>`;
       } else if (f === "credit") {
         editorBody = `
-          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:12px;">
+          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:0.75rem;">
             ${CREDITS.map((c) => `<button type="button" class="seg-pill ${app.credit === c.id ? "selected" : ""}" data-act="set-str" data-key="credit" data-val="${c.id}">${esc(c.label)}</button>`).join("")}
           </div>`;
       }
@@ -2493,9 +2520,9 @@
         <div class="sheet-backdrop" data-act="save-confirm-sheet">
           <div class="bottom-sheet">
             <div class="sheet-handle"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-              <b style="font-size:15px;">Update ${titles[f] || "item"}</b>
-              <span style="font-size:11.5px;color:var(--muted);">Tap preset or type</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.625rem;">
+              <b style="font-size:0.9375rem;">Update ${titles[f] || "item"}</b>
+              <span style="font-size:0.7188rem;color:var(--muted);">Tap preset or type</span>
             </div>
             ${editorBody}
             <button type="button" class="btn-primary" data-act="save-confirm-sheet">Done</button>
@@ -2523,7 +2550,7 @@
           <p><b>Zero Credit Score Impact:</b> Soft inquiries never lower your credit score. A hard credit pull only occurs if you sign a final loan contract on a lender’s own website.</p>`,
         ccpa: `
           <p><b>State Privacy Preference (CCPA / CPRA):</b> Directing us to send your request to lenders you explicitly select is necessary to fulfill your comparison. You may opt out of any non-essential marketing analytics sharing below:</p>
-          <label class="m3-switch-row" style="background:var(--paper);padding:10px 12px;border-radius:12px;margin-top:8px;">
+          <label class="m3-switch-row" style="background:var(--paper);padding:0.625rem 0.75rem;border-radius:0.75rem;margin-top:0.5rem;">
             <div class="m3-sw-copy"><b>Do Not Sell or Share My Personal Info</b><span>Restricts analytics to strictly necessary events</span></div>
             <span class="m3-switch"><input type="checkbox" ${app.ccpaOptOut ? "checked" : ""} data-act="toggle-sw" data-key="ccpaOptOut" /><i class="m3-slider"></i></span>
           </label>`
@@ -2532,19 +2559,19 @@
         <div class="sheet-backdrop" data-act="close-policy">
           <div class="bottom-sheet">
             <div class="sheet-handle"></div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5625rem;">
               <div>
-                <b style="font-size:15.5px;display:block;">Agreements &amp; Disclosures</b>
-                <span style="font-size:11px;color:var(--muted);">Version v2026.12 · Form inputs preserved beneath</span>
+                <b style="font-size:0.9688rem;display:block;">Agreements &amp; Disclosures</b>
+                <span style="font-size:0.6875rem;color:var(--muted);">Version v2026.12 · Form inputs preserved beneath</span>
               </div>
               <button type="button" class="icon-btn" data-act="close-policy">${ICO.close}</button>
             </div>
-            <div class="quick-chips-scroll" style="margin-bottom:8px;">
+            <div class="quick-chips-scroll" style="margin-bottom:0.5rem;">
               ${[["fcra", "FCRA Soft Check"], ["rates", "Rates & APR"], ["esign", "E-Sign & Terms"], ["privacy", "Privacy"], ["ccpa", "CCPA Opt-Out"]].map(([k, lbl]) => `
-                <button type="button" class="choice-chip ${t === k ? "selected" : ""}" style="padding:5px 10px;font-size:11.3px;" data-act="open-policy" data-tab="${k}">${lbl}</button>
+                <button type="button" class="choice-chip ${t === k ? "selected" : ""}" style="padding:0.3125rem 0.625rem;font-size:0.7063rem;" data-act="open-policy" data-tab="${k}">${lbl}</button>
               `).join("")}
             </div>
-            <div class="scroll-y" style="font-size:12.3px;line-height:1.52;color:var(--ink-2);max-height:290px;padding-right:4px;margin-bottom:12px;">
+            <div class="scroll-y" style="font-size:0.7688rem;line-height:1.52;color:var(--ink-2);max-height:18.125rem;padding-right:0.25rem;margin-bottom:0.75rem;">
               ${clauses[t] || clauses.fcra}
             </div>
             <button type="button" class="btn-primary" data-act="close-policy">Close &amp; return</button>
@@ -2558,16 +2585,16 @@
         <div class="sheet-backdrop" data-act="skip-bio-optin">
           <div class="bottom-sheet" style="text-align:center;">
             <div class="sheet-handle"></div>
-            <div style="width:88px;height:88px;margin:0 auto 8px;background:url('state-5-biometric.png') center/contain no-repeat;"></div>
-            <span class="soft-badge" style="margin:0 auto 8px;">🔒 Android USE_BIOMETRIC · Stays on device</span>
-            <h3 style="font-size:17px;margin:0 0 5px;">Enable fingerprint or face?</h3>
+            <div style="width:5.5rem;height:5.5rem;margin:0 auto 0.5rem;background:url('state-5-biometric.png') center/contain no-repeat;"></div>
+            <span class="soft-badge" style="margin:0 auto 0.5rem;">🔒 Android USE_BIOMETRIC · Stays on device</span>
+            <h3 style="font-size:1.0625rem;margin:0 0 0.3125rem;">Enable fingerprint or face?</h3>
             <p class="card-sub">Unlock saved 7-day loan offers without retyping your password. Biometric verification runs inside Android’s hardware TEE — no camera permission required.</p>
-            <div style="display:flex;justify-content:center;gap:22px;margin:4px 0 14px;color:var(--green);font-size:12px;font-weight:700;">
-              <span style="display:inline-flex;align-items:center;gap:6px;">${ICO.fp} Fingerprint</span>
-              <span style="display:inline-flex;align-items:center;gap:6px;">${ICO.face} Face unlock</span>
+            <div style="display:flex;justify-content:center;gap:1.375rem;margin:0.25rem 0 0.875rem;color:var(--green);font-size:0.75rem;font-weight:700;">
+              <span style="display:inline-flex;align-items:center;gap:0.375rem;">${ICO.fp} Fingerprint</span>
+              <span style="display:inline-flex;align-items:center;gap:0.375rem;">${ICO.face} Face unlock</span>
             </div>
             <button type="button" class="btn-primary" data-act="enable-bio-optin">Enable fingerprint or face</button>
-            <button type="button" class="btn-text" style="margin-top:4px;" data-act="skip-bio-optin">Not now (set up later in Account)</button>
+            <button type="button" class="btn-text" style="margin-top:0.25rem;" data-act="skip-bio-optin">Not now (set up later in Account)</button>
           </div>
         </div>`;
     }
@@ -2578,22 +2605,22 @@
         <div class="sheet-backdrop" data-act="dismiss-bio-prompt">
           <div class="bottom-sheet" style="text-align:center;">
             <div class="sheet-handle"></div>
-            <div style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">
-              <span class="bara-av-sm" style="width:20px;height:20px;"></span>
+            <div style="display:flex;align-items:center;justify-content:center;gap:0.4375rem;font-size:0.7188rem;font-weight:700;color:var(--muted);margin-bottom:0.375rem;">
+              <span class="bara-av-sm" style="width:1.25rem;height:1.25rem;"></span>
               <span>Credybara · Android BiometricPrompt</span>
             </div>
-            <h3 style="font-size:17px;margin:0 0 5px;">Verify it’s you</h3>
-            <span class="stage-pill" style="margin:0 auto 7px;display:inline-block;">${esc(app.loginEmail)}</span>
+            <h3 style="font-size:1.0625rem;margin:0 0 0.3125rem;">Verify it’s you</h3>
+            <span class="stage-pill" style="margin:0 auto 0.4375rem;display:inline-block;">${esc(app.loginEmail)}</span>
             <p class="card-sub">Tap Fingerprint or Face below to simulate hardware verification</p>
-            <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:6px 0 16px;">
-              <button type="button" style="border:1.5px solid var(--green);background:var(--mint);border-radius:16px;padding:12px 8px;cursor:pointer;color:var(--green);" data-act="pass-biometric" data-sensor="Fingerprint">
-                <div style="width:48px;height:48px;border-radius:50%;background:var(--green);color:#FFF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;animation:bioRing 2.2s infinite;">${ICO.fp}</div>
-                <b style="font-size:12px;color:#143327;">Tap Fingerprint</b>
+            <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.625rem;margin:0.375rem 0 1rem;">
+              <button type="button" style="border:1.5px solid var(--green);background:var(--mint);border-radius:1rem;padding:0.75rem 0.5rem;cursor:pointer;color:var(--green);" data-act="pass-biometric" data-sensor="Fingerprint">
+                <div style="width:3rem;height:3rem;border-radius:50%;background:var(--green);color:#FFF;display:flex;align-items:center;justify-content:center;margin:0 auto 0.375rem;animation:bioRing 2.2s infinite;">${ICO.fp}</div>
+                <b style="font-size:0.75rem;color:#143327;">Tap Fingerprint</b>
               </button>
-              <span style="font-size:11.5px;color:var(--muted);font-weight:700;">or</span>
-              <button type="button" style="border:1.5px solid var(--green);background:var(--mint);border-radius:16px;padding:12px 8px;cursor:pointer;color:var(--green);" data-act="pass-biometric" data-sensor="Face Unlock">
-                <div style="width:48px;height:48px;border-radius:50%;background:var(--green);color:#FFF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;animation:bioRing 2.2s infinite 0.5s;">${ICO.face}</div>
-                <b style="font-size:12px;color:#143327;">Tap Face Unlock</b>
+              <span style="font-size:0.7188rem;color:var(--muted);font-weight:700;">or</span>
+              <button type="button" style="border:1.5px solid var(--green);background:var(--mint);border-radius:1rem;padding:0.75rem 0.5rem;cursor:pointer;color:var(--green);" data-act="pass-biometric" data-sensor="Face Unlock">
+                <div style="width:3rem;height:3rem;border-radius:50%;background:var(--green);color:#FFF;display:flex;align-items:center;justify-content:center;margin:0 auto 0.375rem;animation:bioRing 2.2s infinite 0.5s;">${ICO.face}</div>
+                <b style="font-size:0.75rem;color:#143327;">Tap Face Unlock</b>
               </button>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -2621,36 +2648,36 @@
               <b>${esc(lenderTitle)} — Loan Review</b>
               <span>🔒 https://${domain}</span>
             </div>
-            <span class="stage-pill" style="font-size:10.5px;">Custom Tab</span>
+            <span class="stage-pill" style="font-size:0.6562rem;">Custom Tab</span>
           </div>
-          <div style="background:#E6F4EC;padding:6px 14px;font-size:11px;font-weight:700;color:#143327;display:flex;justify-content:space-between;">
+          <div style="background:#E6F4EC;padding:0.375rem 0.875rem;font-size:0.6875rem;font-weight:700;color:#143327;display:flex;justify-content:space-between;">
             <span>External lender site · Pre-filled via token</span>
             <span>✕ returns to Credybara</span>
           </div>
-          <div class="scroll-y" style="padding:13px 15px;">
-            <div class="card-box" style="margin-bottom:11px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <b style="font-size:15px;">${esc(lenderTitle)}</b>
+          <div class="scroll-y" style="padding:0.8125rem 0.9375rem;">
+            <div class="card-box" style="margin-bottom:0.6875rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                <b style="font-size:0.9375rem;">${esc(lenderTitle)}</b>
                 <span class="tag-pick">Pre-screened</span>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F4F7F5;border-radius:12px;padding:10px;margin-bottom:10px;">
-                <div><span style="font-size:10.5px;color:var(--muted);display:block;">APR (Truth in Lending)</span><b style="font-size:16px;">${apr.toFixed(2)}%</b></div>
-                <div><span style="font-size:10.5px;color:var(--muted);display:block;">Monthly Payment</span><b style="font-size:16px;color:var(--green);">$${tila.monthly}/mo</b></div>
-                <div><span style="font-size:10.5px;color:var(--muted);display:block;">Amount Financed</span><b style="font-size:14px;">${money(app.amount)}</b></div>
-                <div><span style="font-size:10.5px;color:var(--muted);display:block;">Total of 24 Payments</span><b style="font-size:14px;">$${tila.total.toLocaleString()}</b></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;background:#F4F7F5;border-radius:0.75rem;padding:0.625rem;margin-bottom:0.625rem;">
+                <div><span style="font-size:0.6562rem;color:var(--muted);display:block;">APR (Truth in Lending)</span><b style="font-size:1rem;">${apr.toFixed(2)}%</b></div>
+                <div><span style="font-size:0.6562rem;color:var(--muted);display:block;">Monthly Payment</span><b style="font-size:1rem;color:var(--green);">$${tila.monthly}/mo</b></div>
+                <div><span style="font-size:0.6562rem;color:var(--muted);display:block;">Amount Financed</span><b style="font-size:0.875rem;">${money(app.amount)}</b></div>
+                <div><span style="font-size:0.6562rem;color:var(--muted);display:block;">Total of 24 Payments</span><b style="font-size:0.875rem;">$${tila.total.toLocaleString()}</b></div>
               </div>
-              <label class="m3-switch-row" style="padding:6px 0 2px;">
+              <label class="m3-switch-row" style="padding:0.375rem 0 2px;">
                 <div class="m3-sw-copy"><b>Optional AutoPay (-0.25% APR)</b><span>Not required for loan approval</span></div>
                 <span class="m3-switch"><input type="checkbox" ${app.tilaAutopay ? "checked" : ""} data-act="toggle-app-bool" data-key="tilaAutopay" /><i class="m3-slider"></i></span>
               </label>
             </div>
 
             <form class="card-box" data-act="sign-lender-contract">
-              <h3 style="font-size:14px;">Final Lender Verification &amp; E-Signature</h3>
+              <h3 style="font-size:0.875rem;">Final Lender Verification &amp; E-Signature</h3>
               <p class="card-sub">Applicant: <b>${esc(app.profile.firstName)} ${esc(app.profile.lastName)}</b> · ${esc(app.profile.city)}, ${esc(app.profile.state)}</p>
-              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:10px;">
-                <input type="checkbox" ${app.tilaAgreed ? "checked" : ""} data-act="toggle-app-bool" data-key="tilaAgreed" style="width:17px;height:17px;margin-top:2px;accent-color:var(--green);" />
-                <span style="font-size:11.5px;color:var(--ink-2);line-height:1.4;">I agree to ${esc(lenderTitle)}’s Truth-in-Lending Agreement and authorize a final credit review by the lender.</span>
+              <label style="display:flex;align-items:flex-start;gap:0.5rem;cursor:pointer;margin-bottom:0.625rem;">
+                <input type="checkbox" ${app.tilaAgreed ? "checked" : ""} data-act="toggle-app-bool" data-key="tilaAgreed" style="width:1.0625rem;height:1.0625rem;margin-top:2px;accent-color:var(--green);" />
+                <span style="font-size:0.7188rem;color:var(--ink-2);line-height:1.4;">I agree to ${esc(lenderTitle)}’s Truth-in-Lending Agreement and authorize a final credit review by the lender.</span>
               </label>
               <div class="form-group">
                 <label class="form-label">Full legal name (electronic signature)</label>
@@ -3610,6 +3637,18 @@
     document.getElementById("btnMobileMenu").addEventListener("click", () => {
       document.body.classList.toggle("drawer-open");
     });
+    const floatBtn = document.getElementById("btnMobileFloatDir");
+    if (floatBtn) {
+      floatBtn.addEventListener("click", () => {
+        document.body.classList.toggle("drawer-open");
+      });
+    }
+    const wbRight = document.querySelector(".wb-right");
+    if (wbRight) {
+      wbRight.addEventListener("click", (e) => {
+        if (e.target === wbRight) document.body.classList.remove("drawer-open");
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {

@@ -4,11 +4,11 @@ Published URL:
 - **Interactive Mobile WebApp:** https://bengbong.github.io/something-for-view/prototypes/credybara-app-v1/
 - **36-Screen Design Overview:** https://bengbong.github.io/something-for-view/prototypes/credybara-app-v1/#mode=poster
 
-## Interactive Highlights
+## Interactive & Proportional Fidelity Highlights
 
+- **1:1 `.pen` Design Proportions on Real Smartphones:**
+  - Uses a `390px`-anchored proportional `rem` layout (`html { font-size: calc(16px * min(100vw, 460px) / 390) }` on mobile viewports) so every card, speech bubble (`274:100` locked aspect ratio), `110px` goal poster card with `#F5F1E7` corner arch, `48px` primary CTA, `46px` input field, and `50px` OTP box maintains the exact `.pen` height-to-width ratio across `375px`–`430px` phones.
+  - Real phones hide the desktop showcase toolbar and fake status bar so the app runs full-bleed (`100dvh`) with a zero-height floating `☰ 36态` edge handle.
 - **100% Real Native HTML Form Controls:**
-  - Zero drawn fake keyboards: tapping any Bara chat box, email input, profile field, SSN box, Texas ID/bank input, 6-box OTP, or e-signature field focuses a real HTML `<input>` / `<select>`, invoking the real OS soft keyboard on iOS/Android and direct typing on desktop.
-  - Smoothly draggable `<input type="range">` loan amount slider (`$500 – $35,000` in `$100` increments) synced live at 60fps with `− / +` steppers, direct dollar typing, preset chips, and dynamic amortized loan math across all comparison, precheck, delivery, and TILA contract cards.
-  - Real scroll-triggered sticky selection bar in Step 4 (`#flowScrollArea`), live 3-dot waiting bubble (`• • •`), 3-part expandable Step 5 accordion with 5-digit ZIP auto-city/state lookup, 42-item Texas excluded ABA routing number validation, live `5s` / `8s` / `42s` timers, Material 3 toggles, 6-box keyboard/paste OTP verification, and `#B4432C` terracotta validation that auto-clears on edit.
-- **Static Safety:** 100% client-side browser simulation on GitHub Pages. No real credit inquiry, SSN transmission, lender API call, or account persistence occurs.
-- **Build ID:** `webapp-0b5c9e2c55`
+  - Zero drawn fake keyboards, smoothly draggable `<input type="range">` loan slider (`$500 – $35,000`), real scroll-triggered sticky selection bar, 42-item Texas excluded ABA routing check, live timers, and `#B4432C` terracotta validation.
+- **Build ID:** `webapp-9816b9a23f`

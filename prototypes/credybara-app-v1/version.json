@@ -1,11 +1,11 @@
 {
   "product": "Credybara Android App",
-  "version": "V1.0-1216-webapp",
-  "build": "webapp-0b5c9e2c55",
+  "version": "V1.0-1216-webapp-1to1",
+  "build": "webapp-9816b9a23f",
   "viewport": [
     390,
     844
   ],
   "states": 36,
-  "runtime": "native-control-interactive-webapp"
+  "runtime": "native-control-1to1-rem-webapp"
 }

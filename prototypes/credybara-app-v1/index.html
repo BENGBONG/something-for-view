@@ -2,21 +2,21 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Credybara Android App V1.0 · 真控件可交互原型（36态全覆盖）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="app-interactive.css?_build=webapp-0b5c9e2c55" />
-  <script src="app-interactive.js?_build=webapp-0b5c9e2c55" defer></script>
+  <link rel="stylesheet" href="app-interactive.css?_build=webapp-9816b9a23f" />
+  <script src="app-interactive.js?_build=webapp-9816b9a23f" defer></script>
 </head>
 <body data-wb-mode="app">
-  <!-- Global Top Showcase Bar -->
+  <!-- Global Top Showcase Bar (Desktop Only — Hidden on Real Mobile Phones for 100% Native Full-Screen!) -->
   <header class="wb-topbar">
     <div class="wb-brand">
       <div class="wb-brand-logo" aria-hidden="true"></div>
       <div class="wb-brand-name">Credybara Android App V1.0 · 可交互原型</div>
-      <span class="wb-badge">真表单 · 可拖拽滑块 · 真键盘输入 · 36态全覆盖</span>
+      <span class="wb-badge">1:1 原稿比例 · 真表单 · 可拖拽滑块 · 36态全覆盖</span>
     </div>
 
     <div class="wb-tabs" role="tablist" aria-label="视图切换">
@@ -30,7 +30,10 @@
     </div>
   </header>
 
-  <!-- MODE 1: 3-Column Interactive WebApp Workbench (Full-bleed native app on mobile <=768px) -->
+  <!-- Subtle Floating Directory Handle on Real Mobile Phones (Consumes 0px vertical space) -->
+  <button id="btnMobileFloatDir" class="wb-float-dir" type="button" aria-label="打开36态直达目录">☰ 36态</button>
+
+  <!-- MODE 1: 3-Column Interactive WebApp Workbench (Full-bleed 1:1 proportional native app on mobile <=768px) -->
   <main class="wb-layout">
     <!-- Left Panel: Scenario Flows & Branch Simulators -->
     <aside class="wb-left" aria-label="核心交互链路与状态模拟">
@@ -105,7 +108,7 @@
         <button class="wb-btn" type="button" data-poster-w="1760px">超清 100%</button>
       </div>
     </div>
-    <img id="posterOverviewImg" class="wb-poster-img" src="design-overview-36.jpg?_build=webapp-0b5c9e2c55" alt="Credybara Android App V1.0 36页全状态设计总览" loading="lazy" />
+    <img id="posterOverviewImg" class="wb-poster-img" src="design-overview-36.jpg?_build=webapp-9816b9a23f" alt="Credybara Android App V1.0 36页全状态设计总览" loading="lazy" />
   </section>
 </body>
 </html>
