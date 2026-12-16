@@ -1,47 +1,101 @@
-/* Credybara Android App V1.0 · Interactive State Engine & 36-Screen Showcase */
+/* ==========================================================================
+   Credybara Android App V1.0 · Full Real-Control Interactive WebApp Engine
+   - 100% Real HTML <input>, <input type="range">, <select>, 6-box OTP, M3 Switch
+   - Zero fake drawn keyboards, zero static non-draggable bars, zero dead buttons
+   ========================================================================== */
 (function () {
   "use strict";
 
-  const SCREEN_NOTES = {
-    "01": "冷启动品牌手绘开屏页（≤1.4s 自动进入首页，点击屏幕也可立即跳过）；后台并发预检本地草稿、登录态与生物识别硬件状态。",
-    "02": "首页状态 A（新客探索态）：动态呼吸 Bara + 手绘纸感对话气泡 + 4 大借款用途插画卡 + 纯文字 AI 输入入口 + Google Play 合规披露。点击任一用途卡、输入框、底部 Account 或 Disclosures 体验跳转。",
-    "03": "首页状态 B（草稿续填态）：流程中途点右上角 ✕ 返回时自动切换至此状态，主卡呈现停留步骤与进度条。点击 Continue 恢复至原步骤，或点 Start a new loan check 重置。",
-    "04": "首页状态 C（7天报价生效态）：完成投递获批后展示有效倒计时与获批机构。点击「Ask Bara to compare these 2 options」进入 06 真实报价 AI 对比页，或点 Continue 打开机构签约页。",
-    "05": "首页状态 D（报价已过期态）：历史报价超过有效期后彻底禁用旧外部链接，保留非敏感基础资料，点击 Check current options 一键直达 Step 5 重新确认软查询。",
-    "06": "首页状态 C 联动页：点击状态 C 的 Ask Bara 进入。顶部固定两家有效获批机构卡（随时可点 Finish 打开 Chrome Custom Tabs），下方自动生成总利息与条款对比拆解。",
-    "07": "Bara 纯文字引导键盘态（一期仅做纯文字，无语音入口）：可直接点击上方 3 条宽松示例句、点击软键盘/真实键盘输入文字；若输入含 9 位 SSN 数字将实时触发 35 本地脱敏拦截！",
-    "08": "AI 五项理解确认卡：展示用途、金额、月供预算、期望期限、自评信用 5 项结构化解析结果。点击任一行 Edit 弹出 09 底部单行编辑坞；点击 Looks right 自动跳过已答步骤。",
-    "09": "确认卡移动端底部联动编辑态：摒弃 PC 式行内 Cancel/Save 按钮，从屏幕底部停靠预设胶囊 + 数字输入条 + 单一 Done 确认键。点选月供胶囊或 Done 返回确认卡。",
-    "10": "Step 1 选金额：承接所选借款用途，点击 $1,000 / $3,000 / $5,000 / $10,000 快捷胶囊实时更新借款金额与主按钮文案（选中态采用 #E6F4EC 浅薄荷绿描边）。",
-    "11": "Step 2 还款偏好：4 枚定制手绘插画图标 + 右侧标准圆形单选框 Radio（⦿ / ◯，严禁误用多选打勾符号）。点选任一偏好自动推进至 Step 3。",
-    "12": "Step 3 自评信用：明确提示自评不查征信，5 档标准圆形单选框 Radio（Not sure 同样有效可继续）。点选任一信用档位进入 Step 4 比价。",
-    "13": "Step 4a 主流程示例比价与机构多选：右上角采用圆角方框多选 Checkbox（☑），支持点选切换机构数量；点击底部快捷问题发起 100% 主流程内追问（禁半屏遮罩弹窗）。",
-    "14": "Step 4b 主流程追问等待态：发送问题后立即在主流程下方展示 Bara 三点脉冲思考气泡（• • •），约 1.2 秒自动流转至 15 多轮回答完成态（点 ■ 可中止）。",
-    "15": "Step 4c 多轮追问完成态与吸顶机构条：对话向下滚动把机构卡挤出视口后，顶栏下方自动吸顶已选机构摘要条，点 Show cards 回到卡片，点 Continue 直接进 Step 5。",
-    "16": "Step 5 个人资料折叠摘要与 SSN 软查询授权：已完成的三段公共资料折叠为清爽双行摘要卡；点 Read FCRA & E-Sign 拉起 17 原生半屏抽屉且不丢失勾选态；点主按钮发起预审轮询。",
-    "17": "原生半屏协议条款抽屉（Material 3 Bottom Sheet）：支持切换 E-Sign / Privacy / FCRA 标签页阅读完整条款，点击底部按钮或半透明背景无损返回原页面。",
-    "18": "Step 6a 预审匹配结果与机构多选：区分报价型（Cedar 展示真实月供/APR）与线索直连型（LoneStar 德州直连提前标明还需补充的 4 类资料标签），不符准入机构置灰。",
-    "19": "Step 6b 德州直连四组完整补充资料：涵盖 Photo ID、银行账户与开户时长（含 42 条拒收 ABA 路由号校验）、工资直存与薄荷绿推荐发薪日胶囊、当前工作时长四组必填项。",
-    "20": "Step 6c 逐家投递结果与按钮内 5s 实时自动跳转：主按钮内嵌 5s 真实递减倒计时（可随时点 Cancel 取消），倒计时归零或手动点击立即拉起 21 Chrome Custom Tabs。",
-    "21": "机构承接 · Android Chrome Custom Tabs 应用内安全浏览器：清晰展示 🔒 https:// 真实机构域名与 TILA 合同摘要，点击左上角 ✕ 一键返回 Credybara 原结果列表继续查看其他机构。",
-    "22": "异常兜底 A（无直连匹配但已配置第三方合作贷超 PartnerOptions）：展示外部合作贷超卡片（含 8s 可取消自动打开倒计时，服务端排除源渠道 aff_id 防循环跳转）。",
-    "23": "异常兜底 B（全部机构拒绝且未配置兜底贷超自救态）：自动隐藏 7 天账户保存提示，提供「调低借款金额 / 核对税前收入 / NFCC 非营利咨询」自救指引，保留已填资料一键重查。",
-    "24": "Account Tab（未登录访客态）：手绘 7 天加密档案夹插画传达“保存获批链接、主动剔除 SSN 与银行卡号”价值，下方为宽行距合规披露与 CCPA 隐私菜单。",
-    "25": "Account Tab（已登录态）：展示已验证邮箱、Fingerprint & Face Unlock 生物识别开关、7 天报价到期前 24h Push 提醒开关及邮件偏好设置。",
-    "26": "账户注册 · 状态 A（发送验证码前填表态）：填写用户名、邮箱、12 位以上密码并勾选注册条款，点击 Send verification code 进入 6 位验证码状态 B。",
-    "27": "账户注册 · 状态 B（42s 纯文本倒计时与 6 位验证码输入态）：支持点击数字键盘输入验证码，右上角为无边框静音倒计时文字（倒计时结束或点 Next 进入状态 C）。",
-    "28": "账户注册 · 状态 C（倒计时结束无边框纯文字 Resend 重发态）：重发按钮采用克制的无边框纯文字链 Resend code，不抢夺主按钮焦点；点击 Verify 进入 29 生物识别开启引导。",
-    "29": "首次注册/登录后引导开启指纹与面容解锁（App 内 Opt-in）：基于 Android USE_BIOMETRIC 普通权限（零相机运行时权限弹窗），点击开启绑定系统 Keystore。",
-    "30": "老客回访登录 · Android 原生 BiometricPrompt 指纹与面容双模态弹窗：点击指纹或面容图标模拟系统级硬件核验通过并解锁 7 天有效报价，或点 Use password 回退密码登录。",
-    "31": "找回密码确认态：手绘重置邮件插画 + 防枚举统一安全文案 + 无边框纯文字重发链，点击 Back to log in 返回登录。",
-    "32": "状态与缺省 · Step 6 预审轮询等待态：手绘水豚沙漏等待插画，实时显示各机构响应进度，防重复提交提示，点击 Check request status 查看匹配结果。",
-    "33": "状态与缺省 · 机构连接超时与弱网安抚态：明确提示“This is not a credit decision（非拒贷决定）”并展示本机草稿安全徽章，仅做幂等原单重试。",
-    "34": "状态与缺省 · 预审阶段无任何机构匹配且无兜底贷超：展示手绘空状态插画与调低借款金额建议卡，点击保留原资料修改金额重查。",
-    "35": "安全护栏 · AI 输入框敏感信息实时脱敏拦截态：本地正则检测到 9 位 SSN 或银行卡号数字串立即阻断外发并脱敏掩码，同时保留信用分数换算结果继续流程。",
-    "36": "表单字段与 6 位验证码统一校验报错规范：采用温和清晰的暖赤陶红 #B4432C 原地提示具体修正方式（SSN 号段、9 位 ABA 路由号、6 位过期验证码），绝不清空其他合法输入。"
+  const US_STATES = "AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming"
+    .split("|")
+    .map((s) => ({ code: s.slice(0, 2), label: s.slice(0, 2) + " (" + s.slice(3) + ")" }));
+
+  const ZIP_LOOKUP = {
+    "78701": { city: "Austin", state: "TX" },
+    "78704": { city: "Austin", state: "TX" },
+    "75201": { city: "Dallas", state: "TX" },
+    "77002": { city: "Houston", state: "TX" },
+    "78205": { city: "San Antonio", state: "TX" },
+    "90001": { city: "Los Angeles", state: "CA" },
+    "94105": { city: "San Francisco", state: "CA" },
+    "60601": { city: "Chicago", state: "IL" },
+    "33101": { city: "Miami", state: "FL" },
+    "10001": { city: "New York", state: "NY" }
   };
 
-  const DIRECTORY_GROUPS = [
+  // All 42 real Texas CAB excluded 9-digit ABA routing numbers
+  const TX_EXCLUDED_ABA = new Set([
+    "124071889", "125108697", "122287675", "021000018", "067092886", "042287027",
+    "103101195", "103113315", "031101279", "091302966", "031919225", "114909165",
+    "036076299", "051504739", "031100649", "256072691", "124303162", "124303120",
+    "101089742", "114903174", "114924742", "084106768", "071922476", "122244184",
+    "124085244", "073972181", "091409669", "273970116", "026014928", "084003997",
+    "125109006", "091408843", "121000248", "071922457", "062201601", "264171241",
+    "096017418", "041215663", "063192874", "124303201", "113024588", "113011258"
+  ]);
+
+  const GOALS = [
+    { id: "debt", label: "Pay off cards", range: "$2k – $25k", preset: 3000, art: "spot-cards.png" },
+    { id: "emergency", label: "Emergency cash", range: "$500 – $5k", preset: 2000, art: "spot-emergency.png" },
+    { id: "home", label: "Home & auto fix", range: "$1k – $15k", preset: 5000, art: "spot-home-auto.png" },
+    { id: "bills", label: "Everyday bills", range: "$300 – $3k", preset: 1200, art: "spot-bills.png" }
+  ];
+
+  const PRIORITIES = [
+    { id: "cost", label: "Lowest total cost", desc: "Pay less interest and fees overall", art: "prio-1-total.png" },
+    { id: "monthly", label: "Lowest monthly payment", desc: "Keep each monthly bill smaller", art: "prio-2-monthly.png" },
+    { id: "fast", label: "Pay off faster", desc: "Shorter term to clear debt sooner", art: "prio-3-fast.png" },
+    { id: "flex", label: "Flexible credit", desc: "Broader score eligibility across lenders", art: "prio-4-flex.png" }
+  ];
+
+  const CREDITS = [
+    { id: "excellent", label: "Excellent", desc: "720 or above", rank: 3 },
+    { id: "good", label: "Good", desc: "660 – 719", rank: 2 },
+    { id: "fair", label: "Fair", desc: "580 – 659", rank: 1 },
+    { id: "needs_work", label: "Needs work", desc: "Below 580", rank: 0 },
+    { id: "not_sure", label: "Not sure", desc: "You can still compare options", rank: 1 }
+  ];
+
+  const SCREEN_CATALOG = {
+    "01": { title: "启动页-品牌手绘开屏页", note: "冷启动开屏页（1.2s 自动切入首页，也可点击立即跳过）。" },
+    "02": { title: "首页-状态A：新客探索态", note: "点击 4 大借款用途卡进入真实滑块选额，或直接点击中部 Bara 输入框打字（移动端自动唤起系统真键盘）。" },
+    "03": { title: "首页-状态B：草稿续填态", note: "流程中点右上角 ✕ 退出即自动保存至此状态，实时展示当前金额与停留步数，支持一键恢复或清空重开。" },
+    "04": { title: "首页-状态C：7天报价生效态", note: "展示有效获批机构与剩余天数；点击「Ask Bara」进入 06 真实报价 AI 对比页，或点机构打开签约页。" },
+    "05": { title: "首页-状态D：报价已过期态", note: "过期报价自动禁用旧外部跳转链接，保留已填非敏感资料，点击一键直达 Step 5 重新确认软查询。" },
+    "06": { title: "首页联动-已获批报价 AI 对比页", note: "顶部固定已获批机构快捷签约卡，底部输入框支持真实打字追问条款细节。" },
+    "07": { title: "对话流-Bara 纯文字引导输入态", note: "已移除假键盘！直接点击真 <input> 唤起系统键盘打字，支持点选示例句、追加标签；输入 9 位 SSN 实时触发本地拦截。" },
+    "08": { title: "对话流-AI 五项理解确认卡", note: "结构化回显用途、金额、月供预算、期望期限、自评信用；点击任意行 Edit 打开底部真实编辑抽屉。" },
+    "09": { title: "对话流-确认卡底部单行编辑抽屉", note: "移动端底部停靠编辑坞（预设胶囊 + 真实数字输入框 + 单一 Done 确认键，无 PC 式 Cancel/Save）。" },
+    "10": { title: "对话流 Step 1-选金额（真实可拖拽滑块）", note: "支持鼠标/手指丝滑拖拽金额滑块、点击 −/+ 步进、点击预设胶囊，或直接点击大数字输入精确金额！" },
+    "11": { title: "对话流 Step 2-还款偏好（标准 Radio）", note: "定制手绘图标 + 标准圆形单选框 Radio（⦿ / ◯），点选后决定比较页默认排序。" },
+    "12": { title: "对话流 Step 3-自评信用（标准 Radio）", note: "明确提示自评不查征信，5 档标准单选（Not sure 有效可继续）。" },
+    "13": { title: "对话流 Step 4a-前置邮箱与主流程示例比价", note: "邮箱框内置拼写纠错（如输入 gmial.com 自动提示）；机构卡按所选金额实时重算月供与利息，支持排序切换与多选。" },
+    "14": { title: "对话流 Step 4b-主流程追问三点脉冲等待态", note: "发送比价问题后在主流程内展示 Bara 三点脉冲思考气泡（• • •），支持点击 ■ 随时中止。" },
+    "15": { title: "对话流 Step 4c-多轮追问与真实滚动吸顶条", note: "向下滚动页面使上方机构卡滚出视口时，顶部自动吸顶悬停已选机构操作条（点 Show cards 滚回，点 Continue 进 Step 5）。" },
+    "16": { title: "对话流 Step 5-三段资料手风琴与 SSN 软查询", note: "点击任一分段 Edit 展开真实表单（出生日期自动补斜杠、5位 ZIP 自动带出城市与州、SSN 眼睛显隐、协议勾选）。" },
+    "17": { title: "协议弹窗-原生半屏条款抽屉", note: "支持切换 E-Sign / Privacy / FCRA 三个法务条款页签阅读全文，关闭后绝不丢失底层表单输入与勾选态。" },
+    "18": { title: "对话流 Step 6a-预审匹配结果与机构多选", note: "区分报价型与德州直连线索型，提前标出所需补充资料标签；若 Step 5 改为非 TX 州或军人身份，德州机构自动置灰。" },
+    "19": { title: "对话流 Step 6b-德州直连四组完整补充资料", note: "全真控件：内置 42 条德州拒收 ABA 路由号黑名单（如 Chime 031101279）与模 10 校验、账号显隐及直存/时长软剔除逻辑。" },
+    "20": { title: "对话流 Step 6c-投递结果与 5s 实时自动跳转", note: "主按钮内 5s 实时倒计时（点 Cancel 可随时取消），倒计时结束或点击立即拉起 Chrome Custom Tabs。" },
+    "21": { title: "机构承接-Chrome Custom Tabs 内置浏览器签约", note: "展示真实机构安全域名、动态计算的 TILA 四格披露、可选 AutoPay 降息开关与真实电子签名输入框；点左上角 ✕ 返回原列表。" },
+    "22": { title: "异常兜底A-第三方合作贷超推荐（PartnerOptions）", note: "直连未匹配但配置了合作贷超时展示（含 8s 可取消倒计时，排除源渠道防循环）。" },
+    "23": { title: "异常兜底B-全部机构拒绝且未配置兜底贷超", note: "隐藏无意义的 7 天账户保存卡，提供「调低金额 / 核对税前收入 / NFCC 咨询」自救指引，点按钮保留资料重查。" },
+    "24": { title: "账户Tab-未登录访客态（手绘7天档案夹）", note: "展示脱敏保存价值说明与宽行距合规菜单（支持打开 CCPA 隐私偏好开关与披露抽屉）。" },
+    "25": { title: "账户Tab-已登录态（原生 M3 开关）", note: "4 项真实可切换的 Material 3 Switch 开关（指纹/面容解锁、7天到期提醒、申请提醒邮件、月度动态）与退出登录。" },
+    "26": { title: "账户注册-状态A：发送验证码前填表态", note: "真实邮箱与密码框（含眼睛显隐、12 位强度实时校验、确认密码比对与条款勾选）。" },
+    "27": { title: "账户注册-状态B：42s 倒计时与 6 格真实验证码", note: "6 个真实数字输入框（支持键盘连续输入、退格回跳、一键粘贴 6 位码）+ 纯文本倒计时。" },
+    "28": { title: "账户注册-状态C：倒计时结束无边框纯文字重发", note: "倒计时归零切换为无边框纯文字链 ↻ Resend code；点击 Verify 完成后弹出指纹/面容开启引导。" },
+    "29": { title: "账户安全-首次注册/登录后引导开启指纹与面容", note: "应用内 Opt-in 半屏引导（基于 Android USE_BIOMETRIC 普通权限，零相机运行时权限弹窗）。" },
+    "30": { title: "账户登录-Android 原生 BiometricPrompt 双模态弹窗", note: "点击指纹或面容图标模拟硬件验证通过；点击 Use password instead 收起弹窗直接输入真实账号密码。" },
+    "31": { title: "账户找回密码-重置链接已发送确认态", note: "可输入任意邮箱发送重置邮件，展示防枚举统一文案与无边框纯文字重发链。" },
+    "32": { title: "状态与缺省-Step 6 预审轮询等待态", note: "手绘水豚沙漏等待动效，逐家状态由 Pending 变为 Ready，防重复外发。" },
+    "33": { title: "状态与缺省-机构连接超时与弱网安抚态", note: "明确提示“This is not a credit decision”，展示本地草稿安全徽章并支持幂等重试。" },
+    "34": { title: "状态与缺省-预审无匹配且无贷超调额引导", note: "一键将借款金额调低至更容易匹配的 $1,500 并保留已填个人资料。" },
+    "35": { title: "状态与缺省-AI 输入框 SSN 与卡号实时脱敏拦截", note: "本地正则拦截 9 位 SSN 或银行卡号，绝不外发大模型，同时保留信用分档位换算结果继续流程。" },
+    "36": { title: "状态与缺省-表单字段与验证码赤陶红报错规范", note: "真实触发 #B4432C 暖赤陶红字段报错（无效 SSN、错误 ABA 路由号、错误验证码），用户在输入框一旦修改立即自动消错！" }
+  };
+
+  const DIR_GROUPS = [
     { title: "一、启动与首页四态 (01–06)", ids: ["01", "02", "03", "04", "05", "06"] },
     { title: "二、Bara 纯文字 AI 与对话流 (07–15)", ids: ["07", "08", "09", "10", "11", "12", "13", "14", "15"] },
     { title: "三、资料分层、德州直连与承接 (16–23)", ids: ["16", "17", "18", "19", "20", "21", "22", "23"] },
@@ -50,1498 +104,3542 @@
   ];
 
   const SCENARIOS = [
-    { id: "main", start: "01", title: "🚀 新客开屏与卡片进件主链路", desc: "01 开屏 → 02 首页选目标 → 10..13 比价 → 16 软查询 → 18..21 签约" },
-    { id: "ai_text", start: "07", title: "✨ Bara 纯文字 AI 识别与底部编辑", desc: "07 纯文字输入 → 08 五项确认卡 → 09 移动端底部单行编辑" },
-    { id: "ai_qa", start: "13", title: "💬 主流程多轮追问与顶部吸顶条", desc: "13 比价提问 → 14 三点脉冲思考气泡 → 15 自动吸顶已选机构条" },
-    { id: "home_4", start: "04", title: "🏠 首页状态 C 联动已获批报价对比", desc: "04 7天生效态点击 Ask Bara → 06 真实报价 AI 对比 → 21 机构签约" },
-    { id: "auth_bio", start: "24", title: "🔐 三态验证码注册与指纹/面容解锁", desc: "24 访客档案夹 → 26..28 纯文字重发注册 → 29 开启引导 → 30 双模态登录" },
-    { id: "fallback_no_partner", start: "23", title: "🛡 全拒且未配兜底贷超自救态", desc: "23 投递全拒无贷超（隐藏保存卡+调额自救） / 22 第三方贷超 / 33 弱网安抚" },
-    { id: "guardrail", start: "35", title: "⚠️ SSN 实时脱敏拦截与赤陶红报错", desc: "35 AI 输入框 9 位 SSN 本地阻断脱敏 / 36 字段与验证码报错规范" }
+    { id: "02", title: "🚀 新客卡片+滑块进件全流程", desc: "02 选用途 → 10 拖拽滑块选额 → 11..13 比价 → 16 填表授权 → 18..21 签约" },
+    { id: "07", title: "✨ Bara 纯文字真键盘输入与确认卡", desc: "07 真输入框打字/防 SSN → 08 五项确认卡 → 09 底部单行真输入编辑" },
+    { id: "13", title: "💬 比价多轮追问与真实滚动吸顶条", desc: "13 动态重算月供/追问 → 14 三点等待气泡 → 15 向下滚动自动吸顶" },
+    { id: "19", title: "🤠 德州直连四组表单与 42 条 ABA 校验", desc: "19 测试真实路由号校验（含 Chime 黑名单拦截）与直存/时长软剔除" },
+    { id: "04", title: "🏠 首页状态 C 联动已获批报价 AI 对比", desc: "04 7天生效态点 Ask Bara → 06 真实报价多轮问答 → 21 内置浏览器签约" },
+    { id: "26", title: "🔐 三态 6 格真验证码注册与指纹/面容", desc: "26 填密码 → 27/28 真 6 格验证码输入与纯文字重发 → 29/30 生物识别" },
+    { id: "23", title: "🛡 全拒无贷超自救态 & 36 实时报错消错", desc: "23 投递全拒无贷超调额自救 / 36 真实输入框赤陶红校验与输入即消错" }
   ];
 
-  // Live Runtime State
-  const state = {
-    viewMode: "phone",        // "phone" | "canvas"
-    currentScreen: "01",
-    overlayScreen: null,      // e.g. "17"
-    history: [],
-    homeState: "02",          // "02" | "03" | "04" | "05"
-    draftResumeScreen: "16",
+  // =========================================================================
+  // REACTIVE APPLICATION STATE
+  // =========================================================================
+  const app = {
+    activeSpecId: "01",
+    screen: "splash",         // "splash" | "home" | "saved_compare" | "flow" | "account" | "auth" | "forgot"
+    homeState: "new",         // "new" (02) | "draft" (03) | "active" (04) | "expired" (05)
+    flowStep: "amount",       // "ai_prompt"(07) | "ai_confirm"(08) | "ai_redacted"(35) | "amount"(10) | "priority"(11) | "credit"(12) | "email" | "compare"(13-15) | "details"(16/36) | "checking"(32) | "results"(18) | "tx_details"(19) | "delivery"(20) | "partner_fallback"(22) | "all_declined"(23) | "conn_error"(33) | "no_match"(34)
+
+    // Loan Demand
+    purpose: "debt",
+    amount: 3000,
+    monthlyBudget: 150,       // null means no limit
+    desiredTerm: null,        // e.g. 24
+    priority: "cost",
+    credit: "fair",
+    sortBy: "cost",
+
+    // AI Chat & Compare Q&A
+    promptText: "",
+    lastParsedPrompt: "I need $3,000 to pay off cards, can pay around $150 a month",
+    editingConfirmField: null, // null | "purpose" | "amount" | "budget" | "term" | "credit"
+    compareEmailSubmitted: true,
+    compareSelected: { cedar: true, bright: false, lonestar: true },
+    compareQa: [],
+    aiReplying: false,
+    compareStickyVisible: false,
+    savedOffersQa: [
+      {
+        q: "Compare my 2 accepted options — which one should I finish first?",
+        a: "Both providers accepted your request. Cedar & Pine offers a predictable fixed monthly payment with zero prepayment penalty, while LoneStar Direct (TX) confirms your exact CAB fee schedule on its portal before you sign."
+      }
+    ],
+
+    // Step 5 Shared Profile (Editable Real Form!)
+    editingSection: null,     // null | "about" | "contact" | "income"
+    profile: {
+      email: "alex.rivera@gmail.com",
+      firstName: "Alex",
+      lastName: "Rivera",
+      dob: "04/18/1991",
+      isMilitary: false,
+      phone: "(512) 555-0142",
+      street: "1204 Elm Creek Dr",
+      apt: "Apt 4B",
+      zip: "78701",
+      city: "Austin",
+      state: "TX",
+      employer: " Riverstone Logistics LLC",
+      monthlyIncome: "4500",
+      payFreq: 14,            // 7, 14, 15, 30
+      ssn: "542-81-6742",
+      showSsn: false,
+      fcraConsent: true,
+      // Step 6b Texas Direct Fields
+      photoIdType: 2,         // 2, 11, 9, 20
+      photoIdNumber: "TX38491027",
+      showPhotoId: false,
+      photoIdState: "TX",
+      accountType: "C",       // "C" | "S"
+      routingNumber: "111000025",
+      accountNumber: "4829103847",
+      showAccountNum: false,
+      monthsWithBank: 24,     // 0, 3, 12, 24
+      directDeposit: true,
+      nextPayDate: "2026-12-26",
+      monthsInEmployment: 12  // 0, 3, 12, 24
+    },
+    errors: {},               // fieldKey -> error message
+
+    // Step 6 Precheck & Delivery
+    matchedSelected: { cedar: true, lonestar: true },
+    precheckOutcomeMode: "matched", // "matched" | "partner" | "no_match" | "conn_error" | "all_declined"
+    deliveryCountdown: 5,
+    deliveryAutoCancelled: false,
+    partnerCountdown: 8,
+    partnerAutoCancelled: false,
+
+    // Account, Registration & Biometrics
     isSignedIn: false,
     biometricsEnabled: true,
-    loanGoal: "Pay off cards",
-    loanAmount: 3000,
-    monthlyBudget: "Up to $150 / mo",
-    creditLabel: "Ask me next",
-    typedPrompt: "I need $3,000 to pay off cards, can pay around $150 a month",
-    selectedCompareCount: 2,
-    selectedMatchedCount: 2,
-    precheckTarget: "18",     // "18" | "22" | "33" | "34"
+    alertsPush: true,
+    alertsEmail: true,
+    alertsDigest: false,
+    ccpaOptOut: false,
+    authTab: "register",      // "register" | "login"
+    regStep: "form",          // "form" (26) | "otp" (27/28)
+    regUsername: "alex_rivera",
+    regEmail: "alex.rivera@gmail.com",
+    regPassword: "CalmLoan2026!",
+    regConfirm: "CalmLoan2026!",
+    showRegPwd: false,
+    regTerms: true,
     otpDigits: ["4", "8", "2", "9", "", ""],
-    timers: []
+    otpCooldown: 42,
+    otpError: "",
+    loginEmail: "alex.rivera@gmail.com",
+    loginPassword: "CalmLoan2026!",
+    showLoginPwd: false,
+    forgotEmail: "alex.rivera@gmail.com",
+    forgotSent: true,
+
+    // Overlays / Bottom Sheets
+    policySheetTab: null,     // null | "esign" | "privacy" | "fcra" | "rates" | "ccpa"
+    showBioOptIn: false,      // Screen 29
+    showBioPrompt: false,     // Screen 30
+    customTabLender: null,    // null | "cedar" | "lonestar" | "roundsky"
+    tilaAutopay: false,
+    tilaAgreed: false,
+    tilaSignature: ""
   };
 
-  const phoneScreens = {};    // "01".."36" -> cloned DOM element in phone host
-  const screenTitles = {};    // "01".."36" -> full Chinese artboard title
-  let toastTimer = null;
+  let activeTimers = [];
+  let toastTimeout = null;
 
-  function clearAllTimers() {
-    while (state.timers.length) {
-      clearTimeout(state.timers.pop());
+  function clearTimers() {
+    while (activeTimers.length) {
+      const t = activeTimers.pop();
+      clearTimeout(t);
+      clearInterval(t);
     }
   }
 
-  function addTimer(fn, ms) {
+  function later(fn, ms) {
     const id = setTimeout(fn, ms);
-    state.timers.push(id);
+    activeTimers.push(id);
     return id;
   }
 
-  function addInterval(fn, ms) {
+  function every(fn, ms) {
     const id = setInterval(fn, ms);
-    state.timers.push(id);
+    activeTimers.push(id);
     return id;
   }
 
-  function showToast(msg, durationMs) {
-    const el = document.getElementById("cbPhoneToast");
+  function toast(msg, ms) {
+    const el = document.getElementById("appToast");
     if (!el) return;
     el.textContent = msg;
-    el.classList.add("visible");
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("visible"), durationMs || 2300);
+    el.classList.add("show");
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => el.classList.remove("show"), ms || 2400);
   }
 
-  function formatUSD(n) {
-    return "$" + Number(n).toLocaleString("en-US");
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
   }
 
-  function qpid(root, pid) {
-    return root ? root.querySelector('[data-pencil-id="' + pid + '"]') : null;
+  function money(n) {
+    return "$" + Math.round(Number(n) || 0).toLocaleString("en-US");
   }
 
-  function markHotspot(el, title, handler) {
-    if (!el) return;
-    el.setAttribute("data-cb-hotspot", "1");
-    if (title) el.setAttribute("title", title);
-    el.addEventListener("click", function (e) {
-      e.stopPropagation();
-      handler(e, el);
-    });
+  function goalObj(id) {
+    return GOALS.find((g) => g.id === id) || GOALS[0];
   }
 
-  // Navigate to a screen ("01".."36")
-  function go(targetNum, opts) {
-    const options = opts || {};
-    if (!phoneScreens[targetNum]) return;
+  function creditObj(id) {
+    return CREDITS.find((c) => c.id === id) || CREDITS[2];
+  }
 
-    if (options.asOverlay) {
-      state.overlayScreen = targetNum;
-      Object.keys(phoneScreens).forEach((k) => {
-        phoneScreens[k].classList.toggle("is-overlay-screen", k === targetNum);
+  function calcMonthly(principal, aprPct, months, fee) {
+    const P = Number(principal) || 3000;
+    const r = (Number(aprPct) || 18.9) / 100 / 12;
+    const n = Number(months) || 24;
+    const m = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    const mo = Math.round(m);
+    const total = mo * n + (Number(fee) || 0);
+    return { monthly: mo, total: total, cost: total - P };
+  }
+
+  function getQuoteLenders() {
+    const P = app.amount;
+    const cedar = calcMonthly(P, 18.9, 24, 0);
+    const bright = calcMonthly(P, 24.99, 24, 0);
+    const maple = calcMonthly(P, 15.9, 18, 0);
+    const list = [
+      {
+        id: "cedar",
+        mono: "C",
+        color: "#1F4D3A",
+        name: "Cedar & Pine",
+        fullName: "Cedar & Pine Finance",
+        apr: 18.9,
+        term: 24,
+        minRank: 1,
+        minLabel: "Fair credit or better",
+        ...cedar
+      },
+      {
+        id: "bright",
+        mono: "B",
+        color: "#3B5978",
+        name: "Brightpath Credit",
+        fullName: "Brightpath Credit",
+        apr: 24.99,
+        term: 24,
+        minRank: 0,
+        minLabel: "All credit tiers",
+        ...bright
+      }
+    ];
+    if (creditObj(app.credit).rank >= 2 && P >= 1000) {
+      list.push({
+        id: "maple",
+        mono: "M",
+        color: "#7C4D2B",
+        name: "Maple Installment",
+        fullName: "Maple Installment Loans",
+        apr: 15.9,
+        term: 18,
+        minRank: 2,
+        minLabel: "Good credit (660+)",
+        ...maple
       });
-      updateInspectorUI();
-      return;
     }
-
-    clearAllTimers();
-    state.overlayScreen = null;
-
-    if (!options.noHistory && state.currentScreen && state.currentScreen !== targetNum) {
-      state.history.push(state.currentScreen);
-      if (state.history.length > 30) state.history.shift();
-    }
-
-    state.currentScreen = targetNum;
-    if (["02", "03", "04", "05"].includes(targetNum)) {
-      state.homeState = targetNum;
-    }
-    if (["07", "08", "10", "11", "12", "13", "15", "16", "18", "19"].includes(targetNum)) {
-      state.draftResumeScreen = targetNum;
-    }
-
-    Object.keys(phoneScreens).forEach((k) => {
-      phoneScreens[k].classList.toggle("is-active-screen", k === targetNum);
-      phoneScreens[k].classList.remove("is-overlay-screen");
+    list.sort((a, b) => {
+      if (app.sortBy === "monthly") return a.monthly - b.monthly;
+      if (app.sortBy === "fast") return a.term - b.term || a.cost - b.cost;
+      if (app.sortBy === "flex") return a.minRank - b.minRank || a.cost - b.cost;
+      return a.cost - b.cost;
     });
-
-    syncDynamicValuesToScreen(targetNum);
-    runScreenEnterEffects(targetNum);
-    updateInspectorUI();
-    syncUrlHash();
+    return list;
   }
 
-  function closeOverlay() {
-    if (!state.overlayScreen) {
-      go(state.history.pop() || "16", { noHistory: true });
-      return;
-    }
-    const ov = phoneScreens[state.overlayScreen];
-    if (ov) ov.classList.remove("is-overlay-screen");
-    state.overlayScreen = null;
-    updateInspectorUI();
-  }
-
-  function goBack() {
-    if (state.overlayScreen) {
-      closeOverlay();
-      return;
-    }
-    const prev = state.history.pop();
-    if (prev && phoneScreens[prev]) {
-      go(prev, { noHistory: true });
-    } else {
-      go(state.homeState || "02", { noHistory: true });
-    }
-  }
-
-  function saveDraftAndExitFlow() {
-    state.homeState = "03";
-    go("03");
-    showToast("草稿已自动保存在本机（首页已切换至状态 B · 草稿续填态）");
-  }
-
-  // Dynamic data sync across screens
-  function syncDynamicValuesToScreen(num) {
-    const sc = phoneScreens[num];
-    if (!sc) return;
-    const amtStr = formatUSD(state.loanAmount);
-
-    if (num === "03") {
-      const topRow = qpid(sc, "N7QxB1");
-      const cta = qpid(sc, "S8sSlY");
-      if (cta) (findFirstLeaf(cta) || cta).textContent = "Continue " + amtStr + " request";
-      if (topRow) {
-        const firstDiv = topRow.querySelector("div");
-        if (firstDiv && firstDiv.children.length >= 1) {
-          const titleLeaf = firstDiv.querySelector("div");
-          if (titleLeaf && titleLeaf.textContent.includes("$")) {
-            titleLeaf.textContent = amtStr + " · " + state.loanGoal;
-          }
-        }
-      }
-    }
-
-    if (num === "08") {
-      const userBub = qpid(sc, "cWVRV");
-      if (userBub && state.typedPrompt.trim()) userBub.textContent = state.typedPrompt.trim();
-      setConfirmRowValue(qpid(sc, "AD1fQ"), state.loanGoal);
-      setConfirmRowValue(qpid(sc, "er7Z1"), amtStr);
-      setConfirmRowValue(qpid(sc, "drbme"), state.monthlyBudget);
-      setConfirmRowValue(qpid(sc, "kWmZt"), state.creditLabel);
-    }
-
-    if (num === "10") {
-      const userBub = qpid(sc, "C31jzX");
-      if (userBub) userBub.textContent = state.loanGoal;
-      const baraBub = qpid(sc, "RFw2m");
-      if (baraBub) baraBub.textContent = "Got it — " + state.loanGoal.toLowerCase() + ". How much would you like to borrow?";
-      const bigAmt = qpid(sc, "Rpfhr");
-      if (bigAmt) (findFirstLeaf(bigAmt) || bigAmt).textContent = amtStr;
-      const cta = qpid(sc, "BLTLJ");
-      if (cta) (findFirstLeaf(cta) || cta).textContent = "Continue with " + amtStr;
-    }
-
-    if (num === "11") {
-      const val = qpid(sc, "U4TSlG");
-      if (val) val.textContent = state.loanGoal + " · " + amtStr;
-    }
-
-    if (num === "12") {
-      const val = qpid(sc, "qonMT");
-      if (val) val.textContent = state.loanGoal + " · " + amtStr + " · Lowest total";
-    }
-
-    if (num === "13") {
-      const txt = qpid(sc, "XqUVD");
-      if (txt) txt.textContent = "Check real options with " + state.selectedCompareCount;
-    }
-
-    if (num === "18") {
-      const txt = qpid(sc, "rkJUN");
-      if (txt) {
-        txt.textContent = "Continue with " + state.selectedMatchedCount + (state.selectedMatchedCount === 1 ? " provider" : " providers");
-      }
-    }
-  }
-
-  function setConfirmRowValue(rowEl, newVal) {
-    if (!rowEl) return;
-    const leaves = Array.from(rowEl.querySelectorAll("div")).filter((d) => d.children.length === 0 && d.textContent.trim());
-    if (leaves.length >= 2) {
-      leaves[1].textContent = newVal;
-    }
-  }
-
-  // Screen Enter Lifecycle Effects (Splash auto-advance, 3-dot AI wait, Precheck poll, 5s/8s/42s timers)
-  function runScreenEnterEffects(num) {
-    if (num === "01") {
-      addTimer(() => {
-        if (state.currentScreen === "01" && state.viewMode === "phone") {
-          go(state.homeState || "02", { noHistory: true });
-        }
-      }, 1350);
-    }
-
-    if (num === "14") {
-      addTimer(() => {
-        if (state.currentScreen === "14") {
-          go("15", { noHistory: true });
-        }
-      }, 1250);
-    }
-
-    if (num === "32") {
-      addTimer(() => {
-        if (state.currentScreen === "32") {
-          go(state.precheckTarget || "18", { noHistory: true });
-          state.precheckTarget = "18";
-        }
-      }, 1400);
-    }
-
-    if (num === "20") {
-      const sc = phoneScreens["20"];
-      const barBlock = qpid(sc, "nQoL6");
-      const btn = qpid(sc, "jsKk7");
-      let sec = 5;
-      let cancelled = false;
-
-      const updateUi = () => {
-        if (btn) {
-          const t = findFirstLeaf(btn) || btn;
-          t.textContent = cancelled ? "Continue to Cedar ↗" : "Continue (" + sec + "s)";
-        }
-        if (barBlock) {
-          const leaves = getTextLeaves(barBlock);
-          if (leaves[0]) {
-            leaves[0].textContent = cancelled
-              ? "Auto-open cancelled · Tap Continue anytime"
-              : "Auto-opening secure review in " + sec + "s…";
-          }
-          if (leaves[1]) {
-            leaves[1].style.display = cancelled ? "none" : "";
-          }
-        }
-      };
-      updateUi();
-
-      sc._cancelAutoOpen = () => {
-        cancelled = true;
-        clearAllTimers();
-        updateUi();
-        showToast("已取消自动跳转，你可以按自己的节奏对比或点击任意机构继续");
-      };
-
-      addInterval(() => {
-        if (cancelled || state.currentScreen !== "20" || state.viewMode !== "phone") return;
-        sec -= 1;
-        if (sec <= 0) {
-          clearAllTimers();
-          state.homeState = "04";
-          go("21");
-          showToast("已在 Android Chrome Custom Tabs 内打开机构安全签约页（点左上角 ✕ 返回原列表）");
-        } else {
-          updateUi();
-        }
-      }, 1000);
-    }
-
-    if (num === "22") {
-      const sc = phoneScreens["22"];
-      const btn = qpid(sc, "t3WxaK");
-      const bar = qpid(sc, "IWiRt");
-      let sec = 8;
-      let cancelled = false;
-      const updatePartnerUi = () => {
-        if (btn) {
-          const t = findFirstLeaf(btn) || btn;
-          t.textContent = cancelled ? "Check Round Sky ↗" : "Check Round Sky (" + sec + "s)";
-        }
-        if (bar) {
-          const leaves = getTextLeaves(bar);
-          if (leaves[0]) leaves[0].textContent = cancelled ? "Auto-open cancelled" : "Opening Round Sky in Chrome Custom Tab… (" + sec + "s)";
-          if (leaves[1]) leaves[1].style.display = cancelled ? "none" : "";
-        }
-      };
-      updatePartnerUi();
-      sc._cancelPartnerAuto = () => {
-        cancelled = true;
-        clearAllTimers();
-        updatePartnerUi();
-        showToast("已取消第三方合作贷超自动打开");
-      };
-      addInterval(() => {
-        if (cancelled || state.currentScreen !== "22" || state.viewMode !== "phone") return;
-        sec -= 1;
-        if (sec <= 0) {
-          clearAllTimers();
-          go("21");
-          showToast("已通过 302 短链在 Chrome Custom Tabs 打开合作方页面");
-        } else {
-          updatePartnerUi();
-        }
-      }, 1000);
-    }
-
-    if (num === "27") {
-      const sc = phoneScreens["27"];
-      const otpCard = qpid(sc, "hFuky");
-      let sec = 42;
-      const leaves = getTextLeaves(otpCard);
-      const timerLeaf = leaves.find((el) => el.textContent.includes("Resend in"));
-      addInterval(() => {
-        if (state.currentScreen !== "27" || state.viewMode !== "phone") return;
-        sec -= 1;
-        if (sec <= 0) {
-          clearAllTimers();
-          go("28", { noHistory: true });
-        } else if (timerLeaf) {
-          timerLeaf.textContent = "Resend in " + sec + "s";
-        }
-      }, 1000);
-    }
-  }
-
-  function getTextLeaves(root) {
-    if (!root) return [];
-    return Array.from(root.querySelectorAll("div")).filter((d) => d.children.length === 0 && d.textContent.trim().length > 0);
-  }
-
-  function findFirstLeaf(root) {
-    const leaves = getTextLeaves(root);
-    return leaves[0] || null;
-  }
-
-  // Sensitive SSN / Account Number Local Regex Check (matches PRD Section 3.2.1 & Screen 35)
-  function hasSensitiveNumbers(text) {
+  // =========================================================================
+  // VALIDATION & GUARDRAIL HELPERS (Aligned with applicationFields.ts & 1128)
+  // =========================================================================
+  function hasSensitiveDigits(text) {
     if (!text) return false;
-    if (/\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b/.test(text)) return true; // 9-digit SSN
-    if (/\b\d{9,19}\b/.test(text.replace(/[\s-]/g, ""))) {
-      const digitsOnly = text.replace(/\D/g, "");
-      if (digitsOnly.length >= 9) return true;
-    }
-    return false;
+    if (/\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b/.test(text)) return true;
+    const stripped = text.replace(/[\s-]/g, "");
+    return /\d{9,19}/.test(stripped);
   }
 
-  function parseNaturalLanguageToState(text) {
-    const t = text || "";
-    const amtMatch = t.match(/\$\s*([0-9]{1,2}(?:,[0-9]{3})*|[0-9]+)\s*(k)?/i);
-    if (amtMatch) {
-      let val = Number(amtMatch[1].replace(/,/g, ""));
-      if (amtMatch[2]) val *= 1000;
-      if (val >= 300 && val <= 35000) state.loanAmount = val;
-    }
-    const moMatch = t.match(/\$?\s*([0-9]{2,4})\s*(?:\/\s*mo|a\s+month|per\s+month|monthly)/i);
-    if (moMatch) {
-      state.monthlyBudget = "Up to $" + moMatch[1] + " / mo";
-    }
-    if (/emergency|medical|urgent/i.test(t)) state.loanGoal = "Emergency cash";
-    else if (/home|car|auto|repair|fix/i.test(t)) state.loanGoal = "Home & auto fix";
-    else if (/bill|rent|utilit/i.test(t)) state.loanGoal = "Everyday bills";
-    else if (/card|debt|consolidat/i.test(t)) state.loanGoal = "Pay off cards";
-
-    if (/excellent|7[2-9]\d|8\d\d/i.test(t)) state.creditLabel = "Excellent (720+)";
-    else if (/good|6[6-9]\d|7[01]\d/i.test(t)) state.creditLabel = "Good (660–719)";
-    else if (/fair|5[89]\d|6[0-5]\d/i.test(t)) state.creditLabel = "Fair (580–659)";
-    else if (/needs work|poor|bad/i.test(t)) state.creditLabel = "Needs work (<580)";
+  function scrubSensitiveDigits(text) {
+    return String(text || "")
+      .replace(/\b\d{3}[-\s]?\d{2}[-\s]?\d{4}\b/g, "")
+      .replace(/\b[\d\s-]{9,22}\b/g, "")
+      .replace(/\bssn\s*[:is]*\s*/gi, "")
+      .replace(/\s{2,}/g, " ")
+      .trim();
   }
 
-  // Bind all interactive hotspots across all 36 cloned phone screens
-  function wireAllPhoneHotspots() {
-    // Universal Flow Header Back & Close (✕) buttons across flow screens
-    Object.keys(phoneScreens).forEach((num) => {
-      const sc = phoneScreens[num];
+  function isValidABA(routing) {
+    const v = String(routing || "").replace(/\D/g, "");
+    if (v.length !== 9 || v === "000000000") return false;
+    const weights = [3, 7, 1];
+    let sum = 0;
+    for (let i = 0; i < 9; i++) sum += Number(v[i]) * weights[i % 3];
+    return sum % 10 === 0;
+  }
 
-      // Universal Back buttons
-      sc.querySelectorAll('[data-pencil-name*="Left Back"], [data-pencil-name="Back + Bara"], [data-pencil-name="Back + Brand"], [data-pencil-name="Back"]').forEach((el) => {
-        markHotspot(el, "返回上一页", () => goBack());
-      });
+  function isValidSSN(ssn) {
+    const v = String(ssn || "").replace(/\D/g, "");
+    return /^(?!000|666|9)[0-9]{3}(?!00)[0-9]{2}(?!0000)[0-9]{4}$/.test(v);
+  }
 
-      // Universal Right Stage Pill + Close (✕ icon is the last child svg/div)
-      sc.querySelectorAll('[data-pencil-name="Right Stage Pill + Close"], [data-pencil-name="Close"]').forEach((el) => {
-        const closeTarget = el.dataset.pencilName === "Close" ? el : (el.lastElementChild || el);
-        markHotspot(closeTarget, "保存草稿并退出流程", () => {
-          if (["26", "27", "28", "31"].includes(num)) {
-            go(state.isSignedIn ? "25" : "24");
-          } else {
-            saveDraftAndExitFlow();
+  function formatPhoneInput(raw) {
+    const d = String(raw || "").replace(/\D/g, "").slice(0, 10);
+    if (d.length <= 3) return d;
+    if (d.length <= 6) return "(" + d.slice(0, 3) + ") " + d.slice(3);
+    return "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6);
+  }
+
+  function formatDobInput(raw) {
+    const d = String(raw || "").replace(/\D/g, "").slice(0, 8);
+    if (d.length <= 2) return d;
+    if (d.length <= 4) return d.slice(0, 2) + "/" + d.slice(2);
+    return d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
+  }
+
+  function formatSsnInput(raw) {
+    const d = String(raw || "").replace(/\D/g, "").slice(0, 9);
+    if (d.length <= 3) return d;
+    if (d.length <= 5) return d.slice(0, 3) + "-" + d.slice(3);
+    return d.slice(0, 3) + "-" + d.slice(3, 5) + "-" + d.slice(5);
+  }
+
+  function checkEmailTypo(email) {
+    const m = String(email || "").trim().match(/^([^@\s]+)@([^@\s]+)$/);
+    if (!m) return null;
+    const fixes = {
+      "gmial.com": "gmail.com",
+      "gamil.com": "gmail.com",
+      "gmail.co": "gmail.com",
+      "yaho.com": "yahoo.com",
+      "hotmial.com": "hotmail.com",
+      "outlok.com": "outlook.com"
+    };
+    const dom = m[2].toLowerCase();
+    return fixes[dom] ? m[1] + "@" + fixes[dom] : null;
+  }
+
+  function isTxLocallyEligible() {
+    const inc = Number(String(app.profile.monthlyIncome).replace(/\D/g, "")) || 0;
+    return app.profile.state === "TX" && !app.profile.isMilitary && inc >= 3000;
+  }
+
+  function getTxPostExclusions() {
+    const reasons = {};
+    const aba = String(app.profile.routingNumber || "").replace(/\D/g, "");
+    if (aba.length === 9 && TX_EXCLUDED_ABA.has(aba)) {
+      reasons.routingNumber = "LoneStar Direct (TX) can’t send funds to this bank (prepaid/online routing excluded). Try another checking account.";
+    }
+    if (app.profile.monthsWithBank < 3) {
+      reasons.monthsWithBank = "LoneStar Direct (TX) needs an account you’ve had for at least 3 months.";
+    }
+    if (!app.profile.directDeposit) {
+      reasons.directDeposit = "LoneStar Direct (TX) needs your pay deposited directly into this account.";
+    }
+    if (app.profile.monthsInEmployment < 3) {
+      reasons.monthsInEmployment = "LoneStar Direct (TX) needs at least 3 months at your current job.";
+    }
+    return reasons;
+  }
+
+  function parsePromptToDemand(text) {
+    const t = String(text || "");
+    app.lastParsedPrompt = t;
+
+    // Extract monthly budget first ("$150/mo", "150 a month", "200 monthly")
+    const mo = t.match(/\$?\s*([0-9]{2,4})\s*(?:\/\s*mo|a\s+month|per\s+month|monthly)/i);
+    if (mo) app.monthlyBudget = Number(mo[1]);
+
+    // Extract loan amount (excluding the monthly budget match)
+    const cleanedForAmt = t.replace(/\$?\s*[0-9]{2,4}\s*(?:\/\s*mo|a\s+month|per\s+month|monthly)/gi, "");
+    const am = cleanedForAmt.match(/\$\s*([0-9]{1,2}(?:,[0-9]{3})*|[0-9]+)\s*(k)?|\b([0-9]{1,2})\s*k\b|\b([3-9][0-9]{2}|[1-3][0-9]{4}|[1-9][0-9]{3})\b/i);
+    if (am) {
+      let v = 0;
+      if (am[1]) v = Number(am[1].replace(/,/g, "")) * (am[2] ? 1000 : 1);
+      else if (am[3]) v = Number(am[3]) * 1000;
+      else if (am[4]) v = Number(am[4]);
+      if (v >= 500 && v <= 35000) app.amount = Math.round(v / 100) * 100;
+      else if (v > 35000) app.amount = 35000;
+    }
+
+    // Term
+    const tm = t.match(/\b([1-5]?\d)\s*(?:months?|mos?)\b|\b([1-5])\s*years?\b/i);
+    if (tm) app.desiredTerm = tm[1] ? Number(tm[1]) : Number(tm[2]) * 12;
+
+    // Purpose
+    if (/emergency|medical|urgent|hospital/i.test(t)) app.purpose = "emergency";
+    else if (/home|roof|kitchen|car|auto|truck|repair|fix/i.test(t)) app.purpose = "home";
+    else if (/bill|rent|utilit|grocer/i.test(t)) app.purpose = "bills";
+    else if (/card|debt|consolidat/i.test(t)) app.purpose = "debt";
+
+    // Credit
+    if (/excellent|7[2-9]\d|8[0-5]\d/i.test(t)) app.credit = "excellent";
+    else if (/good|6[6-9]\d|7[01]\d/i.test(t)) app.credit = "good";
+    else if (/fair|5[89]\d|6[0-5]\d/i.test(t)) app.credit = "fair";
+    else if (/needs work|poor|bad|5[0-7]\d/i.test(t)) app.credit = "needs_work";
+    else if (/not sure|no credit/i.test(t)) app.credit = "not_sure";
+  }
+
+  // =========================================================================
+  // JUMP TO ANY OF THE 36 PRD STATES (01 .. 36) WITH REAL LIVE CONTROLS
+  // =========================================================================
+  function jumpToState(id, skipHash) {
+    clearTimers();
+    app.activeSpecId = id;
+    app.policySheetTab = null;
+    app.showBioOptIn = false;
+    app.showBioPrompt = false;
+    app.customTabLender = null;
+    app.editingConfirmField = null;
+    app.errors = {};
+
+    switch (id) {
+      case "01":
+        app.screen = "splash";
+        later(() => {
+          if (app.screen === "splash") jumpToState("02");
+        }, 1250);
+        break;
+      case "02":
+        app.screen = "home";
+        app.homeState = "new";
+        break;
+      case "03":
+        app.screen = "home";
+        app.homeState = "draft";
+        break;
+      case "04":
+        app.screen = "home";
+        app.homeState = "active";
+        break;
+      case "05":
+        app.screen = "home";
+        app.homeState = "expired";
+        break;
+      case "06":
+        app.screen = "saved_compare";
+        break;
+      case "07":
+        app.screen = "flow";
+        app.flowStep = "ai_prompt";
+        break;
+      case "08":
+        app.screen = "flow";
+        app.flowStep = "ai_confirm";
+        break;
+      case "09":
+        app.screen = "flow";
+        app.flowStep = "ai_confirm";
+        app.editingConfirmField = "budget";
+        break;
+      case "10":
+        app.screen = "flow";
+        app.flowStep = "amount";
+        break;
+      case "11":
+        app.screen = "flow";
+        app.flowStep = "priority";
+        break;
+      case "12":
+        app.screen = "flow";
+        app.flowStep = "credit";
+        break;
+      case "13":
+        app.screen = "flow";
+        app.flowStep = "compare";
+        app.aiReplying = false;
+        app.compareStickyVisible = false;
+        break;
+      case "14":
+        app.screen = "flow";
+        app.flowStep = "compare";
+        if (!app.compareQa.length) {
+          app.compareQa.push({
+            q: "Why is Cedar cheaper overall than Brightpath?",
+            a: "Cedar’s 18.90% APR costs less in total interest over 24 months while keeping your monthly payment predictable."
+          });
+        }
+        app.aiReplying = true;
+        app.pendingQuestion = "What if I want to pay the loan off early?";
+        later(() => {
+          if (app.aiReplying) finishAiCompareReply();
+        }, 1600);
+        break;
+      case "15":
+        app.screen = "flow";
+        app.flowStep = "compare";
+        app.aiReplying = false;
+        app.compareQa = [
+          {
+            q: "Why is Cedar cheaper overall than Brightpath?",
+            a: "On a " + money(app.amount) + " loan over 24 months, Cedar’s 18.90% APR saves you " +
+               money(calcMonthly(app.amount, 24.99, 24, 0).cost - calcMonthly(app.amount, 18.9, 24, 0).cost) +
+               " in total interest compared with Brightpath’s 24.99% APR."
+          },
+          {
+            q: "What if I want to pay the loan off early?",
+            a: "None of our direct US lenders charge prepayment penalties. Paying extra toward principal lowers your remaining interest right away."
           }
-        });
-      });
-
-      // Universal Bottom M3 2-Tab Navigation (Home / Account)
-      sc.querySelectorAll('[data-pencil-name="Tab Home"]').forEach((el) => {
-        markHotspot(el, "切换至 Home 首页", () => go(state.homeState || "02"));
-      });
-      sc.querySelectorAll('[data-pencil-name="Tab Account"]').forEach((el) => {
-        markHotspot(el, "切换至 Account 账户中心", () => go(state.isSignedIn ? "25" : "24"));
-      });
-
-      // Universal Google Play Disclosures footer -> open 17 modal overlay
-      sc.querySelectorAll('[data-pencil-name*="Disclosures"], [data-pencil-name="Google Play Compliance Footer"]').forEach((el) => {
-        if (num !== "24" && num !== "25") {
-          markHotspot(el, "查看利率、APR 与代表性示例合规披露抽屉", () => go("17", { asOverlay: true }));
-        }
-      });
-    });
-
-    // 01: Splash -> click anywhere to skip immediately to Home
-    markHotspot(phoneScreens["01"], "点击跳过开屏进入首页", () => go(state.homeState || "02", { noHistory: true }));
-
-    // 02: Home State A
-    {
-      const sc = phoneScreens["02"];
-      const row1 = qpid(sc, "XadBT");
-      const row2 = qpid(sc, "yPsI7");
-      const goals = [
-        { el: row1 && row1.children[0], goal: "Pay off cards", amt: 3000 },
-        { el: row1 && row1.children[1], goal: "Emergency cash", amt: 2000 },
-        { el: row2 && row2.children[0], goal: "Home & auto fix", amt: 5000 },
-        { el: row2 && row2.children[1], goal: "Everyday bills", amt: 1200 }
-      ];
-      goals.forEach((g) => {
-        markHotspot(g.el, "选择借款用途：" + g.goal, () => {
-          state.loanGoal = g.goal;
-          state.loanAmount = g.amt;
-          go("10");
-        });
-      });
-      markHotspot(qpid(sc, "PVYPY"), "点击唤醒 Bara 纯文字引导键盘", () => go("07"));
-    }
-
-    // 03: Home State B (Saved Draft)
-    {
-      const sc = phoneScreens["03"];
-      markHotspot(qpid(sc, "S8sSlY"), "从上次停留步骤继续填写", () => go(state.draftResumeScreen || "16"));
-      markHotspot(qpid(sc, "vnpPb"), "恢复草稿进度", () => go(state.draftResumeScreen || "16"));
-      markHotspot(qpid(sc, "VwovT"), "清空当前草稿并重新开始", () => {
-        state.homeState = "02";
-        state.loanAmount = 3000;
-        state.loanGoal = "Pay off cards";
-        go("02");
-        showToast("已清空旧草稿，回到首页新客探索态");
-      });
-    }
-
-    // 04: Home State C (Active 7-Day Offers)
-    {
-      const sc = phoneScreens["04"];
-      markHotspot(qpid(sc, "jryhb"), "打开 Chrome Custom Tabs 签约页", () => go("21"));
-      markHotspot(qpid(sc, "D6LQ4"), "查看 Cedar & Pine 签约页", () => go("21"));
-      markHotspot(qpid(sc, "P1OJv"), "查看 LoneStar Direct (TX) 签约页", () => go("21"));
-      markHotspot(qpid(sc, "K6Lb4"), "进入 Bara 已获批报价 AI 对比解释页 (06)", () => go("06"));
-      markHotspot(qpid(sc, "g9Lyj"), "发起新一轮借款比价", () => {
-        state.homeState = "02";
-        go("02");
-      });
-    }
-
-    // 05: Home State D (Expired Quotes)
-    {
-      const sc = phoneScreens["05"];
-      markHotspot(qpid(sc, "L3TQO"), "复用已存非敏感资料直达 Step 5 重新核价", () => go("16"));
-      markHotspot(qpid(sc, "pTJ9H"), "修改借款金额或用途", () => go("10"));
-    }
-
-    // 06: Saved Offers AI Comparison
-    {
-      const sc = phoneScreens["06"];
-      markHotspot(qpid(sc, "cZeQo"), "前往 Cedar & Pine 签约页", () => go("21"));
-      markHotspot(qpid(sc, "U93SK"), "前往 Cedar & Pine 签约页", () => go("21"));
-      markHotspot(qpid(sc, "sZiqD"), "前往 LoneStar (TX) 签约页", () => go("21"));
-      markHotspot(qpid(sc, "wOy9F"), "在 Chrome Custom Tabs 打开 LoneStar", () => go("21"));
-      markHotspot(qpid(sc, "I7CoNA"), "追问同时查看两家是否影响信用分", () => {
-        showToast("Bara: Checking both pre-accepted links uses soft checks only. A hard inquiry only happens on the single lender site where you sign a final loan contract.", 3800);
-      });
-      markHotspot(qpid(sc, "H9UlXZ"), "向 Bara 继续追问已获批报价细节", () => {
-        showToast("Bara: Cedar locks a fixed 15.50% APR ($3,336 total), while LoneStar confirms final CAB schedule on its portal.", 3400);
-      });
-    }
-
-    // 07: Bara Pure Text Keyboard + Live Input + SSN Guardrail Trigger
-    {
-      const sc = phoneScreens["07"];
-      const sparkTextBox = qpid(sc, "UOv0h");
-      let liveInput = null;
-      if (sparkTextBox) {
-        // Replace static text leaf with a real interactive <input> so users can actually type!
-        const textLeaf = getTextLeaves(sparkTextBox)[0];
-        if (textLeaf) {
-          liveInput = document.createElement("input");
-          liveInput.type = "text";
-          liveInput.maxLength = 300;
-          liveInput.className = "cb-live-text-input";
-          liveInput.value = state.typedPrompt;
-          liveInput.placeholder = "Describe amount, goal & monthly budget…";
-          textLeaf.textContent = "";
-          textLeaf.appendChild(liveInput);
-          // Hide static blinking caret sibling if present
-          const caret = sparkTextBox.querySelector('[data-pencil-name="Text Caret"]');
-          if (caret) caret.style.display = "none";
-
-          liveInput.addEventListener("input", () => {
-            state.typedPrompt = liveInput.value;
-          });
-          liveInput.addEventListener("keydown", (ev) => {
-            if (ev.key === "Enter") {
-              ev.preventDefault();
-              submitBaraPrompt();
-            }
-          });
-        }
-      }
-
-      function setPromptValue(val) {
-        state.typedPrompt = val;
-        if (liveInput) liveInput.value = val;
-      }
-
-      function submitBaraPrompt() {
-        const val = (liveInput ? liveInput.value : state.typedPrompt).trim();
-        if (!val) {
-          showToast("请输入借款需求或点选上方示例句");
-          return;
-        }
-        if (hasSensitiveNumbers(val)) {
-          go("35");
-          showToast("🛡 触发本地实时安全护栏：疑似 9 位 SSN / 银行账号已被原地阻断脱敏，未外发至大模型！", 3400);
-          return;
-        }
-        parseNaturalLanguageToState(val);
-        go("08");
-      }
-
-      // Example Bento Cards
-      const bento = qpid(sc, "OukHC");
-      if (bento) {
-        const examples = [
-          "I need $3,000 to pay off cards, can pay around $150 a month",
-          "Need $2,000 emergency cash, fair credit",
-          "Need $6,000 for home repair, lowest total cost"
         ];
-        Array.from(bento.children).forEach((card, idx) => {
-          markHotspot(card, "点选填入示例句", () => {
-            setPromptValue(examples[idx] || examples[0]);
-            parseNaturalLanguageToState(state.typedPrompt);
-            showToast("已填入示例需求，点击右下角 Send ↵ 查看 AI 五项理解确认卡");
-          });
-        });
-      }
-
-      // Quick Modifiers (+ Fair credit / + Pay off in 24 mos)
-      markHotspot(qpid(sc, "ZMbfV"), "追加信用自评描述", () => {
-        setPromptValue((state.typedPrompt + ", fair credit").trim());
-      });
-      markHotspot(qpid(sc, "Igj5b"), "追加期望期限描述", () => {
-        setPromptValue((state.typedPrompt + ", pay off in 24 mos").trim());
-      });
-
-      // Or pick cards ›
-      markHotspot(qpid(sc, "EVIEs"), "切换回结构化卡片点选", () => go("10"));
-
-      // Send buttons (input pill arrow + Gboard Send ↵)
-      markHotspot(qpid(sc, "WYUAs"), "发送需求由 Bara 解析五项确认卡", submitBaraPrompt);
-      markHotspot(qpid(sc, "L3OrCG"), "发送需求由 Bara 解析五项确认卡", submitBaraPrompt);
-
-      // Interactive Gboard keys
-      const kb = qpid(sc, "QDQGa");
-      if (kb) {
-        kb.querySelectorAll('[data-pencil-name^="Key "]').forEach((kEl) => {
-          const kn = kEl.dataset.pencilName.replace("Key ", "");
-          if (kn === "Send ↵") return;
-          markHotspot(kEl, "输入字符", () => {
-            if (kn === "⌫") setPromptValue(state.typedPrompt.slice(0, -1));
-            else if (kn === "English") setPromptValue(state.typedPrompt + " ");
-            else if (kn === "?123") {
-              setPromptValue("My score is 620, SSN 123-45-6789");
-              showToast("已模拟填入含 9 位 SSN 的文本，点击 Send 即可测试 35 本地脱敏拦截！");
-            } else if (kn.length === 1 && kn !== "⇧") {
-              setPromptValue(state.typedPrompt + kn);
-            }
-          });
-        });
-      }
+        app.compareStickyVisible = true;
+        break;
+      case "16":
+        app.screen = "flow";
+        app.flowStep = "details";
+        app.editingSection = null;
+        break;
+      case "17":
+        if (app.screen === "splash") {
+          app.screen = "flow";
+          app.flowStep = "details";
+        }
+        app.policySheetTab = "fcra";
+        break;
+      case "18":
+        app.screen = "flow";
+        app.flowStep = "results";
+        break;
+      case "19":
+        app.screen = "flow";
+        app.flowStep = "tx_details";
+        break;
+      case "20":
+        app.screen = "flow";
+        app.flowStep = "delivery";
+        startDeliveryTimer();
+        break;
+      case "21":
+        if (app.screen === "splash") {
+          app.screen = "flow";
+          app.flowStep = "delivery";
+        }
+        app.deliveryAutoCancelled = true;
+        app.customTabLender = "cedar";
+        app.tilaSignature = app.profile.firstName + " " + app.profile.lastName;
+        break;
+      case "22":
+        app.screen = "flow";
+        app.flowStep = "partner_fallback";
+        startPartnerTimer();
+        break;
+      case "23":
+        app.screen = "flow";
+        app.flowStep = "all_declined";
+        break;
+      case "24":
+        app.isSignedIn = false;
+        app.screen = "account";
+        break;
+      case "25":
+        app.isSignedIn = true;
+        app.screen = "account";
+        break;
+      case "26":
+        app.screen = "auth";
+        app.authTab = "register";
+        app.regStep = "form";
+        break;
+      case "27":
+        app.screen = "auth";
+        app.authTab = "register";
+        app.regStep = "otp";
+        app.otpCooldown = 42;
+        startOtpTimer();
+        break;
+      case "28":
+        app.screen = "auth";
+        app.authTab = "register";
+        app.regStep = "otp";
+        app.otpCooldown = 0;
+        app.otpDigits = ["4", "8", "2", "9", "1", "6"];
+        break;
+      case "29":
+        app.isSignedIn = true;
+        app.screen = "account";
+        app.showBioOptIn = true;
+        break;
+      case "30":
+        app.screen = "auth";
+        app.authTab = "login";
+        app.showBioPrompt = true;
+        break;
+      case "31":
+        app.screen = "forgot";
+        app.forgotSent = true;
+        break;
+      case "32":
+        app.screen = "flow";
+        app.flowStep = "checking";
+        later(() => {
+          if (app.screen === "flow" && app.flowStep === "checking") {
+            const nextMap = {
+              matched: "18",
+              partner: "22",
+              all_declined: "23",
+              conn_error: "33",
+              no_match: "34"
+            };
+            jumpToState(nextMap[app.precheckOutcomeMode] || "18");
+            app.precheckOutcomeMode = "matched";
+          }
+        }, 1500);
+        break;
+      case "33":
+        app.screen = "flow";
+        app.flowStep = "conn_error";
+        break;
+      case "34":
+        app.screen = "flow";
+        app.flowStep = "no_match";
+        break;
+      case "35":
+        app.screen = "flow";
+        app.flowStep = "ai_redacted";
+        app.credit = "fair";
+        break;
+      case "36":
+        app.screen = "flow";
+        app.flowStep = "details";
+        app.editingSection = "contact";
+        app.profile.ssn = "000-12-3456";
+        app.profile.phone = "(012) 555-0199";
+        app.profile.fcraConsent = false;
+        app.errors = {
+          phone: "Area codes don’t start with 0 or 1.",
+          ssn: "This isn’t a valid Social Security number (cannot start with 000, 666, or 9).",
+          fcraConsent: "Check the box above to authorize a soft credit inquiry."
+        };
+        break;
+      default:
+        app.screen = "home";
+        app.homeState = "new";
     }
 
-    // 08: AI 5-Item Understanding Confirmation Card
-    {
-      const sc = phoneScreens["08"];
-      ["AD1fQ", "er7Z1", "drbme", "VELbT", "kWmZt"].forEach((rid) => {
-        markHotspot(qpid(sc, rid), "点击打开移动端底部单行编辑坞 (09)", () => go("09"));
-      });
-      markHotspot(qpid(sc, "vAeNp"), "自然语言快捷修改金额为 $2,500", () => {
-        state.loanAmount = 2500;
-        syncDynamicValuesToScreen("08");
-        showToast("✓ 已仅更新 Loan amount 为 $2,500，其余未提及项保持不变");
-      });
-      markHotspot(qpid(sc, "OFYWr"), "自然语言补充信用自评为 Fair", () => {
-        state.creditLabel = "Fair (580–659)";
-        syncDynamicValuesToScreen("08");
-        showToast("✓ 已更新 Estimated credit 为 Fair (580–659)，确认后将直接跳过 Step 1–3！");
-      });
-      markHotspot(qpid(sc, "OleNm"), "确认理解无误，自动跳过已回答步骤", () => {
-        if (state.creditLabel === "Ask me next") {
-          go("12");
-          showToast("已自动跳过 Step 1 金额与 Step 2 偏好，仅追问缺失的自评信用！");
+    render();
+
+    // Auto-focus real inputs where appropriate
+    if (id === "07") {
+      setTimeout(() => {
+        const inp = document.getElementById("baraMainPromptInput");
+        if (inp) inp.focus();
+      }, 60);
+    } else if (id === "15") {
+      setTimeout(() => {
+        const sc = document.getElementById("flowScrollArea");
+        if (sc) sc.scrollTop = sc.scrollHeight;
+      }, 40);
+    }
+
+    if (!skipHash) {
+      const nextHash = "#s=" + id;
+      if (location.hash !== nextHash) history.replaceState(null, "", nextHash);
+    }
+  }
+
+  function startDeliveryTimer() {
+    clearTimers();
+    const acceptedCount = (app.matchedSelected.cedar ? 1 : 0) + (app.matchedSelected.lonestar && isTxLocallyEligible() ? 1 : 0);
+    app.deliveryCountdown = acceptedCount > 1 ? 10 : 5;
+    app.deliveryAutoCancelled = false;
+    every(() => {
+      if (app.screen !== "flow" || app.flowStep !== "delivery" || app.deliveryAutoCancelled || app.customTabLender) return;
+      app.deliveryCountdown -= 1;
+      if (app.deliveryCountdown <= 0) {
+        clearTimers();
+        app.homeState = "active";
+        app.activeSpecId = "21";
+        app.customTabLender = "cedar";
+        render();
+        toast("已在 Chrome Custom Tabs 内打开机构签约页（点左上角 ✕ 可返回原列表）");
+      } else {
+        const btn = document.getElementById("btnDeliveryAuto");
+        const hint = document.getElementById("txtDeliveryCountdown");
+        if (btn) btn.textContent = "Continue to Cedar & Pine (" + app.deliveryCountdown + "s) ↗";
+        if (hint) hint.textContent = "Auto-opening secure review in " + app.deliveryCountdown + "s…";
+      }
+    }, 1000);
+  }
+
+  function startPartnerTimer() {
+    clearTimers();
+    app.partnerCountdown = 8;
+    app.partnerAutoCancelled = false;
+    every(() => {
+      if (app.screen !== "flow" || app.flowStep !== "partner_fallback" || app.partnerAutoCancelled || app.customTabLender) return;
+      app.partnerCountdown -= 1;
+      if (app.partnerCountdown <= 0) {
+        clearTimers();
+        app.customTabLender = "roundsky";
+        app.activeSpecId = "21";
+        render();
+      } else {
+        const btn = document.getElementById("btnPartnerAuto");
+        if (btn) btn.textContent = "Check Round Sky (" + app.partnerCountdown + "s) ↗";
+      }
+    }, 1000);
+  }
+
+  function startOtpTimer() {
+    clearTimers();
+    every(() => {
+      if (app.screen !== "auth" || app.regStep !== "otp") return;
+      if (app.otpCooldown > 0) {
+        app.otpCooldown -= 1;
+        if (app.otpCooldown === 0) {
+          app.activeSpecId = "28";
+          render();
         } else {
-          go("13");
-          showToast("五项需求已全部确认，直接跳至 Step 4 示例比价！");
+          const el = document.getElementById("otpTimerLabel");
+          if (el) el.textContent = "Resend in " + app.otpCooldown + "s";
         }
-      });
-    }
-
-    // 09: Bottom-Docked Mobile Single-Row Editor
-    {
-      const sc = phoneScreens["09"];
-      const valDisplay = qpid(sc, "vXA3H");
-      const chips = [
-        { id: "SN6QH", label: "Up to $100 / mo", raw: "$100 per month" },
-        { id: "iE3V5", label: "Up to $150 / mo", raw: "$150 per month" },
-        { id: "P96VU", label: "Up to $200 / mo", raw: "$200 per month" },
-        { id: "ZyP9D", label: "No monthly limit", raw: "No monthly limit" }
-      ];
-      chips.forEach((c) => {
-        const el = qpid(sc, c.id);
-        markHotspot(el, "选择预设月供预算：" + c.label, () => {
-          state.monthlyBudget = c.label;
-          if (valDisplay) {
-            const leaf = findFirstLeaf(valDisplay) || valDisplay;
-            leaf.textContent = c.raw;
-          }
-          setConfirmRowValue(qpid(sc, "N6ZSbA"), c.label);
-          chips.forEach((other) => {
-            const oEl = qpid(sc, other.id);
-            if (!oEl) return;
-            const active = other.id === c.id;
-            oEl.style.backgroundColor = active ? "#E6F4EC" : "#F5F0E5";
-            oEl.style.borderColor = active ? "#1F4D3A" : "#E0D8C8";
-          });
-        });
-      });
-      const finishEdit = () => {
-        go("08");
-        showToast("✓ 已更新 Monthly budget 为 " + state.monthlyBudget);
-      };
-      markHotspot(qpid(sc, "Io43s"), "完成单行修改", finishEdit);
-      markHotspot(qpid(sc, "geByf"), "完成单行修改", finishEdit);
-      ["NlAIe", "h2SRM", "N1AQD7", "p75b5"].forEach((rid) => {
-        markHotspot(qpid(sc, rid), "切换编辑行或返回确认卡", finishEdit);
-      });
-    }
-
-    // 10: Step 1 Select Amount
-    {
-      const sc = phoneScreens["10"];
-      markHotspot(qpid(sc, "sFIQa"), "返回首页重新选择借款用途", () => go("02"));
-      const presetsWrap = qpid(sc, "vnEJd");
-      const presetValues = [1000, 3000, 5000, 10000];
-      if (presetsWrap) {
-        Array.from(presetsWrap.children).forEach((pill, idx) => {
-          markHotspot(pill, "选择金额 " + formatUSD(presetValues[idx] || 3000), () => {
-            state.loanAmount = presetValues[idx] || 3000;
-            Array.from(presetsWrap.children).forEach((pEl, j) => {
-              const sel = j === idx;
-              pEl.style.backgroundColor = sel ? "#E6F4EC" : "#F6F2E8";
-              pEl.style.border = sel ? "1.5px solid #1F4D3A" : "1px solid #DFD7C7";
-              pEl.style.boxShadow = "none";
-              const tLeaf = findFirstLeaf(pEl);
-              if (tLeaf) tLeaf.style.color = sel ? "#143327" : "#4A453D";
-            });
-            syncDynamicValuesToScreen("10");
-          });
-        });
       }
-      markHotspot(qpid(sc, "CRF10"), "使用 Bara 文字同时设定金额与月供预算", () => {
-        state.loanAmount = 3000;
-        state.monthlyBudget = "Up to $150 / mo";
-        go("08");
-      });
-      markHotspot(qpid(sc, "UHnhA"), "设定金额为 $2,500", () => {
-        state.loanAmount = 2500;
-        syncDynamicValuesToScreen("10");
-      });
-      markHotspot(qpid(sc, "BLTLJ"), "确认借款金额并进入 Step 2 还款偏好", () => go("11"));
-    }
-
-    // 11: Step 2 Repayment Priority (Radio Single-Select)
-    {
-      const sc = phoneScreens["11"];
-      markHotspot(qpid(sc, "o9vb0Q"), "返回修改借款金额", () => go("10"));
-      const cardIds = ["KcOtA", "a1D8Z", "AZBjT", "Ixr6s"];
-      cardIds.forEach((cid) => {
-        const card = qpid(sc, cid);
-        markHotspot(card, "单选还款偏好并进入 Step 3", () => {
-          cardIds.forEach((oid) => {
-            const o = qpid(sc, oid);
-            if (!o) return;
-            o.style.backgroundColor = oid === cid ? "#E6F4EC" : "#FFFFFF";
-            o.style.borderColor = oid === cid ? "#1F4D3A" : "#E3DDD0";
-          });
-          setTimeout(() => go("12"), 180);
-        });
-      });
-      markHotspot(qpid(sc, "Vh3S3"), "按月供不超过 $150 推进", () => go("12"));
-      markHotspot(qpid(sc, "A0DsjI"), "按 12 个月快速结清推进", () => go("12"));
-    }
-
-    // 12: Step 3 Self-Reported Credit (Radio Single-Select)
-    {
-      const sc = phoneScreens["12"];
-      markHotspot(qpid(sc, "tAV7y"), "返回修改还款偏好", () => go("11"));
-      const creditCards = [
-        { id: "eSTML", label: "Excellent (720+)" },
-        { id: "bc3pj", label: "Good (660–719)" },
-        { id: "Wbar8", label: "Fair (580–659)" },
-        { id: "AcVxQ", label: "Needs work (<580)" },
-        { id: "iROBA", label: "Not sure" }
-      ];
-      creditCards.forEach((c) => {
-        const card = qpid(sc, c.id);
-        markHotspot(card, "单选自评信用：" + c.label, () => {
-          state.creditLabel = c.label;
-          creditCards.forEach((other) => {
-            const o = qpid(sc, other.id);
-            if (!o) return;
-            o.style.backgroundColor = other.id === c.id ? "#E6F4EC" : "#FFFFFF";
-            o.style.borderColor = other.id === c.id ? "#1F4D3A" : "#E3DDD0";
-          });
-          setTimeout(() => go("13"), 180);
-        });
-      });
-      markHotspot(qpid(sc, "D6bk4"), "Bara 自动将 630 分换算为 Fair 档位并进入比价", () => {
-        state.creditLabel = "Fair (580–659)";
-        go("13");
-        showToast("Bara 已将 630 分映射至 Fair (580–659) 档位（不保存原始分数）");
-      });
-      markHotspot(qpid(sc, "ZzQDr"), "了解不清楚信用分如何继续", () => {
-        showToast("Bara: Choosing 'Not sure' is totally fine — we'll show illustrative examples across credit tiers with zero credit check.", 3400);
-      });
-    }
-
-    // 13: Step 4a Example Comparison & Multi-Select + In-Stream Q&A Trigger
-    {
-      const sc = phoneScreens["13"];
-      const picked = { WrETg: true, Ihacz: false, q0v1A: true };
-      ["WrETg", "Ihacz", "q0v1A"].forEach((lid) => {
-        const card = qpid(sc, lid);
-        markHotspot(card, "勾选 / 取消勾选该候选机构", () => {
-          picked[lid] = !picked[lid];
-          const count = Object.values(picked).filter(Boolean).length;
-          if (count === 0) {
-            picked[lid] = true;
-            showToast("请至少勾选 1 家候选机构以继续预审");
-            return;
-          }
-          state.selectedCompareCount = count;
-          card.style.backgroundColor = picked[lid] ? "#F4FAF6" : "#FFFFFF";
-          card.style.borderColor = picked[lid] ? "#1F4D3A" : "#E2DACB";
-          card.style.opacity = picked[lid] ? "1" : "0.78";
-          syncDynamicValuesToScreen("13");
-        });
-      });
-      markHotspot(qpid(sc, "LR3Vx"), "修改接收比价副本的邮箱", () => {
-        showToast("邮箱已验证：alex.rivera@gmail.com（比价副本已发送）");
-      });
-      const askInStream = () => go("14");
-      markHotspot(qpid(sc, "Fh1do"), "在主流程内追问：为什么 Cedar 总成本更低？（进入三点脉冲等待态 14）", askInStream);
-      markHotspot(qpid(sc, "R5hN4"), "在主流程内追问：是否有提前还款违约金？（进入三点脉冲等待态 14）", askInStream);
-      markHotspot(qpid(sc, "pT5rN"), "在主流程内发起多轮比价追问", askInStream);
-      markHotspot(qpid(sc, "k5rLFl"), "确认已选候选机构，进入 Step 5 资料与软查询授权", () => go("16"));
-    }
-
-    // 14: Step 4b Bara 3-Dot Waiting Bubble
-    {
-      const sc = phoneScreens["14"];
-      markHotspot(qpid(sc, "j5kBT"), "停止生成并返回比较卡", () => go("13"));
-      markHotspot(qpid(sc, "uzNi7"), "无需等待回答，直接继续至 Step 5", () => go("16"));
-      markHotspot(qpid(sc, "VVlMO"), "滚回上方机构比较卡", () => go("13"));
-    }
-
-    // 15: Step 4c Multi-Turn Q&A Complete + Auto-Collapsing Sticky Selection Bar
-    {
-      const sc = phoneScreens["15"];
-      markHotspot(qpid(sc, "L7PiF"), "点击吸顶条返回上方机构多选卡片", () => go("13"));
-      markHotspot(qpid(sc, "A5Zm8y"), "点击顶部吸顶条直接推进至 Step 5（无需滚回顶部）", () => go("16"));
-      markHotspot(qpid(sc, "LCo5G"), "切换勾选 Brightpath", () => {
-        go("13");
-        showToast("已滚回比较卡，可点选切换 Brightpath Credit");
-      });
-      markHotspot(qpid(sc, "qKVjG"), "继续追问月供构成", () => {
-        showToast("Bara: Cedar's $146/mo stays $4/mo under your $150/mo budget across all 24 installments.", 3200);
-      });
-    }
-
-    // 16: Step 5 Profile Accordion Summary + 9-Digit SSN Soft Check + FCRA Consent
-    {
-      const sc = phoneScreens["16"];
-      markHotspot(qpid(sc, "dvEI8"), "展开编辑 About you 分段资料", () => {
-        showToast("分段 1/3 About you：Alex Rivera · DOB 04/18/1991 · Non-military（点击任意报错规范可见画板 36）");
-      });
-      markHotspot(qpid(sc, "lFFbm"), "展开编辑 Phone & home 分段资料", () => {
-        showToast("分段 2/3 Phone & home：(512) 555-0142 · Austin, TX 78701（已命中德州直连允许州 TX）");
-      });
-      let ssnMasked = true;
-      markHotspot(qpid(sc, "w3cqC"), "切换 9 位加密 SSN 明文/掩码核对", () => {
-        ssnMasked = !ssnMasked;
-        const leaves = getTextLeaves(qpid(sc, "w3cqC"));
-        const ssnLeaf = leaves.find((l) => l.textContent.includes("6742"));
-        if (ssnLeaf) ssnLeaf.textContent = ssnMasked ? "••• – •• – 6742" : "542 – 81 – 6742";
-      });
-      markHotspot(qpid(sc, "Z6u4Q"), "打开原生半屏 FCRA 与 E-Sign 协议条款抽屉 (17)", () => {
-        go("17", { asOverlay: true });
-      });
-      markHotspot(qpid(sc, "r1TII"), "提交软查询授权并发起候选机构预审轮询 (32 → 18)", () => {
-        go("32");
-      });
-    }
-
-    // 17: Native Half-Screen Modal Policy Bottom Sheet
-    {
-      const sc = phoneScreens["17"];
-      markHotspot(qpid(sc, "y2T7R"), "关闭半屏抽屉，返回原表单（勾选与输入状态完整保留）", closeOverlay);
-      markHotspot(qpid(sc, "NJwdq"), "关闭协议抽屉并返回", closeOverlay);
-    }
-
-    // 18: Step 6a Prequalified Matched Providers Multi-Select
-    {
-      const sc = phoneScreens["18"];
-      const sel = { SosQM: true, jc9Hs: true };
-      ["SosQM", "jc9Hs"].forEach((id) => {
-        const card = qpid(sc, id);
-        markHotspot(card, "勾选 / 取消勾选该预审通过机构", () => {
-          sel[id] = !sel[id];
-          const c = Object.values(sel).filter(Boolean).length;
-          if (c === 0) {
-            sel[id] = true;
-            showToast("请至少选择 1 家预审匹配机构继续");
-            return;
-          }
-          state.selectedMatchedCount = c;
-          card.style.opacity = sel[id] ? "1" : "0.72";
-          card.style.borderColor = sel[id] ? "#1F4D3A" : "#E0D8C8";
-          syncDynamicValuesToScreen("18");
-        });
-      });
-      markHotspot(qpid(sc, "n37EZj"), "进入机构补充资料（含德州直连四组完整资料 19）", () => {
-        if (sel.jc9Hs) {
-          go("19");
-        } else {
-          go("20");
-          showToast("仅选择 Cedar & Pine（无需德州补充字段），已直接完成投递！");
-        }
-      });
-    }
-
-    // 19: Step 6b Texas Direct Lender 4-Group Complete Supplement
-    {
-      const sc = phoneScreens["19"];
-      // Interactive soft-mint pill selection inside all 4 Texas groups
-      ["WGYB3", "CWXGh", "hGOcn", "l5sgCr"].forEach((gid) => {
-        const grp = qpid(sc, gid);
-        if (!grp) return;
-        // Find horizontal rows of choice pills
-        Array.from(grp.querySelectorAll("div")).forEach((row) => {
-          if (row.children.length >= 2 && row.children.length <= 4) {
-            const texts = Array.from(row.children).map((c) => c.textContent.trim());
-            const isChoiceRow = texts.some((t) =>
-              ["Driver's ID", "Checking", "Yes", "< 3 mos", "Fri, Dec 19"].includes(t)
-            );
-            if (isChoiceRow) {
-              Array.from(row.children).forEach((pill) => {
-                markHotspot(pill, "选择该项（严格采用 #E6F4EC 浅薄荷绿选中态，不与底部主按钮深绿撞色）", () => {
-                  Array.from(row.children).forEach((sib) => {
-                    const active = sib === pill;
-                    sib.style.backgroundColor = active ? "#E6F4EC" : "#F6F2E8";
-                    sib.style.borderColor = active ? "#1F4D3A" : "#E0D8C8";
-                    sib.style.color = active ? "#143327" : "#4A453D";
-                  });
-                  const val = pill.textContent.trim();
-                  if (val === "< 3 mos" || val === "No") {
-                    showToast("⚠️ 德州小贷准入提示：LoneStar 要求工资直存且账户/当前工作满 3 个月（不符时仅移出德州，不影响 Cedar 提交）", 3600);
-                  }
-                });
-              });
-            }
-          }
-        });
-      });
-      markHotspot(qpid(sc, "l1J70"), "正式提交给所选的 2 家机构，查看逐家结果与 5s 自动跳转 (20)", () => go("20"));
-      markHotspot(qpid(sc, "d8xbuu"), "跳过德州补充资料，仅提交给 Cedar & Pine", () => go("20"));
-    }
-
-    // 20: Step 6c Delivery Results & Live 5s Button Auto-Handoff
-    {
-      const sc = phoneScreens["20"];
-      const barBlock = qpid(sc, "nQoL6");
-      if (barBlock) {
-        markHotspot(barBlock, "取消 5 秒自动打开跳转", () => {
-          if (sc._cancelAutoOpen) sc._cancelAutoOpen();
-        });
-      }
-      const openCustomTab = () => {
-        clearAllTimers();
-        state.homeState = "04";
-        go("21");
-      };
-      markHotspot(qpid(sc, "jsKk7"), "在 Android Chrome Custom Tabs 打开 Cedar & Pine 签约页 (21)", openCustomTab);
-      markHotspot(qpid(sc, "KwWGx"), "在 Android Chrome Custom Tabs 打开 LoneStar (TX) 签约页 (21)", openCustomTab);
-      const authRow = qpid(sc, "fAIYL");
-      if (authRow) {
-        const btns = Array.from(authRow.children);
-        markHotspot(btns[0] || authRow, "注册账户将获批报价保留 7 天（剔除 SSN 与银行账号）", () => go("26"));
-        if (btns[1]) markHotspot(btns[1], "登录已有账户保存 7 天报价", () => go("30"));
-      }
-      markHotspot(qpid(sc, "G4Hsk"), "开启新一轮借款搜索", () => {
-        state.homeState = "02";
-        go("02");
-      });
-    }
-
-    // 21: Android Chrome Custom Tabs Lender Contract Signing
-    {
-      const sc = phoneScreens["21"];
-      const returnFromCustomTab = () => {
-        state.homeState = "04";
-        const prev = state.history[state.history.length - 1];
-        if (prev === "04" || prev === "06" || prev === "20" || prev === "22") {
-          goBack();
-        } else {
-          go("20");
-        }
-        showToast("已关闭 Chrome Custom Tab 返回 Credybara（原获批机构列表完整保留）");
-      };
-      markHotspot(qpid(sc, "kGBWv"), "关闭 Chrome Custom Tab 返回 Credybara", returnFromCustomTab);
-      markHotspot(qpid(sc, "I6qpvz"), "关闭 Chrome Custom Tab 返回 Credybara", returnFromCustomTab);
-      markHotspot(qpid(sc, "A7avQ"), "在合作机构自有站点审阅签署 TILA 借款合同", () => {
-        state.homeState = "04";
-        showToast("✓ 演示：合作机构自有站点负责最终 TILA 合同签署与放款；现返回 Credybara 首页状态 C", 3200);
-        addTimer(() => go("04"), 1100);
-      });
-    }
-
-    // 22: Fallback A — Partner Marketplaces Configured
-    {
-      const sc = phoneScreens["22"];
-      markHotspot(qpid(sc, "IWiRt"), "取消自动跳转", () => {
-        if (sc._cancelPartnerAuto) sc._cancelPartnerAuto();
-      });
-      markHotspot(qpid(sc, "t3WxaK"), "通过 302 短链在 Chrome Custom Tabs 打开 Round Sky", () => go("21"));
-      markHotspot(qpid(sc, "gpp2E"), "通过 302 短链在 Chrome Custom Tabs 打开 Lead Stack Media", () => go("21"));
-      markHotspot(qpid(sc, "u9iEmM"), "重新开始新的借款比价", () => go("02"));
-    }
-
-    // 23: Fallback B — All Declined & NO Partner Marketplace Configured
-    {
-      const sc = phoneScreens["23"];
-      const trySmaller = () => {
-        state.loanAmount = 1500;
-        go("10");
-        showToast("已保留 Step 1–5 全部资料并将金额调为 $1,500，确认后即可重新比价");
-      };
-      markHotspot(qpid(sc, "xfRHy"), "尝试更小借款金额（$1,500），保留已填资料", trySmaller);
-      markHotspot(qpid(sc, "Thl2P"), "修改借款金额并保留已填资料", trySmaller);
-      markHotspot(qpid(sc, "M9Ry8"), "返回核对税前收入、发薪周期或银行资料", () => go("16"));
-      markHotspot(qpid(sc, "eAdfp"), "返回 Step 5 核对编辑个人资料", () => go("16"));
-      markHotspot(qpid(sc, "AAIBp"), "从头开始新的搜索", () => go("02"));
-    }
-
-    // 24: Guest Account Tab
-    {
-      const sc = phoneScreens["24"];
-      const heroCard = qpid(sc, "WHyEM");
-      if (heroCard) {
-        // Find Create account & Log in buttons inside WHyEM
-        Array.from(heroCard.querySelectorAll("div")).forEach((d) => {
-          const t = d.textContent.trim();
-          if (t === "Create account" && d.children.length <= 2) {
-            markHotspot(d, "进入两步邮箱验证码注册流程 (26)", () => go("26"));
-          } else if (t === "Log in" && d.children.length <= 2) {
-            markHotspot(d, "进入登录页与指纹/面容验证 (30)", () => go("30"));
-          }
-        });
-      }
-      markHotspot(qpid(sc, "wTCMA"), "登录后开启 7 天报价到期 Push 提醒", () => go("26"));
-      markHotspot(qpid(sc, "jLYOD"), "查看合规利率披露、CCPA 隐私与 FCRA 政策抽屉", () => go("17", { asOverlay: true }));
-    }
-
-    // 25: Signed-In Account Tab
-    {
-      const sc = phoneScreens["25"];
-      markHotspot(qpid(sc, "rOx1n"), "退出登录，切换回未登录访客态 Account (24)", () => {
-        state.isSignedIn = false;
-        go("24");
-        showToast("已安全退出登录，Account Tab 已切换为访客态");
-      });
-      const secTray = qpid(sc, "xWfoE");
-      if (secTray) {
-        Array.from(secTray.children).forEach((row) => {
-          markHotspot(row, "切换安全或提醒开关", () => {
-            const on = row.dataset.toggledOff !== "1";
-            row.dataset.toggledOff = on ? "1" : "0";
-            row.style.opacity = on ? "0.68" : "1";
-            showToast(on ? "已关闭该项开关" : "✓ 已开启该项安全/提醒开关");
-          });
-        });
-      }
-      markHotspot(qpid(sc, "zFbn7"), "打开合规披露与隐私政策抽屉", () => go("17", { asOverlay: true }));
-    }
-
-    // 26: Registration State A (Before Sending OTP)
-    {
-      const sc = phoneScreens["26"];
-      markHotspot(qpid(sc, "CFS0s"), "切换至老用户登录页 (30)", () => go("30"));
-      markHotspot(qpid(sc, "qkaxO"), "发送 6 位邮箱验证码，进入 42s 倒计时输入态 (27)", () => {
-        go("27");
-        showToast("✓ 6 位验证码已发送至 alex.rivera@gmail.com");
-      });
-    }
-
-    // 27: Registration State B (42s Countdown & OTP Entry)
-    {
-      const sc = phoneScreens["27"];
-      markHotspot(qpid(sc, "uwQDx"), "切换至登录页", () => go("30"));
-      markHotspot(qpid(sc, "LJESW"), "返回修改注册邮箱 (26)", () => go("26"));
-      markHotspot(qpid(sc, "f9K5t7"), "快进至倒计时结束与填满校验态 (28)", () => go("28"));
-      markHotspot(qpid(sc, "AqCYe"), "点击填满 6 位验证码进入完成态 (28)", () => go("28"));
-      const pad = qpid(sc, "P4thsj");
-      if (pad) {
-        pad.querySelectorAll('[data-pencil-name^="Key "]').forEach((k) => {
-          if (k.dataset.pencilName.includes("Return")) return;
-          markHotspot(k, "输入数字验证码", () => go("28"));
-        });
-      }
-    }
-
-    // 28: Registration State C (Cooldown Ended · Borderless Plain-Text Resend + Verify)
-    {
-      const sc = phoneScreens["28"];
-      markHotspot(qpid(sc, "ByMKI"), "切换至登录页", () => go("30"));
-      markHotspot(qpid(sc, "x8vuXx"), "返回修改注册邮箱 (26)", () => go("26"));
-      const otpCard = qpid(sc, "b9fbeN");
-      if (otpCard) {
-        Array.from(otpCard.querySelectorAll("div")).forEach((d) => {
-          const t = d.textContent.trim();
-          if (t.includes("Resend code") && d.children.length <= 2) {
-            markHotspot(d, "点击无边框纯文字重发验证码，重新进入倒计时态 (27)", () => {
-              go("27");
-              showToast("↻ 新的 6 位验证码已重发，重新进入倒计时");
-            });
-          } else if (t.includes("Verify & create account") && d.children.length <= 2) {
-            markHotspot(d, "验证通过并创建账户，弹出指纹与面容开启引导 (29)", () => go("29"));
-          }
-        });
-      }
-      markHotspot(qpid(sc, "pzG2z"), "完成验证码核验，进入指纹与面容开启引导 (29)", () => go("29"));
-    }
-
-    // 29: Post-Auth Biometric Fingerprint & Face Opt-In Sheet
-    {
-      const sc = phoneScreens["29"];
-      markHotspot(qpid(sc, "lZY67"), "调用系统 BiometricPrompt 绑定 Keystore（零相机权限弹窗）", () => {
-        state.isSignedIn = true;
-        state.biometricsEnabled = true;
-        state.homeState = "04";
-        go("25");
-        showToast("✓ 已开启 Android 指纹与面容解锁（基于 USE_BIOMETRIC 系统隔离验证，7 天报价已加密绑定）", 3400);
-      });
-      markHotspot(qpid(sc, "l88G4"), "暂不开启，直接进入已登录账户页（后续可在 Account 随时开启）", () => {
-        state.isSignedIn = true;
-        go("25");
-      });
-    }
-
-    // 30: Login with Android Native BiometricPrompt (Fingerprint & Face Dual-Modality)
-    {
-      const sc = phoneScreens["30"];
-      const passBio = (modeName) => {
-        state.isSignedIn = true;
-        state.homeState = "04";
-        go("04");
-        showToast("✓ Android BiometricPrompt " + modeName + "验证通过，已解锁保存的 7 天有效报价！");
-      };
-      markHotspot(qpid(sc, "b4MMTX"), "模拟指纹传感器验证通过", () => passBio("指纹"));
-      markHotspot(qpid(sc, "pYJdD"), "模拟前置面容识别验证通过", () => passBio("面容"));
-      markHotspot(qpid(sc, "OSwjl"), "切换至创建新账户 (26)", () => go("26"));
-      markHotspot(qpid(sc, "DBK1z"), "忘记密码？发送重置邮件 (31)", () => go("31"));
-      const hideBioSheet = () => {
-        const sheet = qpid(sc, "H250k");
-        if (sheet) {
-          sheet.style.display = sheet.style.display === "none" ? "" : "none";
-          showToast("已收起生物识别面板，回退至邮箱密码输入（再次点击登录卡可重新拉起）");
-        }
-      };
-      markHotspot(qpid(sc, "peSpB"), "取消生物识别，回退密码输入", hideBioSheet);
-      markHotspot(qpid(sc, "l1zxa"), "使用密码登录", hideBioSheet);
-      markHotspot(qpid(sc, "jTjG8"), "密码登录或找回密码", () => go("31"));
-    }
-
-    // 31: Forgot Password Reset Link Sent Confirmation
-    {
-      const sc = phoneScreens["31"];
-      markHotspot(qpid(sc, "wafpu"), "点击纯文字重发重置密码邮件", () => {
-        showToast("↻ 若该邮箱已注册，新的密码重置链接已重新发出");
-      });
-      markHotspot(qpid(sc, "qvNcd"), "返回登录页 (30)", () => go("30"));
-    }
-
-    // 32: Step 6 Precheck Polling Waiting State
-    {
-      const sc = phoneScreens["32"];
-      markHotspot(qpid(sc, "XDfXv"), "幂等查询当前申请单预审状态（不重复外发）", () => go("18"));
-    }
-
-    // 33: Connection Timeout / Offline Non-Credit-Decision Reassurance
-    {
-      const sc = phoneScreens["33"];
-      markHotspot(qpid(sc, "yncvU"), "恢复网络后幂等重试查询原申请单", () => go("32"));
-      markHotspot(qpid(sc, "CecvL"), "返回首页（草稿已安全保存在本机状态 B）", () => {
-        state.homeState = "03";
-        go("03");
-      });
-    }
-
-    // 34: Precheck No-Match without Partner Marketplace
-    {
-      const sc = phoneScreens["34"];
-      const adjustAmt = () => {
-        state.loanAmount = 1500;
-        go("10");
-        showToast("已将借款金额调整为更容易匹配的 $1,500，个人资料完整保留");
-      };
-      markHotspot(qpid(sc, "Sh8Qe"), "调低借款金额重新匹配", adjustAmt);
-      markHotspot(qpid(sc, "y0OGOF"), "修改借款金额", adjustAmt);
-      markHotspot(qpid(sc, "FAmkY"), "核对编辑税前月收入与居住邮编", () => go("16"));
-      markHotspot(qpid(sc, "QN2SJ"), "从头发起新的借款查询", () => go("02"));
-    }
-
-    // 35: AI Input Local SSN & Bank Number Redaction Guardrail
-    {
-      const sc = phoneScreens["35"];
-      markHotspot(qpid(sc, "HsGkN"), "敏感 SSN 已在本地安全剥离，带着已识别的 Fair credit 继续进入比价 (13)", () => {
-        state.creditLabel = "Fair (580–659)";
-        go("13");
-      });
-      markHotspot(qpid(sc, "YiMTk"), "返回纯文字输入页重新编辑", () => go("07"));
-    }
-
-    // 36: Form Field & OTP Validation Error Specification
-    {
-      const sc = phoneScreens["36"];
-      markHotspot(qpid(sc, "gkvcQ"), "点击纯文字重发新的 6 位验证码", () => {
-        showToast("↻ 新验证码已发送，输入框开始编辑后赤陶红错误提示自动消除");
-      });
-      markHotspot(qpid(sc, "ewnge"), "修正高亮字段并回到正常授权态 (16)", () => {
-        go("16");
-        showToast("✓ 字段格式已全部修正通过");
-      });
-    }
+    }, 1000);
   }
 
-  // Build Left & Right Workbench Panels + 9x4 Canvas Labels
-  function buildWorkbenchPanels() {
-    // 1. Scenarios list
-    const scBox = document.getElementById("cbScenarioList");
-    if (scBox) {
-      SCENARIOS.forEach((s) => {
-        const btn = document.createElement("button");
-        btn.className = "cb-scenario-btn";
-        btn.dataset.scStart = s.start;
-        btn.innerHTML =
-          '<div class="cb-sc-title"><span>' + s.title + '</span><span>›</span></div>' +
-          '<div class="cb-sc-desc">' + s.desc + "</div>";
-        btn.addEventListener("click", () => {
-          setViewMode("phone");
-          if (s.id === "home_4") state.homeState = "04";
-          if (s.id === "main") state.homeState = "02";
-          go(s.start);
-        });
-        scBox.appendChild(btn);
-      });
+  function finishAiCompareReply() {
+    const q = app.pendingQuestion || "What if I want to pay the loan off early?";
+    app.aiReplying = false;
+    app.pendingQuestion = "";
+    const cedar = calcMonthly(app.amount, 18.9, 24, 0);
+    const bright = calcMonthly(app.amount, 24.99, 24, 0);
+    let ans = "For your " + money(app.amount) + " comparison, Cedar & Pine is estimated at $" + cedar.monthly + "/mo ($" + cedar.total.toLocaleString() + " total) vs. Brightpath at $" + bright.monthly + "/mo ($" + bright.total.toLocaleString() + " total) — a difference of " + money(bright.cost - cedar.cost) + " in total interest.";
+    if (/early|prepay|penalty/i.test(q)) {
+      ans = "None of our participating US personal loan lenders charge prepayment penalties. Paying extra toward principal reduces remaining interest.";
+    } else if (/credit|score|hurt|soft/i.test(q)) {
+      ans = "Comparing examples and running Step 5 prequalification uses a soft credit inquiry only — zero impact on your FICO score.";
+    } else if (/monthly|budget/i.test(q)) {
+      const limit = app.monthlyBudget || 150;
+      ans = cedar.monthly <= limit
+        ? "Cedar’s estimated $" + cedar.monthly + "/mo fits within your $" + limit + "/mo budget target over 24 months."
+        : "At " + money(app.amount) + ", 24-month payments start around $" + cedar.monthly + "/mo. Lowering the loan amount or choosing a 36-month term on the lender site can bring monthly bills under $" + limit + "/mo.";
     }
-
-    // 2. Home 4-State & Precheck Outcome Quick Toggles
-    document.querySelectorAll("[data-jump-screen]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setViewMode("phone");
-        go(btn.dataset.jumpScreen);
-      });
-    });
-
-    // 3. Right Panel 36-Screen Grouped Directory
-    const dirContainer = document.getElementById("cbDirectoryContainer");
-    if (dirContainer) {
-      DIRECTORY_GROUPS.forEach((grp) => {
-        const wrap = document.createElement("div");
-        wrap.className = "cb-dir-group";
-        const h = document.createElement("div");
-        h.className = "cb-dir-group-title";
-        h.textContent = grp.title;
-        wrap.appendChild(h);
-
-        const grid = document.createElement("div");
-        grid.className = "cb-dir-grid";
-        grp.ids.forEach((num) => {
-          const full = screenTitles[num] || num;
-          const shortTitle = full.replace(/^\d{2}\s*·\s*/, "");
-          const item = document.createElement("button");
-          item.className = "cb-dir-item";
-          item.dataset.dirNum = num;
-          item.title = full;
-          item.innerHTML =
-            '<span class="cb-dir-num">' + num + "</span>" +
-            '<span class="cb-dir-text">' + shortTitle + "</span>";
-          item.addEventListener("click", () => {
-            document.body.classList.remove("mobile-drawer-open");
-            setViewMode("phone");
-            go(num);
-          });
-          grid.appendChild(item);
-        });
-        wrap.appendChild(grid);
-        dirContainer.appendChild(wrap);
-      });
-    }
+    app.compareQa.push({ q: q, a: ans });
+    app.activeSpecId = "15";
+    render();
+    setTimeout(() => {
+      const sc = document.getElementById("flowScrollArea");
+      if (sc) sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" });
+    }, 40);
   }
 
-  function updateInspectorUI() {
-    const activeNum = state.overlayScreen || state.currentScreen;
-    const fullTitle = screenTitles[activeNum] || activeNum;
-    const numEl = document.getElementById("cbActiveNum");
-    const titleEl = document.getElementById("cbActiveTitle");
-    const noteEl = document.getElementById("cbActiveNote");
-    const counterEl = document.getElementById("cbStepCounter");
+  // =========================================================================
+  // SVG ICON HELPERS
+  // =========================================================================
+  const ICO = {
+    sparkle: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg>',
+    up: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>',
+    back: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>',
+    close: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>',
+    check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>',
+    shield: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    home: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>',
+    user: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>',
+    fp: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 11c0 3.5-1.5 6.5-4 8.5"/><path d="M12 11a2 2 0 0 1 4 0c0 3.5-1.2 7-3.5 9.5"/><path d="M8 11a4 4 0 0 1 8 0"/><path d="M5 11a7 7 0 0 1 14 0c0 2.5-.6 5-1.8 7"/><path d="M8.5 15.5c-.8 1.5-1.8 2.8-3 3.8"/></svg>',
+    face: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M12 10v3h-1"/><path d="M9.5 16c1.5 1.3 3.5 1.3 5 0"/></svg>'
+  };
 
-    if (numEl) numEl.textContent = "画板 " + activeNum + " / 36" + (state.overlayScreen ? " · 半屏弹层" : "");
-    if (titleEl) titleEl.textContent = fullTitle.replace(/^\d{2}\s*·\s*/, "");
-    if (noteEl) noteEl.textContent = SCREEN_NOTES[activeNum] || "";
-    if (counterEl) counterEl.textContent = activeNum + " / 36";
-
-    document.querySelectorAll(".cb-dir-item").forEach((b) => {
-      b.classList.toggle("active", b.dataset.dirNum === activeNum);
-    });
-    document.querySelectorAll("[data-jump-screen]").forEach((b) => {
-      b.classList.toggle("active", b.dataset.jumpScreen === activeNum);
-    });
+  // =========================================================================
+  // VIEW RENDERERS
+  // =========================================================================
+  function renderBottomTabs(activeTab) {
+    return `
+      <nav class="m3-tabbar" aria-label="Bottom Navigation">
+        <div class="m3-tabs-row">
+          <button type="button" class="m3-tab-btn ${activeTab === "home" ? "active" : ""}" data-act="tab-home">
+            <span class="m3-pill">${ICO.home}</span>
+            <span>Home</span>
+          </button>
+          <button type="button" class="m3-tab-btn ${activeTab === "account" ? "active" : ""}" data-act="tab-account">
+            <span class="m3-pill">${ICO.user}</span>
+            <span>Account</span>
+          </button>
+        </div>
+        <div class="gesture-bar"><i></i></div>
+      </nav>`;
   }
 
-  // Setup 9x4 Full Canvas Mode (zoom + click any screen to launch interactive phone at that screen)
-  function initFullCanvasMode(canvasStage) {
-    const stageFullW = 1770;
-    const stageFullH = 8524;
-    const stageWrap = document.getElementById("cb-canvas-stage-wrap");
-    const jumps = document.getElementById("cbCanvasJumps");
-    const aiSet = new Set(["07", "08", "09", "14", "15"]);
-    const stateSet = new Set(["22", "23", "29", "31", "32", "33", "34", "35", "36"]);
+  function renderGpFooter() {
+    return `
+      <div class="gp-footer">
+        <div>61 days – 60 mos · 5.99%–35.99% APR · Free to explore · <button type="button" class="gp-link" data-act="open-policy" data-tab="rates">Disclosures ›</button></div>
+        <div>Example: $3,000 over 24 mos at 18.90% APR ($0–$120 fee) = $146/mo ($3,504 total).</div>
+      </div>`;
+  }
 
-    const boards = Array.from(canvasStage.children)
-      .filter((el) => el.dataset && el.dataset.pencilName)
-      .sort((a, b) => (parseInt(a.dataset.pencilName.slice(0, 2), 10) || 99) - (parseInt(b.dataset.pencilName.slice(0, 2), 10) || 99));
+  function renderBaraComposer(inputId, placeholder, quickChips) {
+    const blocked = hasSensitiveDigits(app.promptText);
+    const chipsHtml = (quickChips || [])
+      .map((c) => `<button type="button" class="q-chip" data-act="quick-chip" data-val="${esc(c.val)}" data-mode="${esc(c.mode || "fill")}">${esc(c.label)}</button>`)
+      .join("");
 
-    boards.forEach((el) => {
-      const nm = el.dataset.pencilName;
-      const num = nm.slice(0, 2);
-      const isHome = nm.includes("启动页") || nm.includes("首页-状态") || num === "06";
-      const isAi = aiSet.has(num);
-      const isSt = stateSet.has(num);
+    return `
+      <div class="bottom-dock">
+        ${blocked ? `
+          <div style="background:var(--err-bg);border:1px solid var(--err);border-radius:11px;padding:8px 10px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:11.2px;font-weight:700;color:var(--err);line-height:1.35;">🛡 Looks like an SSN or account #. Not sent — enter SSN securely in Step 5.</span>
+            <button type="button" class="q-chip" style="border-color:var(--err);color:var(--err);background:#FFF;" data-act="scrub-input" data-target="${inputId}">Remove digits</button>
+          </div>` : (chipsHtml ? `<div class="quick-chips-scroll">${chipsHtml}</div>` : "")}
+        <form data-act="composer-submit" data-target="${inputId}" style="margin:0;">
+          <div class="composer-pill ${blocked ? "is-error" : ""}">
+            <span class="sparkle-ico">${ICO.sparkle}</span>
+            <input id="${inputId}" class="composer-input" type="text" maxlength="300" autocomplete="off"
+              value="${esc(app.promptText)}" placeholder="${esc(placeholder)}" />
+            <button type="submit" class="send-circle" ${blocked ? "disabled" : ""} aria-label="Send to Bara">${ICO.up}</button>
+          </div>
+        </form>
+        <div class="guard-hint">🔒 Don’t include your SSN or bank details in chat.</div>
+        <div class="gesture-bar" style="height:12px;"><i></i></div>
+      </div>`;
+  }
 
-      const lbl = document.createElement("div");
-      lbl.className = "cb-artboard-label" + (isHome ? " is-home" : isAi ? " is-ai" : isSt ? " is-state" : "");
-      lbl.textContent = nm + "  ▶";
-      lbl.title = "点击进入该页交互体验：" + nm;
-      lbl.style.left = el.style.left;
-      lbl.style.top = (parseInt(el.style.top, 10) - 36) + "px";
-      const openInPhone = () => {
-        setViewMode("phone");
-        go(num);
-        showToast("已从全景画布切入画板 " + num + " 交互体验");
+  function renderSplash() {
+    return `
+      <div class="app-view">
+        <div class="splash-stage" data-act="skip-splash" title="Tap anywhere to enter Home">
+          <div></div>
+          <div>
+            <div class="splash-hero-art bara-breathe"></div>
+            <h1 class="splash-wordmark">Credybara</h1>
+            <p class="splash-tagline">Compare real US loans at your own pace.</p>
+          </div>
+          <div style="width:100%;">
+            <div class="splash-loader"><i></i></div>
+            <div class="trust-pill">${ICO.shield} Soft check only · Direct US lenders</div>
+            <div class="gesture-bar" style="margin-top:10px;"><i></i></div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderHome() {
+    const g = goalObj(app.purpose);
+    const cedar = calcMonthly(app.amount, 15.5, 24, 0);
+    let mainContent = "";
+
+    if (app.homeState === "new") {
+      const blocked = hasSensitiveDigits(app.promptText);
+      mainContent = `
+        <div class="bara-hero-row">
+          <div class="bara-mascot-lg bara-breathe"></div>
+          <div class="comic-bubble">
+            <b>Hi! I’m Bara. Need a loan?</b>
+            <span>Tap a goal or type your plan below. Checking options won’t hurt your credit.</span>
+          </div>
+        </div>
+
+        <div class="bento-tray">
+          <div class="tray-head">
+            <b>What do you need it for?</b>
+            <span>$500 – $35,000</span>
+          </div>
+          <div class="goal-grid">
+            ${GOALS.map((item) => `
+              <button type="button" class="goal-card" data-act="pick-goal" data-goal="${item.id}">
+                <b>${esc(item.label)}</b>
+                <span class="goal-range">${esc(item.range)}</span>
+                <i class="goal-art" style="background-image:url('${item.art}')"></i>
+              </button>`).join("")}
+          </div>
+          <form data-act="home-bara-submit" style="margin:0;">
+            <div class="composer-pill ${blocked ? "is-error" : ""}">
+              <span class="sparkle-ico">${ICO.sparkle}</span>
+              <input id="homeBaraInput" class="composer-input" type="text" maxlength="300" autocomplete="off"
+                value="${esc(app.promptText)}" placeholder='Or tell Bara: "$3k for cards, ~$150/mo"' />
+              <button type="submit" class="send-circle" ${blocked ? "disabled" : ""} aria-label="Send">${ICO.up}</button>
+            </div>
+          </form>
+          ${blocked ? `<div class="field-err-msg" style="padding:2px 6px 0;">🛡 SSN / card digits blocked locally. <button type="button" class="gp-link" data-act="scrub-input" data-target="homeBaraInput">Remove digits</button></div>` : ""}
+        </div>
+
+        <div class="how-box">
+          <div class="how-divider">How a calm check works</div>
+          <div class="how-grid">
+            <div class="how-item"><i style="background-image:url('how-1-plan.png')"></i><b>Set your plan</b><span>Amount &amp; budget</span></div>
+            <div class="how-item"><i style="background-image:url('how-2-compare.png')"></i><b>Compare offers</b><span>Real APR &amp; cost</span></div>
+            <div class="how-item"><i style="background-image:url('how-3-lender.png')"></i><b>Finish direct</b><span>On lender’s site</span></div>
+          </div>
+        </div>`;
+    } else if (app.homeState === "draft") {
+      const stepMap = {
+        amount: [1, "Step 1 of 6 · Amount"],
+        ai_prompt: [1, "Step 1 of 6 · Your plan"],
+        ai_confirm: [1, "Step 1 of 6 · Confirm"],
+        priority: [2, "Step 2 of 6 · Priority"],
+        credit: [3, "Step 3 of 6 · Credit"],
+        email: [4, "Step 4 of 6 · Email"],
+        compare: [4, "Step 4 of 6 · Examples"],
+        details: [5, "Step 5 of 6 · Your details"],
+        tx_details: [6, "Step 6 of 6 · Lender details"]
       };
-      lbl.addEventListener("click", openInPhone);
-      el.addEventListener("click", openInPhone);
-      el.title = "点击在手机交互模拟器中体验此页面（画板 " + num + "）";
-      canvasStage.appendChild(lbl);
+      const [sIdx, sLabel] = stepMap[app.flowStep] || [5, "Step 5 of 6 · Your details"];
+      mainContent = `
+        <div>
+          <h2 style="margin:2px 0 3px;font-size:20px;font-weight:800;">Pick up where you left off</h2>
+          <p style="margin:0;font-size:12.2px;color:var(--muted);">Saved locally on this Android phone · ~1 min left.</p>
+        </div>
+        <div class="card-box" style="border:1.5px solid var(--green);">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px;">
+            <div>
+              <b style="font-size:16px;font-weight:800;">${money(app.amount)} · ${esc(g.label)}</b>
+              <span style="display:block;font-size:11.5px;color:var(--muted);margin-top:2px;">Paused at ${esc(sLabel)}</span>
+            </div>
+            <span class="tag-pick">Draft</span>
+          </div>
+          <div class="seg-track" style="margin-bottom:12px;">
+            ${[1, 2, 3, 4, 5, 6].map((n) => `<i class="seg-bar ${n <= sIdx ? "done" : ""}"></i>`).join("")}
+          </div>
+          <div style="background:var(--paper);border-radius:12px;padding:9px 11px;margin-bottom:12px;font-size:12px;display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;"><span>Step 1–3 · Need &amp; credit</span><b>${money(app.amount)} · ${esc(creditObj(app.credit).label)}</b></div>
+            <div style="display:flex;justify-content:space-between;"><span>Soft credit check</span><b style="color:var(--green);">Not run yet</b></div>
+          </div>
+          <button type="button" class="btn-primary" data-act="resume-draft">Continue ${money(app.amount)} request →</button>
+        </div>
+        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;width:100%;" data-act="fresh-start">
+          <div>
+            <b style="display:block;font-size:13.2px;">Start a new loan check</b>
+            <span style="font-size:11.3px;color:var(--muted);">Replaces current draft and starts a fresh check</span>
+          </div>
+          <span style="font-size:18px;color:var(--muted);">›</span>
+        </button>`;
+    } else if (app.homeState === "active") {
+      mainContent = `
+        <div>
+          <h2 style="margin:2px 0 3px;font-size:20px;font-weight:800;">2 lenders accepted your request</h2>
+          <p style="margin:0;font-size:12.2px;color:var(--muted);">Valid for 6 more days · Finish signing on lender’s site.</p>
+        </div>
+        <div class="card-box" style="border:1.5px solid var(--green);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <b style="font-size:15px;">${money(app.amount)} · ${esc(g.label)}</b>
+            <span class="tag-pick">2 Accepted · 6d left</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:9px;background:var(--paper);padding:9px 10px;border-radius:12px;cursor:pointer;" data-act="open-cct" data-lender="cedar">
+              <span class="lc-monogram" style="background:#1F4D3A;">C</span>
+              <div style="flex:1;min-width:0;">
+                <b style="display:block;font-size:13px;">Cedar &amp; Pine Finance</b>
+                <span style="font-size:11.3px;color:var(--muted);">Est. $${cedar.monthly}/mo · 24 mo · 15.50% APR</span>
+              </div>
+              <span style="font-size:12px;font-weight:800;color:var(--green);">Open ↗</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:9px;background:var(--paper);padding:9px 10px;border-radius:12px;cursor:pointer;" data-act="open-cct" data-lender="lonestar">
+              <span class="lc-monogram" style="background:#7A4B27;">L</span>
+              <div style="flex:1;min-width:0;">
+                <b style="display:block;font-size:13px;">LoneStar Direct (TX)</b>
+                <span style="font-size:11.3px;color:var(--muted);">TX CAB direct lender · Final terms on site</span>
+              </div>
+              <span style="font-size:12px;font-weight:800;color:var(--green);">Open ↗</span>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" data-act="open-cct" data-lender="cedar">Continue to Cedar &amp; Pine ↗</button>
+        </div>
 
-      if (jumps) {
-        const jb = document.createElement("button");
-        jb.textContent = num;
-        jb.title = nm;
-        jb.addEventListener("click", () => {
-          const rect = el.getBoundingClientRect();
-          window.scrollTo({ top: window.scrollY + rect.top - 100, behavior: "smooth" });
-        });
-        jumps.appendChild(jb);
-      }
-    });
+        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;cursor:pointer;border:1.5px solid #CFE3D6;background:#F5FBF7;" data-act="go-state" data-id="06">
+          <div style="display:flex;align-items:center;gap:9px;text-align:left;">
+            <span class="bara-av-sm"></span>
+            <b style="font-size:13px;color:var(--ink);">Ask Bara to compare these 2 options</b>
+          </div>
+          <span class="tag-pick" style="display:inline-flex;align-items:center;gap:4px;padding:4px 10px;font-size:11.5px;">${ICO.sparkle} Ask</span>
+        </button>
 
-    function setCanvasZoom(mode) {
-      const availW = Math.max(340, document.documentElement.clientWidth - 64);
-      const z = mode === "fit" ? Math.min(1, Math.max(0.3, availW / stageFullW)) : parseFloat(mode);
-      canvasStage.style.transform = "scale(" + z + ")";
-      if (stageWrap) {
-        stageWrap.style.width = Math.ceil(stageFullW * z) + "px";
-        stageWrap.style.height = Math.ceil((stageFullH + 80) * z) + "px";
-      }
-      document.querySelectorAll(".cb-canvas-zoom button").forEach((b) => {
-        b.classList.toggle("active", b.dataset.cz === String(mode));
-      });
-    }
-
-    document.querySelectorAll(".cb-canvas-zoom button").forEach((b) => {
-      b.addEventListener("click", () => setCanvasZoom(b.dataset.cz));
-    });
-
-    window.addEventListener("resize", () => {
-      fitPhoneScale();
-      if (state.viewMode === "canvas") {
-        const act = document.querySelector(".cb-canvas-zoom button.active");
-        if (act && act.dataset.cz === "fit") setCanvasZoom("fit");
-      }
-    });
-
-    window._setCanvasZoom = setCanvasZoom;
-  }
-
-  function setViewMode(mode) {
-    state.viewMode = mode === "canvas" ? "canvas" : "phone";
-    document.body.setAttribute("data-view-mode", state.viewMode);
-    document.getElementById("btnModePhone").classList.toggle("active", state.viewMode === "phone");
-    document.getElementById("btnModeCanvas").classList.toggle("active", state.viewMode === "canvas");
-    if (state.viewMode === "canvas" && window._setCanvasZoom) {
-      clearAllTimers();
-      window._setCanvasZoom("fit");
+        <button type="button" class="card-box" style="display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;width:100%;padding:11px 14px;" data-act="fresh-start">
+          <div>
+            <b style="display:block;font-size:13px;">Start a new loan check</b>
+            <span style="font-size:11px;color:var(--muted);">Need a different loan amount? Start fresh</span>
+          </div>
+          <span style="font-size:18px;color:var(--muted);">›</span>
+        </button>`;
     } else {
-      fitPhoneScale();
-      runScreenEnterEffects(state.currentScreen);
+      mainContent = `
+        <div>
+          <h2 style="margin:2px 0 3px;font-size:20px;font-weight:800;">Welcome back, ${esc(app.profile.firstName)}</h2>
+          <p style="margin:0;font-size:12.2px;color:var(--muted);">Your saved estimates from Nov 28 have expired.</p>
+        </div>
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <b style="font-size:15px;">${money(app.amount)} · ${esc(g.label)}</b>
+              <span style="display:block;font-size:11.2px;color:var(--muted);">2 prequalified offers · Expired Dec 5</span>
+            </div>
+            <span style="font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:99px;background:#EFEAE0;color:var(--muted);">Expired</span>
+          </div>
+          <p style="font-size:12px;color:var(--ink-2);line-height:1.45;margin:0 0 12px;">
+            Lender rates update weekly and expired links are disabled for your protection. Your profile details are saved — re-checking takes 1 tap and won’t hurt your credit score.
+          </p>
+          <button type="button" class="btn-primary" data-act="go-state" data-id="16">Check current ${money(app.amount)} options →</button>
+          <button type="button" class="btn-text" style="width:100%;margin-top:5px;" data-act="go-state" data-id="10">Or change loan amount &amp; goal</button>
+        </div>
+        <div class="card-box" style="padding:11px 13px;">
+          <b style="display:block;font-size:12px;color:var(--muted);margin-bottom:7px;">PAST ACTIVITY</b>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px solid #EFEAE0;">
+            <span>${money(app.amount)} · ${esc(g.label)} (Nov 28)</span><span style="color:var(--muted);">Expired</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 0 0;">
+            <span>$1,500 · Car repair (Oct 12)</span><span style="color:var(--green);font-weight:700;">Visited lender</span>
+          </div>
+        </div>`;
     }
-    syncUrlHash();
+
+    return `
+      <div class="app-view">
+        <div class="home-topbar">
+          <span class="brand-word">Credybara</span>
+          <span class="soft-badge">${ICO.shield} No credit impact</span>
+        </div>
+        <div class="scroll-y">
+          <div class="home-body">${mainContent}</div>
+        </div>
+        ${renderGpFooter()}
+        ${renderBottomTabs("home")}
+      </div>`;
   }
 
-  function fitPhoneScale() {
-    const wrap = document.getElementById("cbPhoneScaleWrap");
-    if (!wrap) return;
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    if (vw <= 768) {
-      const s = Math.min(1, vw / 390);
-      wrap.style.transform = "scale(" + s.toFixed(4) + ")";
-      wrap.style.height = Math.ceil(844 * s) + "px";
+  function renderSavedOffersCompare() {
+    const cedar = calcMonthly(app.amount, 15.5, 24, 0);
+    return `
+      <div class="app-view">
+        <div class="flow-header">
+          <div class="fh-top" style="margin-bottom:0;">
+            <div class="fh-left">
+              <button type="button" class="icon-btn" data-act="go-state" data-id="04" aria-label="Back">${ICO.back}</button>
+              <span class="bara-av-sm"></span>
+              <span class="fh-title">Bara · Saved offers</span>
+            </div>
+            <span class="tag-pick">2 Accepted · 6d left</span>
+          </div>
+        </div>
+        <div class="sticky-pick-bar">
+          <div class="spb-info" data-act="open-cct" data-lender="cedar">
+            <b>${money(app.amount)} · ${esc(goalObj(app.purpose).label)}</b>
+            <span>Cedar ($${cedar.monthly}/mo) · LoneStar (TX)</span>
+          </div>
+          <button type="button" class="spb-cta" data-act="open-cct" data-lender="cedar">Finish Cedar ↗</button>
+        </div>
+        <div id="savedCompareScroll" class="scroll-y">
+          <div class="stream-pad">
+            ${app.savedOffersQa.map((item, idx) => `
+              <div class="msg-user"><div class="user-bubble">${esc(item.q)}</div></div>
+              <div class="msg-bara">
+                <span class="bara-av-sm"></span>
+                <div class="bara-bubble">
+                  ${esc(item.a)}
+                  <small>Based on your saved results · Final contract terms set on lender site.</small>
+                </div>
+              </div>
+              ${idx === 0 ? `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div class="card-box" style="padding:11px;border:1.5px solid var(--green);cursor:pointer;" data-act="open-cct" data-lender="cedar">
+                    <span class="tag-pick">Lowest fixed cost</span>
+                    <b style="display:block;font-size:13px;margin:6px 0 2px;">Cedar &amp; Pine</b>
+                    <b style="display:block;font-size:15px;color:var(--green);">$${cedar.monthly}/mo · 24m</b>
+                    <span style="font-size:11px;color:var(--muted);">15.50% APR · $${cedar.total.toLocaleString()} total</span>
+                  </div>
+                  <div class="card-box" style="padding:11px;cursor:pointer;" data-act="open-cct" data-lender="lonestar">
+                    <span class="stage-pill">TX direct CAB</span>
+                    <b style="display:block;font-size:13px;margin:6px 0 2px;">LoneStar (TX)</b>
+                    <b style="display:block;font-size:13px;color:var(--ink);">Terms on portal</b>
+                    <span style="font-size:11px;color:var(--muted);">Fast direct-deposit funding</span>
+                  </div>
+                </div>` : ""}
+            `).join("")}
+          </div>
+        </div>
+        ${renderBaraComposer("savedOffersInput", "Ask Bara anything about these 2 offers…", [
+          { label: "Does checking both hurt credit?", val: "Does checking both links hurt my credit score?", mode: "send" },
+          { label: "Can I pay off early?", val: "Is there any fee if I pay off early?", mode: "send" },
+          { label: "Open LoneStar site ↗", val: "__OPEN_LONESTAR__", mode: "action" }
+        ])}
+      </div>`;
+  }
+
+  // =========================================================================
+  // MAIN CONVERSATIONAL FLOW RENDERER (Steps 1 – 6 & All Exception States)
+  // =========================================================================
+  function getStepMeta() {
+    switch (app.flowStep) {
+      case "ai_prompt": return [1, "Step 1 of 6 · Your plan"];
+      case "ai_confirm": return [1, "Step 1 of 6 · Confirm"];
+      case "ai_redacted": return [3, "Step 3 of 6 · Privacy guard"];
+      case "amount": return [1, "Step 1 of 6 · Amount"];
+      case "priority": return [2, "Step 2 of 6 · Priority"];
+      case "credit": return [3, "Step 3 of 6 · Credit"];
+      case "email": return [4, "Step 4 of 6 · Email"];
+      case "compare": return [4, "Step 4 of 6 · Examples"];
+      case "details": return [5, "Step 5 of 6 · Details"];
+      case "checking": return [6, "Step 6 of 6 · Checking"];
+      case "results": return [6, "Step 6 of 6 · Results"];
+      case "tx_details": return [6, "Step 6 of 6 · TX Direct"];
+      case "delivery": return [6, "Complete · Accepted"];
+      case "partner_fallback": return [6, "Partner options"];
+      case "all_declined": return [6, "Step 6 of 6 · Result"];
+      case "conn_error": return [6, "Connection issue"];
+      case "no_match": return [6, "Step 6 of 6 · Results"];
+      default: return [1, "Step 1 of 6"];
+    }
+  }
+
+  function renderFlow() {
+    const [stepNum, stageLabel] = getStepMeta();
+    const g = goalObj(app.purpose);
+    let bodyHtml = "";
+    let footerDockHtml = "";
+
+    // --- 07: Bara Pure-Text Prompt Entry (Real Input, Zero Fake Keyboard!) ---
+    if (app.flowStep === "ai_prompt") {
+      const examples = [
+        "Need $3,000 to pay off cards, around $150/mo",
+        "Need $2,000 emergency cash, fair credit",
+        "Need $6,000 home repair, lowest total cost"
+      ];
+      bodyHtml = `
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble">
+            Tell me what you need in plain words — <b>amount, goal, or monthly budget</b> — and I’ll pre-fill the steps for you.
+          </div>
+        </div>
+        <div class="bento-tray">
+          <div class="tray-head">
+            <b>Tap an example or type below</b>
+            <button type="button" class="gp-link" data-act="go-state" data-id="10">Or pick cards ›</button>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            ${examples.map((ex) => `
+              <button type="button" class="card-box" style="padding:13px 14px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-radius:13px;" data-act="use-example" data-val="${esc(ex)}">
+                <span style="font-size:12.8px;font-weight:700;color:var(--ink);">“${esc(ex)}”</span>
+                <span style="color:var(--green);font-weight:800;">↗</span>
+              </button>`).join("")}
+          </div>
+        </div>`;
+      footerDockHtml = renderBaraComposer("baraMainPromptInput", "Type your loan plan (click to summon keyboard)…", [
+        { label: "+ Fair credit", val: ", fair credit", mode: "append" },
+        { label: "+ Pay off in 24 mos", val: ", pay off in 24 mos", mode: "append" },
+        { label: "🛡 Test SSN block", val: "My score is 620, SSN 123-45-6789", mode: "fill" }
+      ]);
+    }
+
+    // --- 08 / 09: AI 5-Item Understanding Confirmation Card ---
+    else if (app.flowStep === "ai_confirm") {
+      const rows = [
+        { key: "purpose", label: "Loan purpose", val: g.label },
+        { key: "amount", label: "Loan amount", val: money(app.amount) },
+        { key: "budget", label: "Monthly budget", val: app.monthlyBudget ? "Up to $" + app.monthlyBudget + " / mo" : "No monthly limit" },
+        { key: "term", label: "Payoff time", val: app.desiredTerm ? app.desiredTerm + " months" : "No preference" },
+        { key: "credit", label: "Estimated credit", val: creditObj(app.credit).label + " (" + creditObj(app.credit).desc + ")" }
+      ];
+      bodyHtml = `
+        <div class="msg-user"><div class="user-bubble">${esc(app.lastParsedPrompt)}</div></div>
+        <div class="card-box">
+          <h3>Here’s what I understood</h3>
+          <p class="card-sub">Review before continuing — tap any row to edit.</p>
+          <div style="margin-bottom:13px;">
+            ${rows.map((r) => `
+              <div class="confirm-row ${app.editingConfirmField === r.key ? "editing" : ""}" data-act="edit-confirm-row" data-field="${r.key}">
+                <div class="cr-left">
+                  <span>${esc(r.label)}</span>
+                  <b>${esc(r.val)}</b>
+                </div>
+                <span class="cr-edit-pill">${app.editingConfirmField === r.key ? "Editing" : "Edit"}</span>
+              </div>`).join("")}
+          </div>
+          <button type="button" class="btn-primary" data-act="confirm-understood">Looks right — continue →</button>
+        </div>`;
+      footerDockHtml = renderBaraComposer("confirmChatInput", 'Type a change, e.g. "Make it $4,500"…', [
+        { label: "Make it $2,500", val: "Make it $2,500", mode: "send" },
+        { label: "Budget $200/mo", val: "Can pay $200/mo", mode: "send" },
+        { label: "Good credit", val: "My credit is good", mode: "send" }
+      ]);
+    }
+
+    // --- 35: Post-Redaction Local SSN Guardrail State ---
+    else if (app.flowStep === "ai_redacted") {
+      bodyHtml = `
+        <div class="msg-user">
+          <div class="user-bubble">
+            My score is 620, SSN •••-••-••••
+            <div style="font-size:10.5px;color:var(--err);margin-top:3px;font-weight:800;">🛡 9-digit number masked on device</div>
+          </div>
+        </div>
+        <div class="card-box" style="border:1.5px solid var(--amber-bd);background:var(--amber-bg);">
+          <b style="display:block;font-size:13.5px;color:var(--amber-fg);margin-bottom:4px;">Blocked locally · Never sent to AI chat</b>
+          <p style="margin:0;font-size:12px;color:var(--amber-fg);line-height:1.42;">
+            We scrubbed those 9 digits on your phone before sending anything. You’ll only enter your SSN in Step 5’s encrypted soft-check box.
+          </p>
+        </div>
+        <div class="card-box">
+          <div class="radio-card selected" style="margin-bottom:12px;">
+            <div class="rc-text">
+              <b>Fair credit (matched from 620)</b>
+              <span>580 – 659 · Raw score is not stored</span>
+            </div>
+            <span class="radio-dot"></span>
+          </div>
+          <button type="button" class="btn-primary" data-act="go-state" data-id="13">Continue with Fair credit →</button>
+        </div>`;
+      footerDockHtml = renderBaraComposer("redactedInput", "Ask Bara without sensitive numbers…", []);
+    }
+
+    // --- 10: Step 1 Select Amount (REAL Smoothly Draggable Range Slider!) ---
+    else if (app.flowStep === "amount") {
+      const pct = (((app.amount - 500) / (35000 - 500)) * 100).toFixed(2);
+      const presets = [1000, 2000, 3000, 5000, 10000];
+      bodyHtml = `
+        <div class="msg-user">
+          <button type="button" class="change-link" data-act="go-state" data-id="02">Change</button>
+          <div class="user-bubble">${esc(g.label)}</div>
+        </div>
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble">Got it — <b>${esc(g.label.toLowerCase())}</b>. Drag the slider or type how much you’d like to borrow.</div>
+        </div>
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3>Loan amount</h3>
+            <span style="font-size:11.5px;font-weight:700;color:var(--muted);">$500 – $35,000</span>
+          </div>
+
+          <div class="amt-big-row">
+            <button type="button" id="btnAmtMinus" class="step-btn" data-act="amt-step" data-delta="-500" aria-label="Decrease $500">−</button>
+            <label class="amt-input-wrap" aria-label="Enter exact dollar amount">
+              <span class="amt-prefix">$</span>
+              <input id="amtDirectInput" class="amt-direct-input" type="text" inputmode="numeric" value="${app.amount.toLocaleString("en-US")}" />
+            </label>
+            <button type="button" id="btnAmtPlus" class="step-btn" data-act="amt-step" data-delta="500" aria-label="Increase $500">+</button>
+          </div>
+
+          <div class="range-box">
+            <input id="amtRangeSlider" class="real-range" type="range" min="500" max="35000" step="100"
+              value="${app.amount}" style="--pct:${pct}%" aria-label="Drag loan amount" />
+            <div class="range-ticks"><span>$500</span><span>Drag in $100 steps</span><span>$35,000</span></div>
+          </div>
+
+          <div class="chip-row" id="amtPresetRow">
+            ${presets.map((v) => `
+              <button type="button" class="choice-chip ${app.amount === v ? "selected" : ""}" data-act="amt-preset" data-val="${v}">
+                ${money(v)}
+              </button>`).join("")}
+          </div>
+
+          <button type="button" id="btnAmtContinue" class="btn-primary" data-act="confirm-amount">
+            Continue with ${money(app.amount)} →
+          </button>
+        </div>`;
+      footerDockHtml = renderBaraComposer("step1Input", 'Or type amount & budget, e.g. "$4,200 under $180/mo"…', [
+        { label: "$3,000 under $150/mo", val: "Need $3,000, can pay $150/mo", mode: "send" },
+        { label: "$1,500 emergency", val: "$1,500 emergency cash", mode: "send" }
+      ]);
+    }
+
+    // --- 11: Step 2 Repayment Priority (Strict Circular Radio) ---
+    else if (app.flowStep === "priority") {
+      bodyHtml = `
+        <div class="msg-user">
+          <button type="button" class="change-link" data-act="go-state" data-id="10">Change</button>
+          <div class="user-bubble">${esc(g.label)} · ${money(app.amount)}</div>
+        </div>
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble">What matters most to you for this <b>${money(app.amount)}</b> loan? Choose one — we’ll sort your examples by it.</div>
+        </div>
+        <div class="radio-stack">
+          ${PRIORITIES.map((p) => `
+            <div class="radio-card ${app.priority === p.id ? "selected" : ""}" data-act="pick-priority" data-id="${p.id}" role="radio" aria-checked="${app.priority === p.id}">
+              <i class="prio-ico" style="background-image:url('${p.art}')"></i>
+              <div class="rc-text"><b>${esc(p.label)}</b><span>${esc(p.desc)}</span></div>
+              <span class="radio-dot"></span>
+            </div>`).join("")}
+        </div>`;
+      footerDockHtml = renderBaraComposer("step2Input", "Or tell Bara your repayment preference…", [
+        { label: "Keep monthly under $150", val: "Keep monthly under $150/mo", mode: "send" },
+        { label: "Pay off in 18 months", val: "Pay off faster in 18 months", mode: "send" }
+      ]);
+    }
+
+    // --- 12: Step 3 Self-Reported Credit (Strict Circular Radio) ---
+    else if (app.flowStep === "credit") {
+      const pLabel = (PRIORITIES.find((p) => p.id === app.priority) || PRIORITIES[0]).label;
+      bodyHtml = `
+        <div class="msg-user">
+          <button type="button" class="change-link" data-act="go-state" data-id="11">Change</button>
+          <div class="user-bubble">${money(app.amount)} · ${esc(pLabel)}</div>
+        </div>
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble">Roughly how would you describe your credit? <b>Self-reported only</b> — this doesn’t pull your credit.</div>
+        </div>
+        <div class="radio-stack">
+          ${CREDITS.map((c) => `
+            <div class="radio-card ${app.credit === c.id ? "selected" : ""}" data-act="pick-credit" data-id="${c.id}" role="radio" aria-checked="${app.credit === c.id}">
+              <div class="rc-text"><b>${esc(c.label)}</b><span>${esc(c.desc)}</span></div>
+              <span class="radio-dot"></span>
+            </div>`).join("")}
+        </div>`;
+      footerDockHtml = renderBaraComposer("step3Input", 'Type score (e.g. "around 640") or question…', [
+        { label: "My score is around 630", val: "My credit score is around 630", mode: "send" },
+        { label: "Not sure — continue", val: "not sure", mode: "send" }
+      ]);
+    }
+
+    // --- 13 / 14 / 15: Step 4 Email Pre-Card + Dynamic Example Comparison + In-Stream Q&A ---
+    else if (app.flowStep === "compare") {
+      const typoFix = checkEmailTypo(app.profile.email);
+      const quotes = getQuoteLenders();
+      const checkedQuotes = quotes.filter((q) => app.compareSelected[q.id]);
+      const selCount = checkedQuotes.length + (app.compareSelected.lonestar ? 1 : 0);
+
+      bodyHtml = `
+        ${!app.compareEmailSubmitted ? `
+          <div class="msg-bara">
+            <span class="bara-av-sm"></span>
+            <div class="bara-bubble"><b>Your ${money(app.amount)} comparison is ready.</b> Where should we email a copy so you never lose your spot?</div>
+          </div>
+          <form class="card-box" data-act="submit-compare-email">
+            <h3>Email me my comparison</h3>
+            <p class="card-sub">No account required — just your email to save your comparison link.</p>
+            <div class="form-group">
+              <label class="form-label" for="cmpEmailInput">Email address</label>
+              <div class="field-wrap ${app.errors.compareEmail ? "invalid" : ""}">
+                <input id="cmpEmailInput" class="real-input" type="email" value="${esc(app.profile.email)}" placeholder="name@example.com" />
+              </div>
+              ${app.errors.compareEmail ? `<p class="field-err-msg">${esc(app.errors.compareEmail)}</p>` : ""}
+              ${typoFix ? `<div style="margin-top:6px;"><button type="button" class="choice-chip selected" data-act="fix-email-typo" data-fix="${esc(typoFix)}">Did you mean ${esc(typoFix)}?</button></div>` : ""}
+            </div>
+            <button type="submit" class="btn-primary">Show my comparison →</button>
+          </form>
+        ` : `
+          <div id="compareCardsTopAnchor" class="summary-acc" style="padding:8px 12px;">
+            <div class="sa-left">
+              <span class="sa-done-dot">✓</span>
+              <div class="sa-copy"><span>Copy sent to <b>${esc(app.profile.email)}</b></span></div>
+            </div>
+            <button type="button" class="change-link" data-act="reopen-compare-email">Edit</button>
+          </div>
+
+          <div class="msg-bara">
+            <span class="bara-av-sm"></span>
+            <div class="bara-bubble">
+              Compare <b>${quotes.length + 1} options for ${money(app.amount)}</b> <span style="color:var(--muted);">(illustrative examples, not offers)</span>.
+              <button type="button" class="change-link" data-act="go-state" data-id="10">Change amount</button>
+            </div>
+          </div>
+
+          <div class="quick-chips-scroll" style="padding-bottom:2px;">
+            ${PRIORITIES.map((p) => `
+              <button type="button" class="choice-chip ${app.sortBy === p.id ? "selected" : ""}" style="padding:5px 10px;font-size:11.3px;" data-act="sort-compare" data-sort="${p.id}">
+                ${esc(p.label)}
+              </button>`).join("")}
+          </div>
+
+          <div id="compareLenderList" style="display:flex;flex-direction:column;gap:9px;">
+            ${quotes.map((q, idx) => {
+              const checked = !!app.compareSelected[q.id];
+              const limit = app.monthlyBudget || 150;
+              const under = q.monthly <= limit;
+              return `
+                <div class="lender-card ${checked ? "is-checked" : ""}" data-act="toggle-cmp-lender" data-id="${q.id}">
+                  <div class="lc-head">
+                    <span class="lc-monogram" style="background:${q.color}">${q.mono}</span>
+                    <div class="lc-title">
+                      <b>${esc(q.name)} ${idx === 0 ? '<span class="tag-pick">Top pick</span>' : ""}</b>
+                      <span>${q.apr.toFixed(2)}% APR · ${esc(q.minLabel)}</span>
+                    </div>
+                    <span class="chk-box ${checked ? "checked" : ""}">${checked ? ICO.check : ""}</span>
+                  </div>
+                  <div class="lc-metrics">
+                    <div><span>Est. monthly</span><b>$${q.monthly}/mo</b></div>
+                    <div><span>Term</span><b>${q.term} mos</b></div>
+                    <div><span>Total repay</span><b>$${q.total.toLocaleString()}</b></div>
+                  </div>
+                  <div class="lc-foot">
+                    <span class="${under ? "budget-ok" : "budget-over"}">${under ? "Within $" + limit + "/mo budget" : "$" + (q.monthly - limit) + " over $" + limit + "/mo"}</span>
+                    <span>${money(app.amount)} + $${q.cost.toLocaleString()} interest</span>
+                  </div>
+                </div>`;
+            }).join("")}
+
+            <div style="font-size:11px;font-weight:800;color:var(--muted);margin-top:2px;">ALSO AVAILABLE TO CHECK (EXACT TERMS AFTER REVIEW)</div>
+            <div class="lender-card ${app.compareSelected.lonestar ? "is-checked" : ""}" data-act="toggle-cmp-lender" data-id="lonestar">
+              <div class="lc-head" style="margin-bottom:0;">
+                <span class="lc-monogram" style="background:#7A4B27">L</span>
+                <div class="lc-title">
+                  <b>LoneStar Direct (TX)</b>
+                  <span>Licensed TX CAB lender · Rates &amp; schedule shown on site</span>
+                </div>
+                <span class="chk-box ${app.compareSelected.lonestar ? "checked" : ""}">${app.compareSelected.lonestar ? ICO.check : ""}</span>
+              </div>
+            </div>
+
+            <button id="compareInlineCta" type="button" class="btn-primary" ${selCount === 0 ? "disabled" : ""} data-act="go-state" data-id="16">
+              ${selCount === 0 ? "Select at least 1 provider" : "Check real options with " + selCount + " →"}
+            </button>
+          </div>
+
+          ${app.compareQa.map((item) => `
+            <div class="msg-user"><div class="user-bubble">${esc(item.q)}</div></div>
+            <div class="msg-bara">
+              <span class="bara-av-sm"></span>
+              <div class="bara-bubble">
+                ${esc(item.a)}
+                <small>Based on illustrative examples above · Not an approval or loan offer.</small>
+              </div>
+            </div>`).join("")}
+
+          ${app.aiReplying ? `
+            <div class="msg-user"><div class="user-bubble">${esc(app.pendingQuestion || "What if I want to pay off early?")}</div></div>
+            <div class="msg-bara">
+              <span class="bara-av-sm bara-breathe"></span>
+              <div class="bara-bubble" style="display:flex;align-items:center;gap:9px;">
+                <span class="typing-dots"><i></i><i></i><i></i></span>
+                <span style="font-size:12px;color:var(--muted);font-weight:600;">Bara is checking example terms…</span>
+              </div>
+            </div>` : ""}
+        `}`;
+
+      if (app.compareEmailSubmitted) {
+        if (app.aiReplying) {
+          footerDockHtml = `
+            <div class="bottom-dock">
+              <div class="composer-pill" style="background:var(--paper);">
+                <span class="sparkle-ico">${ICO.sparkle}</span>
+                <span style="flex:1;font-size:12.5px;color:var(--muted);font-weight:600;padding:6px 0;">Bara is replying…</span>
+                <button type="button" class="send-circle" style="background:var(--err);" data-act="stop-ai-reply" title="Stop reply">■</button>
+              </div>
+              <div class="guard-hint">Tap ■ to stop reply · Don’t include SSN or bank details.</div>
+              <div class="gesture-bar" style="height:12px;"><i></i></div>
+            </div>`;
+        } else {
+          footerDockHtml = renderBaraComposer("compareChatInput", "Ask Bara to compare these examples…", [
+            { label: "Why is Cedar cheaper?", val: "Why is Cedar cheaper overall than Brightpath?", mode: "send" },
+            { label: "Any prepayment penalty?", val: "What if I want to pay the loan off early?", mode: "send" },
+            { label: "Fits my monthly budget?", val: "How does this fit my monthly budget?", mode: "send" }
+          ]);
+        }
+      }
+    }
+
+    // --- 16 / 36: Step 5 Shared Details Accordion (3 Real Editable Sections) + 9-Digit SSN + FCRA ---
+    else if (app.flowStep === "details") {
+      const p = app.profile;
+      const freqLabel = { 7: "Weekly", 14: "Every 2 weeks", 15: "Twice a month", 30: "Monthly" }[p.payFreq] || "Every 2 weeks";
+      const annualEst = (Number(String(p.monthlyIncome).replace(/\D/g, "")) || 0) * 12;
+      const errCount = Object.keys(app.errors).length;
+
+      bodyHtml = `
+        ${errCount > 0 ? `
+          <div style="background:var(--err-bg);border:1.5px solid var(--err);border-radius:13px;padding:9px 12px;display:flex;align-items:center;gap:8px;color:var(--err);font-size:12px;font-weight:800;">
+            <span>!</span><span>Check the ${errCount} highlighted field${errCount > 1 ? "s" : ""} below — errors clear as you edit.</span>
+          </div>` : `
+          <div class="msg-bara">
+            <span class="bara-av-sm"></span>
+            <div class="bara-bubble">Almost done. Review or edit your shared details and authorize a <b>soft credit check</b> — zero impact on your credit score.</div>
+          </div>`}
+
+        <!-- Section 1/3: About You -->
+        ${app.editingSection === "about" ? `
+          <div class="card-box" style="border:1.5px solid var(--green);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>1/3 · About you</h3>
+              <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="save-section" data-sec="about">Done ✓</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <div class="form-group">
+                <label class="form-label">First name</label>
+                <div class="field-wrap ${app.errors.firstName ? "invalid" : ""}">
+                  <input class="real-input" type="text" data-pfield="firstName" value="${esc(p.firstName)}" placeholder="First name" />
+                </div>
+                ${app.errors.firstName ? `<p class="field-err-msg">${esc(app.errors.firstName)}</p>` : ""}
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last name</label>
+                <div class="field-wrap ${app.errors.lastName ? "invalid" : ""}">
+                  <input class="real-input" type="text" data-pfield="lastName" value="${esc(p.lastName)}" placeholder="Last name" />
+                </div>
+                ${app.errors.lastName ? `<p class="field-err-msg">${esc(app.errors.lastName)}</p>` : ""}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Date of birth</span><span style="color:var(--muted);font-weight:500;">MM/DD/YYYY (18+)</span></label>
+              <div class="field-wrap ${app.errors.dob ? "invalid" : ""}">
+                <input class="real-input" type="text" inputmode="numeric" data-pfield="dob" value="${esc(p.dob)}" placeholder="04/18/1991" />
+              </div>
+              ${app.errors.dob ? `<p class="field-err-msg">${esc(app.errors.dob)}</p>` : ""}
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">Active-duty US military or dependent? (MLA)</label>
+              <div class="seg-pills">
+                <button type="button" class="seg-pill ${!p.isMilitary ? "selected" : ""}" data-act="set-bool" data-key="isMilitary" data-val="false">No</button>
+                <button type="button" class="seg-pill ${p.isMilitary ? "selected" : ""}" data-act="set-bool" data-key="isMilitary" data-val="true">Yes</button>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="summary-acc">
+            <div class="sa-left">
+              <span class="sa-done-dot">✓</span>
+              <div class="sa-copy">
+                <b>1/3 · About you</b>
+                <span>${esc(p.firstName)} ${esc(p.lastName)} · DOB ${esc(p.dob)} · ${p.isMilitary ? "Active military" : "Non-military"}</span>
+              </div>
+            </div>
+            <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="open-section" data-sec="about">Edit</button>
+          </div>`}
+
+        <!-- Section 2/3: Phone & Home -->
+        ${app.editingSection === "contact" ? `
+          <div class="card-box" style="border:1.5px solid var(--green);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <h3>2/3 · Phone &amp; home</h3>
+              <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="save-section" data-sec="contact">Done ✓</button>
+            </div>
+            <div class="form-group">
+              <label class="form-label">US mobile phone (10 digits)</label>
+              <div class="field-wrap ${app.errors.phone ? "invalid" : ""}">
+                <input class="real-input" type="tel" inputmode="tel" data-pfield="phone" value="${esc(p.phone)}" placeholder="(512) 555-0142" />
+              </div>
+              ${app.errors.phone ? `<p class="field-err-msg">${esc(app.errors.phone)}</p>` : `<p class="field-hint">Selected lenders may contact you about your loan request (TCPA).</p>`}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Street address (must include house #)</label>
+              <div class="field-wrap ${app.errors.street ? "invalid" : ""}">
+                <input class="real-input" type="text" data-pfield="street" value="${esc(p.street)}" placeholder="1204 Elm Creek Dr" />
+              </div>
+              ${app.errors.street ? `<p class="field-err-msg">${esc(app.errors.street)}</p>` : ""}
+            </div>
+            <div style="display:grid;grid-template-columns:110px 1fr;gap:8px;">
+              <div class="form-group">
+                <label class="form-label">ZIP code</label>
+                <div class="field-wrap ${app.errors.zip ? "invalid" : ""}">
+                  <input class="real-input" type="text" inputmode="numeric" maxlength="5" data-pfield="zip" value="${esc(p.zip)}" placeholder="78701" />
+                </div>
+                ${app.errors.zip ? `<p class="field-err-msg">${esc(app.errors.zip)}</p>` : ""}
+              </div>
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <div class="field-wrap ${app.errors.city ? "invalid" : ""}">
+                  <input class="real-input" type="text" data-pfield="city" value="${esc(p.city)}" placeholder="Austin" />
+                </div>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label">State</label>
+              <div class="field-wrap">
+                <select class="real-select" data-pfield="state">
+                  ${US_STATES.map((st) => `<option value="${st.code}" ${p.state === st.code ? "selected" : ""}>${esc(st.label)}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="summary-acc">
+            <div class="sa-left">
+              <span class="sa-done-dot">✓</span>
+              <div class="sa-copy">
+                <b>2/3 · Phone &amp; home</b>
+                <span>${esc(p.phone)} · ${esc(p.city)}, ${esc(p.state)} ${esc(p.zip)}</span>
+              </div>
+            </div>
+            <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="open-section" data-sec="contact">Edit</button>
+          </div>`}
+
+        <!-- Section 3/3: Income + SSN Soft Check -->
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3>3/3 · Income &amp; soft check</h3>
+            <span class="soft-badge" style="font-size:10.5px;">🔒 256-bit TLS</span>
+          </div>
+
+          ${app.editingSection === "income" ? `
+            <div class="form-group">
+              <label class="form-label">Employer or income source</label>
+              <div class="field-wrap ${app.errors.employer ? "invalid" : ""}">
+                <input class="real-input" type="text" data-pfield="employer" value="${esc(p.employer)}" placeholder="Employer or business name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label"><span>Monthly income (before taxes)</span><span style="color:var(--green);">~$${annualEst.toLocaleString()}/yr</span></label>
+              <div class="field-wrap ${app.errors.monthlyIncome ? "invalid" : ""}">
+                <span style="font-weight:800;color:var(--green);margin-right:4px;">$</span>
+                <input class="real-input" type="text" inputmode="numeric" data-pfield="monthlyIncome" value="${esc(p.monthlyIncome)}" placeholder="4500" />
+              </div>
+              ${Number(p.monthlyIncome) > 40000 ? `<div class="amber-notice">Please confirm $${Number(p.monthlyIncome).toLocaleString()} is your <b>monthly</b> (not annual) income.</div>` : ""}
+              ${app.errors.monthlyIncome ? `<p class="field-err-msg">${esc(app.errors.monthlyIncome)}</p>` : ""}
+            </div>
+            <div class="form-group">
+              <label class="form-label">How often are you paid?</label>
+              <div class="seg-pills" style="grid-template-columns:1fr 1fr;">
+                ${[[7, "Weekly"], [14, "Every 2 weeks"], [15, "Twice a month"], [30, "Monthly"]].map(([val, lbl]) => `
+                  <button type="button" class="seg-pill ${p.payFreq === val ? "selected" : ""}" data-act="set-num" data-key="payFreq" data-val="${val}">${lbl}</button>
+                `).join("")}
+              </div>
+            </div>
+          ` : `
+            <div style="display:flex;justify-content:space-between;align-items:center;background:var(--paper);border-radius:11px;padding:9px 11px;margin-bottom:11px;">
+              <div style="font-size:12px;">
+                <span style="color:var(--muted);display:block;font-size:10.8px;">Pre-tax monthly income · ${esc(freqLabel)}</span>
+                <b>$${(Number(p.monthlyIncome) || 0).toLocaleString()} / mo</b> · ${esc(p.employer.trim())}
+              </div>
+              <button type="button" class="cr-edit-pill" style="border:0;cursor:pointer;" data-act="open-section" data-sec="income">Edit</button>
+            </div>
+          `}
+
+          <div class="form-group">
+            <label class="form-label">
+              <span>Social Security number (9 digits)</span>
+              <span style="color:var(--green);font-size:11px;">Soft check only</span>
+            </label>
+            <div class="field-wrap ${app.errors.ssn ? "invalid" : ""}">
+              <input id="ssnRealInput" class="real-input" type="${p.showSsn ? "text" : "password"}" inputmode="numeric"
+                data-pfield="ssn" value="${esc(p.ssn)}" placeholder="123-45-6789" autocomplete="off" />
+              <button type="button" class="eye-btn" data-act="toggle-secret" data-key="showSsn">${p.showSsn ? "Hide" : "Show"}</button>
+            </div>
+            ${app.errors.ssn ? `<p class="field-err-msg">${esc(app.errors.ssn)}</p>` : `<p class="field-hint">Encrypted · Omitted from saved account summaries.</p>`}
+          </div>
+
+          <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:4px 0;">
+            <input type="checkbox" ${p.fcraConsent ? "checked" : ""} data-act="toggle-fcra" style="width:18px;height:18px;margin-top:2px;accent-color:var(--green);flex:none;" />
+            <span style="font-size:11.6px;line-height:1.45;color:var(--ink-2);">
+              I authorize <b>soft credit inquiries</b> under the FCRA with my selected providers and agree to the
+              <button type="button" class="gp-link" data-act="open-policy" data-tab="esign">E-Sign</button>,
+              <button type="button" class="gp-link" data-act="open-policy" data-tab="privacy">Privacy Notice</button> &amp;
+              <button type="button" class="gp-link" data-act="open-policy" data-tab="fcra">FCRA Disclosures ›</button>
+            </span>
+          </label>
+          ${app.errors.fcraConsent ? `<p class="field-err-msg">${esc(app.errors.fcraConsent)}</p>` : ""}
+        </div>`;
+
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" data-act="submit-step5">Check available options →</button>
+          <div class="guard-hint">Zero impact on your credit score · Not a loan application yet</div>
+          <div class="gesture-bar" style="height:12px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 32: Step 6 Precheck Polling Waiting State ---
+    else if (app.flowStep === "checking") {
+      bodyHtml = `
+        <div class="card-box" style="text-align:center;padding:20px 16px;">
+          <div style="width:108px;height:108px;margin:0 auto 10px;background:url('state-1-checking.png') center/contain no-repeat;" class="bara-breathe"></div>
+          <h3 style="font-size:17px;">Checking your options…</h3>
+          <p class="card-sub" style="margin-bottom:0;">Waiting for your selected providers on ${money(app.amount)} · Soft inquiry only.</p>
+        </div>
+        <div class="card-box" style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+            <span><b>Cedar &amp; Pine</b> · Fixed installment</span>
+            <span class="tag-pick">Ready ✓</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+            <span><b>LoneStar Direct (TX)</b> · Verifying TX rules…</span>
+            <span style="color:var(--muted);font-weight:700;">Pending…</span>
+          </div>
+        </div>
+        <div class="amber-notice" style="margin-top:0;">
+          🛡 Do not submit a duplicate request — tap below to query this same request ID.
+        </div>`;
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" data-act="go-state" data-id="18">Check request status</button>
+          <div class="gesture-bar" style="height:12px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 18: Step 6a Prequalified Results Multi-Select ---
+    else if (app.flowStep === "results") {
+      const cedar = calcMonthly(app.amount, 16.4, 24, 0);
+      const txOk = isTxLocallyEligible();
+      if (!txOk) app.matchedSelected.lonestar = false;
+      const selCount = (app.matchedSelected.cedar ? 1 : 0) + (txOk && app.matchedSelected.lonestar ? 1 : 0);
+
+      bodyHtml = `
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble"><b>Good news — ${txOk ? "2 providers" : "1 provider"} matched your profile.</b> Each card shows what extra details it needs before sending.</div>
+        </div>
+
+        <div class="lender-card ${app.matchedSelected.cedar ? "is-checked" : ""}" data-act="toggle-matched" data-id="cedar">
+          <div class="lc-head">
+            <span class="lc-monogram" style="background:#1F4D3A">C</span>
+            <div class="lc-title">
+              <b>Cedar &amp; Pine <span class="tag-pick">Prequalified</span></b>
+              <span>Fixed-rate monthly installment · Expires in 7 days</span>
+            </div>
+            <span class="chk-box ${app.matchedSelected.cedar ? "checked" : ""}">${app.matchedSelected.cedar ? ICO.check : ""}</span>
+          </div>
+          <div class="lc-metrics">
+            <div><span>Est. monthly</span><b>$${cedar.monthly}/mo</b></div>
+            <div><span>APR &amp; term</span><b>16.40% · 24m</b></div>
+            <div><span>Total repay</span><b>$${cedar.total.toLocaleString()}</b></div>
+          </div>
+          <div class="lc-foot">
+            <span class="budget-ok">✓ No extra fields needed</span>
+            <span>${money(app.amount)} + $${cedar.cost.toLocaleString()} cost</span>
+          </div>
+        </div>
+
+        <div class="lender-card ${txOk && app.matchedSelected.lonestar ? "is-checked" : ""} ${!txOk ? "is-disabled" : ""}" data-act="toggle-matched" data-id="lonestar">
+          <div class="lc-head" style="margin-bottom:7px;">
+            <span class="lc-monogram" style="background:#7A4B27">L</span>
+            <div class="lc-title">
+              <b>LoneStar Direct (TX) ${txOk ? '<span class="tag-pick">Matched</span>' : ""}</b>
+              <span>${txOk ? "Licensed TX CAB direct lender · Terms shown on site" : "Not available (requires TX state, non-military & $3k+ income)"}</span>
+            </div>
+            ${txOk ? `<span class="chk-box ${app.matchedSelected.lonestar ? "checked" : ""}">${app.matchedSelected.lonestar ? ICO.check : ""}</span>` : ""}
+          </div>
+          ${txOk ? `<div style="background:var(--paper);border-radius:9px;padding:7px 9px;font-size:11.3px;font-weight:700;color:var(--ink-2);">📋 Needs next: Photo ID · Bank &amp; tenure · Payday · Job tenure</div>` : ""}
+        </div>
+
+        <div style="font-size:11px;font-weight:800;color:var(--muted);">NOT MATCHED TODAY</div>
+        <div class="lender-card is-disabled" style="padding:10px 12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+            <span><b>Brightpath Credit</b> · Did not match criteria</span>
+            <span style="color:var(--muted);font-weight:700;">Unavailable</span>
+          </div>
+        </div>`;
+
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" ${selCount === 0 ? "disabled" : ""} data-act="continue-from-results">
+            ${selCount === 0 ? "Choose at least 1 provider" : "Continue with " + selCount + (selCount === 1 ? " provider" : " providers") + " →"}
+          </button>
+          <div class="gesture-bar" style="height:12px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 19: Step 6b Texas Direct Lender 4-Group Complete Supplement ---
+    else if (app.flowStep === "tx_details") {
+      const p = app.profile;
+      const excl = getTxPostExclusions();
+      const txEligibleNow = Object.keys(excl).length === 0;
+      const abaClean = String(p.routingNumber || "").replace(/\D/g, "");
+      const abaChecksumOk = isValidABA(abaClean);
+      const recipients = [];
+      if (app.matchedSelected.cedar) recipients.push("Cedar & Pine");
+      if (txEligibleNow) recipients.push("LoneStar Direct (TX)");
+
+      const paydays = [
+        { val: "2026-12-26", label: "Fri, Dec 26" },
+        { val: "2027-01-09", label: "Fri, Jan 9" },
+        { val: "2027-01-23", label: "Fri, Jan 23" }
+      ];
+
+      bodyHtml = `
+        <div class="summary-acc" style="background:var(--mint-soft);border-color:#C7E0D0;">
+          <div class="sa-left">
+            <span class="sa-done-dot">✓</span>
+            <div class="sa-copy"><span>Pre-filled from Step 5: Name, TX address, income &amp; SSN</span></div>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3>LoneStar Direct (TX) details</h3>
+            <span class="tag-pick">Needed by LoneStar</span>
+          </div>
+
+          <!-- 1. Government Photo ID -->
+          <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">1. Government photo ID</div>
+          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:9px;">
+            ${[[2, "Driver’s license"], [11, "U.S. passport"], [9, "Military ID"], [20, "Green card"]].map(([v, l]) => `
+              <button type="button" class="seg-pill ${p.photoIdType === v ? "selected" : ""}" data-act="set-photo-type" data-val="${v}">${l}</button>
+            `).join("")}
+          </div>
+          <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:8px;margin-bottom:13px;">
+            <div>
+              <label class="form-label">ID number</label>
+              <div class="field-wrap ${app.errors.photoIdNumber ? "invalid" : ""}">
+                <input class="real-input" type="${p.showPhotoId ? "text" : "password"}" data-pfield="photoIdNumber" value="${esc(p.photoIdNumber)}" placeholder="ID number" />
+                <button type="button" class="eye-btn" data-act="toggle-secret" data-key="showPhotoId">${p.showPhotoId ? "Hide" : "Show"}</button>
+              </div>
+              ${app.errors.photoIdNumber ? `<p class="field-err-msg">${esc(app.errors.photoIdNumber)}</p>` : ""}
+            </div>
+            <div>
+              <label class="form-label">Issuing state</label>
+              <div class="field-wrap">
+                <select class="real-select" data-pfield="photoIdState">
+                  ${US_STATES.map((st) => `<option value="${st.code}" ${p.photoIdState === st.code ? "selected" : ""}>${st.code}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Bank Account & Tenure + 42 Excluded ABA Check -->
+          <div style="border-top:1px solid #EFEAE0;padding-top:11px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12.5px;font-weight:800;">2. Deposit bank account</span>
+            <button type="button" class="gp-link" data-act="test-chime-aba" title="Test 42-item excluded ABA list">Test Chime ABA</button>
+          </div>
+          <div class="seg-pills" style="margin-bottom:9px;">
+            <button type="button" class="seg-pill ${p.accountType === "C" ? "selected" : ""}" data-act="set-str" data-key="accountType" data-val="C">Checking</button>
+            <button type="button" class="seg-pill ${p.accountType === "S" ? "selected" : ""}" data-act="set-str" data-key="accountType" data-val="S">Savings</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <span>9-digit ABA routing number</span>
+              ${abaChecksumOk && !excl.routingNumber ? `<span style="color:var(--green);font-size:11px;">Verified ✓</span>` : ""}
+            </label>
+            <div class="field-wrap ${app.errors.routingNumber ? "invalid" : ""}">
+              <input class="real-input" type="text" inputmode="numeric" maxlength="9" data-pfield="routingNumber" value="${esc(p.routingNumber)}" placeholder="111000025" />
+            </div>
+            ${app.errors.routingNumber ? `<p class="field-err-msg">${esc(app.errors.routingNumber)}</p>` : ""}
+            ${excl.routingNumber ? `<div class="amber-notice">${esc(excl.routingNumber)} <button type="button" class="gp-link" data-act="restore-boa-aba">Use BoA TX (111000025)</button></div>` : ""}
+          </div>
+          <div class="form-group">
+            <label class="form-label"><span>Account number</span><span style="color:var(--muted);font-weight:500;">Tap Show to verify</span></label>
+            <div class="field-wrap ${app.errors.accountNumber ? "invalid" : ""}">
+              <input class="real-input" type="${p.showAccountNum ? "text" : "password"}" inputmode="numeric" maxlength="17" data-pfield="accountNumber" value="${esc(p.accountNumber)}" placeholder="4–17 digits" />
+              <button type="button" class="eye-btn" data-act="toggle-secret" data-key="showAccountNum">${p.showAccountNum ? "Hide" : "Show"}</button>
+            </div>
+            ${app.errors.accountNumber ? `<p class="field-err-msg">${esc(app.errors.accountNumber)}</p>` : ""}
+          </div>
+          <div class="form-group">
+            <label class="form-label">How long have you had this account?</label>
+            <div class="seg-pills" style="grid-template-columns:repeat(4,1fr);">
+              ${[[0, "< 3m"], [3, "3–12m"], [12, "1–2y"], [24, "2+ yrs"]].map(([v, l]) => `
+                <button type="button" class="seg-pill ${p.monthsWithBank === v ? "selected" : ""}" data-act="set-num" data-key="monthsWithBank" data-val="${v}">${l}</button>
+              `).join("")}
+            </div>
+            ${excl.monthsWithBank ? `<div class="amber-notice">${esc(excl.monthsWithBank)}</div>` : ""}
+          </div>
+
+          <!-- 3. Direct Deposit & Soft-Mint Payday Chips -->
+          <div style="border-top:1px solid #EFEAE0;padding-top:11px;margin-bottom:6px;font-size:12.5px;font-weight:800;">3. Direct deposit &amp; next payday</div>
+          <div class="form-group">
+            <label class="form-label">Is your pay deposited directly into this account?</label>
+            <div class="seg-pills">
+              <button type="button" class="seg-pill ${p.directDeposit ? "selected" : ""}" data-act="set-bool" data-key="directDeposit" data-val="true">Yes · Direct deposit</button>
+              <button type="button" class="seg-pill ${!p.directDeposit ? "selected" : ""}" data-act="set-bool" data-key="directDeposit" data-val="false">No</button>
+            </div>
+            ${excl.directDeposit ? `<div class="amber-notice">${esc(excl.directDeposit)}</div>` : ""}
+          </div>
+          <div class="form-group">
+            <label class="form-label">Next payday</label>
+            <div class="chip-row" style="margin-bottom:7px;">
+              ${paydays.map((d) => `
+                <button type="button" class="choice-chip ${p.nextPayDate === d.val ? "selected" : ""}" data-act="set-str" data-key="nextPayDate" data-val="${d.val}">
+                  ${p.nextPayDate === d.val ? "✓ " : ""}${d.label}
+                </button>`).join("")}
+            </div>
+            <div class="field-wrap">
+              <input class="real-input" type="date" data-pfield="nextPayDate" value="${esc(p.nextPayDate)}" />
+            </div>
+          </div>
+
+          <!-- 4. Employment Tenure -->
+          <div style="border-top:1px solid #EFEAE0;padding-top:11px;margin-bottom:6px;font-size:12.5px;font-weight:800;">4. Time at current employer</div>
+          <div class="seg-pills" style="grid-template-columns:repeat(4,1fr);">
+            ${[[0, "< 3m"], [3, "3–12m"], [12, "1–2y"], [24, "2+ yrs"]].map(([v, l]) => `
+              <button type="button" class="seg-pill ${p.monthsInEmployment === v ? "selected" : ""}" data-act="set-num" data-key="monthsInEmployment" data-val="${v}">${l}</button>
+            `).join("")}
+          </div>
+          ${excl.monthsInEmployment ? `<div class="amber-notice">${esc(excl.monthsInEmployment)}</div>` : ""}
+        </div>`;
+
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" ${recipients.length === 0 ? "disabled" : ""} data-act="submit-tx-details">
+            ${recipients.length === 0 ? "No eligible providers — change selection" : "Submit to " + (recipients.length === 2 ? "2 selected providers" : recipients[0]) + " →"}
+          </button>
+          <div style="text-align:center;margin-top:4px;">
+            <button type="button" class="btn-text" style="font-size:11.5px;padding:3px;" data-act="go-state" data-id="18">Change selected providers</button>
+          </div>
+          <div class="gesture-bar" style="height:10px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 20: Step 6c Delivery Results & Live 5s/10s Button Countdown ---
+    else if (app.flowStep === "delivery") {
+      const cedar = calcMonthly(app.amount, 15.5, 24, 0);
+      bodyHtml = `
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble"><b>2 lenders accepted your request!</b> Accepted is a pre-screen match — review final TILA disclosures on the lender’s site to sign.</div>
+        </div>
+
+        <div class="card-box" style="border:1.5px solid var(--green);">
+          <div class="lc-head">
+            <span class="lc-monogram" style="background:#1F4D3A">C</span>
+            <div class="lc-title">
+              <b>Cedar &amp; Pine Finance <span class="tag-pick">✓ Accepted</span></b>
+              <span>${money(app.amount)} · Est. $${cedar.monthly}/mo · 15.50% APR (24m)</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--mint-soft);border-radius:10px;padding:7px 10px;margin-bottom:10px;font-size:11.5px;">
+            <span id="txtDeliveryCountdown" style="font-weight:700;color:var(--green);">
+              ${app.deliveryAutoCancelled ? "Auto-open cancelled · Tap below anytime" : "Auto-opening secure review in " + app.deliveryCountdown + "s…"}
+            </span>
+            ${!app.deliveryAutoCancelled ? `<button type="button" class="gp-link" data-act="cancel-delivery-auto">Cancel</button>` : ""}
+          </div>
+          <button id="btnDeliveryAuto" type="button" class="btn-primary" data-act="open-cct" data-lender="cedar">
+            ${app.deliveryAutoCancelled ? "Continue to Cedar & Pine ↗" : "Continue to Cedar & Pine (" + app.deliveryCountdown + "s) ↗"}
+          </button>
+        </div>
+
+        <div class="card-box">
+          <div class="lc-head" style="margin-bottom:10px;">
+            <span class="lc-monogram" style="background:#7A4B27">L</span>
+            <div class="lc-title">
+              <b>LoneStar Direct (TX) <span class="tag-pick">✓ Accepted</span></b>
+              <span>TX direct lender · Final APR &amp; schedule on site</span>
+            </div>
+          </div>
+          <button type="button" class="btn-outline" data-act="open-cct" data-lender="lonestar">Continue to LoneStar (TX) ↗</button>
+        </div>
+
+        ${!app.isSignedIn ? `
+          <div class="card-box" style="background:var(--paper);">
+            <b style="display:block;font-size:13px;margin-bottom:3px;">Keep these accepted links for 7 days?</b>
+            <p style="margin:0 0 10px;font-size:11.5px;color:var(--muted);line-height:1.4;">Save your offer summary across sessions — we omit your SSN, phone &amp; bank numbers.</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn-outline" style="height:38px;font-size:12px;border-color:var(--green);color:var(--green);" data-act="go-state" data-id="26">Create account</button>
+              <button type="button" class="btn-outline" style="height:38px;font-size:12px;" data-act="go-state" data-id="30">Log in</button>
+            </div>
+          </div>` : ""}`;
+
+      footerDockHtml = `
+        <div class="bottom-dock" style="text-align:center;">
+          <button type="button" class="btn-text" data-act="fresh-start">Start a new search</button>
+          <div class="gesture-bar" style="height:10px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 22: Fallback A — Partner Loan Marketplaces Configured ---
+    else if (app.flowStep === "partner_fallback") {
+      bodyHtml = `
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble">None of our direct lenders matched ${money(app.amount)} today (zero impact on your credit score). These vetted US partner networks may have additional options:</div>
+        </div>
+        <div class="card-box" style="border:1.5px solid var(--amber-bd);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="stage-pill" style="background:var(--amber-bg);color:var(--amber-fg);">External partner · Leaves Credybara</span>
+            ${!app.partnerAutoCancelled ? `<button type="button" class="gp-link" data-act="cancel-partner-auto">Cancel ${app.partnerCountdown}s</button>` : ""}
+          </div>
+          <b style="font-size:15px;display:block;">Round Sky Loan Network</b>
+          <span style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:10px;">roundsky.com · $500 – $10,000 · All credit considered</span>
+          <button id="btnPartnerAuto" type="button" class="btn-primary" data-act="open-cct" data-lender="roundsky">
+            ${app.partnerAutoCancelled ? "Check Round Sky ↗" : "Check Round Sky (" + app.partnerCountdown + "s) ↗"}
+          </button>
+        </div>
+        <div class="card-box">
+          <b style="font-size:14px;display:block;">Lead Stack Media</b>
+          <span style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:10px;">leadstackmedia.com · $300 – $5,000 installment network</span>
+          <button type="button" class="btn-outline" data-act="open-cct" data-lender="roundsky">Visit Lead Stack Media ↗</button>
+        </div>
+        <p style="font-size:10.8px;color:var(--muted);line-height:1.4;margin:0 2px;">Advertiser disclosure: Credybara may receive referral compensation from partner networks. Source affiliate channels are automatically excluded to prevent redirect loops.</p>`;
+      footerDockHtml = `
+        <div class="bottom-dock" style="text-align:center;">
+          <button type="button" class="btn-text" data-act="go-state" data-id="10">Change loan amount</button> ·
+          <button type="button" class="btn-text" data-act="fresh-start">Start a new search</button>
+          <div class="gesture-bar" style="height:10px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 23: Fallback B — All Declined & NO Partner Marketplace Configured ---
+    else if (app.flowStep === "all_declined") {
+      const lowerSuggestion = Math.max(1000, Math.round(app.amount * 0.5 / 100) * 100);
+      bodyHtml = `
+        <div class="msg-bara">
+          <span class="bara-av-sm"></span>
+          <div class="bara-bubble"><b>None of these lenders can continue right now.</b> This soft check had zero impact on your credit score.</div>
+        </div>
+        <div class="card-box" style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.2px;">
+            <span><b>Cedar &amp; Pine</b> · No ${money(app.amount)} offer today</span>
+            <span style="color:var(--muted);font-weight:700;">Unavailable</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12.2px;border-top:1px solid #EFEAE0;padding-top:8px;">
+            <span><b>LoneStar Direct (TX)</b> · Criteria not met</span>
+            <span style="color:var(--muted);font-weight:700;">Unavailable</span>
+          </div>
+        </div>
+        <div class="card-box" style="background:var(--paper);">
+          <h3 style="font-size:14px;">Adjust your request &amp; re-check</h3>
+          <p class="card-sub">Your Step 1–5 profile is still filled in — no need to retype.</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="card-box" style="padding:11px 12px;text-align:left;cursor:pointer;border:1.5px solid var(--green);background:var(--mint);" data-act="try-lower-amt" data-val="${lowerSuggestion}">
+              <b style="display:block;font-size:13px;color:#143327;">1. Try a smaller amount (e.g. ${money(lowerSuggestion)}) ›</b>
+              <span style="font-size:11.3px;color:var(--ink-2);">Smaller installment requests have broader approval thresholds</span>
+            </button>
+            <button type="button" class="card-box" style="padding:11px 12px;text-align:left;cursor:pointer;" data-act="go-state" data-id="16">
+              <b style="display:block;font-size:13px;">2. Double-check pre-tax income &amp; pay schedule ›</b>
+              <span style="font-size:11.3px;color:var(--muted);">Make sure you entered gross pre-tax income, not take-home pay</span>
+            </button>
+            <div style="font-size:11.2px;color:var(--muted);padding:4px 2px 0;line-height:1.4;">
+              3. Facing urgent overdue bills? Free nonprofit credit counselors at <b>NFCC.org</b> can help without taking on debt.
+            </div>
+          </div>
+        </div>`;
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" data-act="try-lower-amt" data-val="${lowerSuggestion}">Change loan amount →</button>
+          <div style="text-align:center;margin-top:3px;">
+            <button type="button" class="btn-text" style="font-size:12px;" data-act="go-state" data-id="16">Edit details</button> ·
+            <button type="button" class="btn-text" style="font-size:12px;" data-act="fresh-start">Start a new search</button>
+          </div>
+          <div class="gesture-bar" style="height:10px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 33: Connection Timeout / Offline Non-Credit-Decision ---
+    else if (app.flowStep === "conn_error") {
+      bodyHtml = `
+        <div class="card-box" style="text-align:center;padding:22px 16px;">
+          <div style="width:104px;height:104px;margin:0 auto 10px;background:url('state-2-connection.png') center/contain no-repeat;"></div>
+          <span class="soft-badge" style="margin-bottom:8px;">${ICO.shield} This is not a credit decision</span>
+          <h3 style="font-size:17px;">We couldn’t complete the check</h3>
+          <p class="card-sub" style="margin-bottom:0;">A provider connection timed out or your phone lost signal. Your credit score was not affected.</p>
+        </div>
+        <div class="summary-acc">
+          <div class="sa-left">
+            <span class="sa-done-dot">✓</span>
+            <div class="sa-copy">
+              <b>${money(app.amount)} · ${esc(g.label)}</b>
+              <span>Steps 1–5 safely saved on this phone</span>
+            </div>
+          </div>
+          <span class="tag-pick">Draft safe</span>
+        </div>`;
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" data-act="go-state" data-id="32">↻ Try checking again</button>
+          <div style="text-align:center;margin-top:3px;">
+            <button type="button" class="btn-text" data-act="exit-flow-draft">Return to Home (resume anytime)</button>
+          </div>
+          <div class="gesture-bar" style="height:10px;"><i></i></div>
+        </div>`;
+    }
+
+    // --- 34: Precheck No-Match without Partner ---
+    else if (app.flowStep === "no_match") {
+      bodyHtml = `
+        <div class="card-box" style="text-align:center;padding:20px 16px;">
+          <div style="width:104px;height:104px;margin:0 auto 10px;background:url('state-3-nomatch.png') center/contain no-repeat;"></div>
+          <h3 style="font-size:17px;">No matching options this time</h3>
+          <p class="card-sub" style="margin-bottom:0;">Selected providers didn’t return an option for ${money(app.amount)} with your current profile. Your credit score was not affected.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="card-box" style="padding:12px 14px;text-align:left;cursor:pointer;border:1.5px solid var(--green);background:var(--mint);" data-act="try-lower-amt" data-val="1500">
+            <b style="display:block;font-size:13.2px;color:#143327;">Try a smaller loan amount ($1,500) ›</b>
+            <span style="font-size:11.3px;color:var(--ink-2);">Most Fair-credit matches fall between $1,000 and $5,000</span>
+          </button>
+          <button type="button" class="card-box" style="padding:12px 14px;text-align:left;cursor:pointer;" data-act="go-state" data-id="16">
+            <b style="display:block;font-size:13.2px;">Edit income or home details ›</b>
+            <span style="font-size:11.3px;color:var(--muted);">Double-check pre-tax monthly income &amp; ZIP code</span>
+          </button>
+        </div>`;
+      footerDockHtml = `
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" data-act="try-lower-amt" data-val="1500">Change loan amount →</button>
+          <div style="text-align:center;margin-top:3px;">
+            <button type="button" class="btn-text" data-act="fresh-start">Start a new search from scratch</button>
+          </div>
+          <div class="gesture-bar" style="height:10px;"><i></i></div>
+        </div>`;
+    }
+
+    // Sticky Selection Bar in Step 4 Compare when scrolled down
+    const showSticky = app.flowStep === "compare" && app.compareEmailSubmitted && app.compareStickyVisible;
+    const cedarEst = calcMonthly(app.amount, 18.9, 24, 0);
+    const selNames = [];
+    if (app.compareSelected.cedar) selNames.push("Cedar ($" + cedarEst.monthly + "/mo)");
+    if (app.compareSelected.bright) selNames.push("Brightpath");
+    if (app.compareSelected.maple) selNames.push("Maple");
+    if (app.compareSelected.lonestar) selNames.push("LoneStar (TX)");
+
+    return `
+      <div class="app-view">
+        <div class="flow-header">
+          <div class="fh-top">
+            <div class="fh-left">
+              <button type="button" class="icon-btn" data-act="flow-back" aria-label="Back">${ICO.back}</button>
+              <span class="bara-av-sm"></span>
+              <span class="fh-title">Bara</span>
+            </div>
+            <div class="fh-right">
+              <span class="stage-pill">${esc(stageLabel)}</span>
+              <button type="button" class="icon-btn" data-act="exit-flow-draft" aria-label="Save draft and close">${ICO.close}</button>
+            </div>
+          </div>
+          <div class="seg-track">
+            ${[1, 2, 3, 4, 5, 6].map((n) => `<i class="seg-bar ${n <= stepNum ? "done" : ""}"></i>`).join("")}
+          </div>
+        </div>
+
+        ${showSticky ? `
+          <div class="sticky-pick-bar">
+            <div class="spb-info" data-act="scroll-to-cards">
+              <b>${selNames.length} checked · Show cards ↑</b>
+              <span>${esc(selNames.join(" · ") || "Tap to pick providers")}</span>
+            </div>
+            <button type="button" class="spb-cta" ${selNames.length === 0 ? "disabled" : ""} data-act="go-state" data-id="16">Continue →</button>
+          </div>` : ""}
+
+        <div id="flowScrollArea" class="scroll-y">
+          <div class="stream-pad">${bodyHtml}</div>
+        </div>
+
+        ${footerDockHtml}
+      </div>`;
+  }
+
+  // =========================================================================
+  // ACCOUNT TAB (24 Guest / 25 Signed-In) & AUTH / OTP / FORGOT (26–31)
+  // =========================================================================
+  function renderAccount() {
+    return `
+      <div class="app-view">
+        <div class="home-topbar" style="padding-top:6px;">
+          <span style="font-size:20px;font-weight:800;">Account</span>
+          ${app.isSignedIn
+            ? `<button type="button" class="choice-chip" style="padding:4px 11px;font-size:11.5px;" data-act="sign-out">Sign out</button>`
+            : `<span class="stage-pill">Not signed in</span>`}
+        </div>
+        <div class="scroll-y">
+          <div class="home-body">
+            ${!app.isSignedIn ? `
+              <div class="card-box" style="text-align:center;padding:16px;">
+                <div style="width:94px;height:84px;margin:0 auto 8px;background:url('account-saved-vault.png') center/contain no-repeat;"></div>
+                <span class="tag-pick">Free 7-day offer vault</span>
+                <h3 style="margin-top:7px;">Save your matched options</h3>
+                <p class="card-sub">Revisit accepted lender links for up to 7 days — we omit your SSN, phone &amp; bank numbers from saved summaries.</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <button type="button" class="btn-primary" style="height:40px;font-size:13px;" data-act="go-state" data-id="26">Create account</button>
+                  <button type="button" class="btn-outline" style="height:40px;font-size:13px;" data-act="go-state" data-id="30">Log in</button>
+                </div>
+              </div>
+            ` : `
+              <div class="card-box" style="display:flex;align-items:center;gap:11px;">
+                <span class="lc-monogram" style="background:var(--green);border-radius:50%;width:42px;height:42px;">AR</span>
+                <div style="flex:1;min-width:0;">
+                  <b style="display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;">${esc(app.regEmail)}</b>
+                  <span style="font-size:11.3px;color:var(--muted);">@${esc(app.regUsername)} · SSN &amp; bank # omitted</span>
+                </div>
+                <span class="tag-pick">✓ Verified</span>
+              </div>
+
+              <div>
+                <div style="font-size:11px;font-weight:800;color:var(--muted);margin:0 0 6px 4px;">SECURITY &amp; ALERTS</div>
+                <div class="card-box" style="padding:4px 14px;">
+                  <label class="m3-switch-row">
+                    <div class="m3-sw-copy"><b>Fingerprint &amp; face unlock</b><span>Use Android BiometricPrompt to unlock 7-day offers</span></div>
+                    <span class="m3-switch"><input type="checkbox" ${app.biometricsEnabled ? "checked" : ""} data-act="toggle-sw" data-key="biometricsEnabled" /><i class="m3-slider"></i></span>
+                  </label>
+                  <label class="m3-switch-row">
+                    <div class="m3-sw-copy"><b>7-day offer expiry push alerts</b><span>Notify 24h before accepted offers expire</span></div>
+                    <span class="m3-switch"><input type="checkbox" ${app.alertsPush ? "checked" : ""} data-act="toggle-sw" data-key="alertsPush" /><i class="m3-slider"></i></span>
+                  </label>
+                  <label class="m3-switch-row">
+                    <div class="m3-sw-copy"><b>Application reminder emails</b><span>Send comparison copy &amp; draft resume link</span></div>
+                    <span class="m3-switch"><input type="checkbox" ${app.alertsEmail ? "checked" : ""} data-act="toggle-sw" data-key="alertsEmail" /><i class="m3-slider"></i></span>
+                  </label>
+                  <label class="m3-switch-row">
+                    <div class="m3-sw-copy"><b>Monthly rate updates</b><span>Optional personal loan rate digest</span></div>
+                    <span class="m3-switch"><input type="checkbox" ${app.alertsDigest ? "checked" : ""} data-act="toggle-sw" data-key="alertsDigest" /><i class="m3-slider"></i></span>
+                  </label>
+                </div>
+              </div>
+            `}
+
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--muted);margin:2px 0 6px 4px;">DISCLOSURES, PRIVACY &amp; SUPPORT</div>
+              <div class="card-box" style="padding:2px 14px;">
+                ${[
+                  ["rates", "Rates, APR (5.99%–35.99%) & example", "61 days – 60 mos representative TILA cost"],
+                  ["esign", "Advertiser disclosure & US lenders", "How marketplace compensation works"],
+                  ["fcra", "Privacy Notice, Terms & FCRA Policy", "Soft credit inquiry & data retention rules"],
+                  ["ccpa", "Do Not Sell or Share My Info (CCPA)", app.ccpaOptOut ? "Opt-out active (analytics restricted)" : "Manage state privacy preference"]
+                ].map(([tab, t, sub]) => `
+                  <button type="button" style="width:100%;border:0;background:none;padding:12px 0;border-bottom:1px solid #EFEAE0;display:flex;align-items:center;justify-content:space-between;text-align:left;cursor:pointer;" data-act="open-policy" data-tab="${tab}">
+                    <div>
+                      <b style="display:block;font-size:13px;color:var(--ink);">${esc(t)}</b>
+                      <span style="font-size:11.2px;color:var(--muted);">${esc(sub)}</span>
+                    </div>
+                    <span style="font-size:17px;color:var(--muted);">›</span>
+                  </button>`).join("")}
+                <div style="padding:11px 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;">
+                  <span>Help &amp; Support</span><b style="color:var(--green);">support@credybara.com</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        ${renderBottomTabs("account")}
+      </div>`;
+  }
+
+  function renderAuth() {
+    const isReg = app.authTab === "register";
+    return `
+      <div class="app-view">
+        <div class="flow-header" style="border-bottom:0;padding-bottom:4px;">
+          <div class="fh-top" style="margin-bottom:0;">
+            <div class="fh-left">
+              <button type="button" class="icon-btn" data-act="tab-account" aria-label="Back">${ICO.back}</button>
+              <span class="bara-av-sm"></span>
+              <span class="fh-title">Credybara</span>
+            </div>
+            <button type="button" class="icon-btn" data-act="tab-account" aria-label="Close">${ICO.close}</button>
+          </div>
+        </div>
+
+        <div class="scroll-y">
+          <div class="stream-pad" style="padding-top:4px;">
+            <div style="display:grid;grid-template-columns:1fr 1fr;background:var(--tray);padding:3px;border-radius:12px;border:1px solid var(--line);">
+              <button type="button" style="border:0;padding:8px;border-radius:9px;font-size:12.5px;font-weight:800;cursor:pointer;background:${isReg ? "#FFF" : "transparent"};color:${isReg ? "var(--ink)" : "var(--muted)"};" data-act="switch-auth" data-tab="register">Create account</button>
+              <button type="button" style="border:0;padding:8px;border-radius:9px;font-size:12.5px;font-weight:800;cursor:pointer;background:${!isReg ? "#FFF" : "transparent"};color:${!isReg ? "var(--ink)" : "var(--muted)"};" data-act="switch-auth" data-tab="login">Log in</button>
+            </div>
+
+            ${isReg && app.regStep === "form" ? `
+              <form class="card-box" data-act="submit-reg-step1">
+                <h3>Keep your options for 7 days</h3>
+                <p class="card-sub">Step 1 of 2 · Enter your details to get a 6-digit email verification code.</p>
+                <div class="form-group">
+                  <label class="form-label">Username</label>
+                  <div class="field-wrap ${app.errors.regUsername ? "invalid" : ""}">
+                    <input class="real-input" type="text" data-afield="regUsername" value="${esc(app.regUsername)}" placeholder="alex_rivera" />
+                  </div>
+                  ${app.errors.regUsername ? `<p class="field-err-msg">${esc(app.errors.regUsername)}</p>` : ""}
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email address</label>
+                  <div class="field-wrap ${app.errors.regEmail ? "invalid" : ""}">
+                    <input class="real-input" type="email" data-afield="regEmail" value="${esc(app.regEmail)}" placeholder="name@example.com" />
+                  </div>
+                  ${app.errors.regEmail ? `<p class="field-err-msg">${esc(app.errors.regEmail)}</p>` : ""}
+                </div>
+                <div class="form-group">
+                  <label class="form-label"><span>Password</span><span style="font-size:11px;color:${app.regPassword.length >= 12 ? "var(--green)" : "var(--muted)"};">12+ chars ${app.regPassword.length >= 12 ? "✓" : ""}</span></label>
+                  <div class="field-wrap ${app.errors.regPassword ? "invalid" : ""}">
+                    <input class="real-input" type="${app.showRegPwd ? "text" : "password"}" data-afield="regPassword" value="${esc(app.regPassword)}" placeholder="At least 12 characters" />
+                    <button type="button" class="eye-btn" data-act="toggle-app-bool" data-key="showRegPwd">${app.showRegPwd ? "Hide" : "Show"}</button>
+                  </div>
+                  ${app.errors.regPassword ? `<p class="field-err-msg">${esc(app.errors.regPassword)}</p>` : ""}
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Confirm password</label>
+                  <div class="field-wrap ${app.errors.regConfirm ? "invalid" : ""}">
+                    <input class="real-input" type="${app.showRegPwd ? "text" : "password"}" data-afield="regConfirm" value="${esc(app.regConfirm)}" placeholder="Re-enter password" />
+                  </div>
+                  ${app.errors.regConfirm ? `<p class="field-err-msg">${esc(app.errors.regConfirm)}</p>` : ""}
+                </div>
+                <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:12px;">
+                  <input type="checkbox" ${app.regTerms ? "checked" : ""} data-act="toggle-app-bool" data-key="regTerms" style="width:17px;height:17px;margin-top:2px;accent-color:var(--green);" />
+                  <span style="font-size:11.5px;color:var(--ink-2);line-height:1.4;">I agree to the Credybara <button type="button" class="gp-link" data-act="open-policy" data-tab="esign">Terms of Use</button> and <button type="button" class="gp-link" data-act="open-policy" data-tab="privacy">Privacy Notice</button>.</span>
+                </label>
+                ${app.errors.regTerms ? `<p class="field-err-msg" style="margin-bottom:10px;">${esc(app.errors.regTerms)}</p>` : ""}
+                <button type="submit" class="btn-primary">Send verification code →</button>
+              </form>
+            ` : isReg && app.regStep === "otp" ? `
+              <div class="summary-acc">
+                <div class="sa-left">
+                  <span class="sa-done-dot">✓</span>
+                  <div class="sa-copy">
+                    <b>${esc(app.regEmail)}</b>
+                    <span>6-digit verification code sent</span>
+                  </div>
+                </div>
+                <button type="button" class="change-link" data-act="reg-change-email">Change</button>
+              </div>
+
+              <form class="card-box" data-act="verify-otp-submit">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                  <h3 style="margin:0;font-size:14.5px;">Enter 6-digit email code</h3>
+                  ${app.otpCooldown > 0
+                    ? `<span id="otpTimerLabel" style="font-size:12px;color:var(--muted);font-weight:700;">Resend in ${app.otpCooldown}s</span>`
+                    : `<button type="button" style="border:0;background:none;padding:0;color:var(--green);font-size:12.2px;font-weight:800;cursor:pointer;" data-act="resend-otp">↻ Resend code</button>`}
+                </div>
+                <p class="card-sub" style="margin-bottom:8px;">Type digits directly (any 6 digits except 000000), or tap helper below.</p>
+
+                <div class="otp-boxes">
+                  ${[0, 1, 2, 3, 4, 5].map((i) => `
+                    <input class="otp-digit ${app.otpError ? "invalid" : ""}" type="text" inputmode="numeric" maxlength="1"
+                      data-otp-idx="${i}" value="${esc(app.otpDigits[i] || "")}" aria-label="Digit ${i + 1}" />
+                  `).join("")}
+                </div>
+                ${app.otpError ? `<p class="field-err-msg" style="margin-bottom:8px;">${esc(app.otpError)}</p>` : ""}
+
+                <div class="chip-row" style="margin-bottom:11px;">
+                  <button type="button" class="q-chip" data-act="fill-otp" data-code="482916">Fill valid 482916</button>
+                  <button type="button" class="q-chip" data-act="fill-otp" data-code="000000">Test invalid 000000</button>
+                  ${app.otpCooldown > 0 ? `<button type="button" class="q-chip" data-act="skip-otp-timer">Skip 42s timer →</button>` : ""}
+                </div>
+
+                <button type="submit" class="btn-primary" ${app.otpDigits.join("").length < 6 ? "disabled" : ""}>Verify &amp; create account →</button>
+              </form>
+            ` : `
+              <form class="card-box" data-act="login-submit">
+                <h3>Welcome back</h3>
+                <p class="card-sub">Sign in to view your saved 7-day loan options.</p>
+                <div class="form-group">
+                  <label class="form-label">Email address</label>
+                  <div class="field-wrap ${app.errors.loginEmail ? "invalid" : ""}">
+                    <input class="real-input" type="email" data-afield="loginEmail" value="${esc(app.loginEmail)}" placeholder="name@example.com" />
+                  </div>
+                  ${app.errors.loginEmail ? `<p class="field-err-msg">${esc(app.errors.loginEmail)}</p>` : ""}
+                </div>
+                <div class="form-group">
+                  <label class="form-label">
+                    <span>Password</span>
+                    <button type="button" class="gp-link" data-act="open-forgot">Forgot?</button>
+                  </label>
+                  <div class="field-wrap ${app.errors.loginPassword ? "invalid" : ""}">
+                    <input class="real-input" type="${app.showLoginPwd ? "text" : "password"}" data-afield="loginPassword" value="${esc(app.loginPassword)}" placeholder="Enter password" />
+                    <button type="button" class="eye-btn" data-act="toggle-app-bool" data-key="showLoginPwd">${app.showLoginPwd ? "Hide" : "Show"}</button>
+                  </div>
+                  ${app.errors.loginPassword ? `<p class="field-err-msg">${esc(app.errors.loginPassword)}</p>` : ""}
+                </div>
+                <button type="submit" class="btn-primary" style="margin-bottom:9px;">Log in</button>
+                <button type="button" class="btn-outline" data-act="open-biometric-prompt">
+                  Unlock with Fingerprint or Face
+                </button>
+              </form>
+            `}
+          </div>
+        </div>
+        <div class="gesture-bar"><i></i></div>
+      </div>`;
+  }
+
+  function renderForgot() {
+    return `
+      <div class="app-view">
+        <div class="flow-header" style="border-bottom:0;">
+          <div class="fh-top" style="margin-bottom:0;">
+            <div class="fh-left">
+              <button type="button" class="icon-btn" data-act="go-state" data-id="30" aria-label="Back">${ICO.back}</button>
+              <span class="bara-av-sm"></span>
+              <span class="fh-title">Reset password</span>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-y">
+          <div class="stream-pad">
+            ${!app.forgotSent ? `
+              <form class="card-box" data-act="send-forgot-submit">
+                <h3>Forgot your password?</h3>
+                <p class="card-sub">Enter your account email and we’ll send a one-time password reset link.</p>
+                <div class="form-group">
+                  <label class="form-label">Email address</label>
+                  <div class="field-wrap">
+                    <input class="real-input" type="email" data-afield="forgotEmail" value="${esc(app.forgotEmail)}" placeholder="name@example.com" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn-primary">Send reset link →</button>
+              </form>
+            ` : `
+              <div class="card-box" style="text-align:center;padding:20px 16px;">
+                <div style="width:104px;height:96px;margin:0 auto 10px;background:url('state-4-resetmail.png') center/contain no-repeat;"></div>
+                <span class="tag-pick">Reset link sent</span>
+                <h3 style="margin-top:8px;font-size:17px;">Check your inbox</h3>
+                <p class="card-sub" style="margin-bottom:10px;">
+                  If an account matches <b>${esc(app.forgotEmail)}</b>, we sent a password reset link. Check your spam folder if it doesn’t arrive within 2 minutes.
+                </p>
+                <button type="button" class="btn-text" style="font-size:12px;" data-act="edit-forgot-email">Try a different email</button>
+              </div>
+              <div class="summary-acc">
+                <span style="font-size:12px;color:var(--muted);">Didn’t get the email?</span>
+                <button type="button" style="border:0;background:none;color:var(--green);font-size:12.2px;font-weight:800;cursor:pointer;" data-act="resend-forgot">↻ Resend reset link</button>
+              </div>
+            `}
+          </div>
+        </div>
+        <div class="bottom-dock" style="padding-top:10px;">
+          <button type="button" class="btn-primary" data-act="back-to-password-login">Back to log in</button>
+          <div class="gesture-bar" style="height:12px;"><i></i></div>
+        </div>
+      </div>`;
+  }
+
+  // =========================================================================
+  // MODAL OVERLAYS: 09 Inline Editor | 17 Policy | 29 Bio Opt-In | 30 BioPrompt | 21 CCT
+  // =========================================================================
+  function renderOverlays() {
+    let html = "";
+
+    // 09: Bottom Single-Row Editor Sheet on Confirm Card
+    if (app.editingConfirmField) {
+      const f = app.editingConfirmField;
+      let editorBody = "";
+      if (f === "purpose") {
+        editorBody = `
+          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:12px;">
+            ${GOALS.map((g) => `<button type="button" class="seg-pill ${app.purpose === g.id ? "selected" : ""}" data-act="set-str" data-key="purpose" data-val="${g.id}">${esc(g.label)}</button>`).join("")}
+          </div>`;
+      } else if (f === "amount") {
+        editorBody = `
+          <div class="chip-row">
+            ${[1500, 3000, 5000, 8000].map((v) => `<button type="button" class="choice-chip ${app.amount === v ? "selected" : ""}" data-act="set-num" data-key="amount" data-val="${v}">${money(v)}</button>`).join("")}
+          </div>
+          <div class="field-wrap" style="margin-bottom:12px;">
+            <span style="font-weight:800;color:var(--green);margin-right:4px;">$</span>
+            <input id="sheetNumInput" class="real-input" type="number" inputmode="numeric" min="500" max="35000" step="100" value="${app.amount}" />
+          </div>`;
+      } else if (f === "budget") {
+        editorBody = `
+          <div class="chip-row">
+            ${[[100, "$100/mo"], [150, "$150/mo"], [200, "$200/mo"], [0, "No limit"]].map(([v, l]) => `
+              <button type="button" class="choice-chip ${(app.monthlyBudget || 0) === v ? "selected" : ""}" data-act="set-budget-chip" data-val="${v}">${l}</button>
+            `).join("")}
+          </div>
+          <div class="field-wrap" style="margin-bottom:12px;">
+            <span style="font-weight:800;color:var(--green);margin-right:4px;">$</span>
+            <input id="sheetBudgetInput" class="real-input" type="number" inputmode="numeric" placeholder="No limit" value="${app.monthlyBudget || ""}" />
+            <span style="font-size:12px;color:var(--muted);">per month</span>
+          </div>`;
+      } else if (f === "term") {
+        editorBody = `
+          <div class="chip-row" style="margin-bottom:12px;">
+            ${[[12, "12 mos"], [24, "24 mos"], [36, "36 mos"], [48, "48 mos"], [0, "No preference"]].map(([v, l]) => `
+              <button type="button" class="choice-chip ${(app.desiredTerm || 0) === v ? "selected" : ""}" data-act="set-term-chip" data-val="${v}">${l}</button>
+            `).join("")}
+          </div>`;
+      } else if (f === "credit") {
+        editorBody = `
+          <div class="seg-pills" style="grid-template-columns:1fr 1fr;margin-bottom:12px;">
+            ${CREDITS.map((c) => `<button type="button" class="seg-pill ${app.credit === c.id ? "selected" : ""}" data-act="set-str" data-key="credit" data-val="${c.id}">${esc(c.label)}</button>`).join("")}
+          </div>`;
+      }
+      const titles = { purpose: "Loan purpose", amount: "Loan amount", budget: "Monthly budget", term: "Payoff time", credit: "Estimated credit" };
+      html += `
+        <div class="sheet-backdrop" data-act="save-confirm-sheet">
+          <div class="bottom-sheet">
+            <div class="sheet-handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <b style="font-size:15px;">Update ${titles[f] || "item"}</b>
+              <span style="font-size:11.5px;color:var(--muted);">Tap preset or type</span>
+            </div>
+            ${editorBody}
+            <button type="button" class="btn-primary" data-act="save-confirm-sheet">Done</button>
+          </div>
+        </div>`;
+    }
+
+    // 17: Native Half-Screen Agreements & Disclosures Bottom Sheet
+    if (app.policySheetTab) {
+      const t = app.policySheetTab;
+      const clauses = {
+        rates: `
+          <p><b>Repayment Period:</b> 61 days to 60 months across participating direct US installment lenders (no short-term &lt;60-day payday products).</p>
+          <p><b>APR Range:</b> 5.99% to 35.99% maximum APR (including interest and applicable origination fees under Truth in Lending Act rules).</p>
+          <p><b>Representative Example:</b> Borrowing $3,000 over 24 months at 18.90% APR results in 24 monthly payments of $146.00 and a total repayment of $3,504.00.</p>
+          <p><b>Marketplace Role:</b> Credybara is a loan marketplace, not a direct lender, and never charges fees to consumers.</p>`,
+        esign: `
+          <p><b>1. Electronic Delivery (E-Sign):</b> You consent to receive prequalification notices, disclosures, and communications electronically.</p>
+          <p><b>2. Advertiser Compensation:</b> Participating lenders may pay Credybara a referral fee when you continue an application. Compensation does not alter your selected comparison sort order.</p>`,
+        privacy: `
+          <p><b>Data Minimization:</b> Optional 7-day saved offer summaries store lender links and estimated terms while omitting your 9-digit SSN, phone number, and bank account number.</p>
+          <p><b>Selected Recipients Only:</b> Your application fields are transmitted exclusively to the specific lenders you check before submitting.</p>`,
+        fcra: `
+          <p><b>Written Soft-Inquiry Instruction (FCRA):</b> By checking the permission box in Step 5, you provide written instructions under the Fair Credit Reporting Act authorizing your selected providers to perform a <b>soft consumer report inquiry</b> solely to check prequalified options.</p>
+          <p><b>Zero Credit Score Impact:</b> Soft inquiries never lower your credit score. A hard credit pull only occurs if you sign a final loan contract on a lender’s own website.</p>`,
+        ccpa: `
+          <p><b>State Privacy Preference (CCPA / CPRA):</b> Directing us to send your request to lenders you explicitly select is necessary to fulfill your comparison. You may opt out of any non-essential marketing analytics sharing below:</p>
+          <label class="m3-switch-row" style="background:var(--paper);padding:10px 12px;border-radius:12px;margin-top:8px;">
+            <div class="m3-sw-copy"><b>Do Not Sell or Share My Personal Info</b><span>Restricts analytics to strictly necessary events</span></div>
+            <span class="m3-switch"><input type="checkbox" ${app.ccpaOptOut ? "checked" : ""} data-act="toggle-sw" data-key="ccpaOptOut" /><i class="m3-slider"></i></span>
+          </label>`
+      };
+      html += `
+        <div class="sheet-backdrop" data-act="close-policy">
+          <div class="bottom-sheet">
+            <div class="sheet-handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
+              <div>
+                <b style="font-size:15.5px;display:block;">Agreements &amp; Disclosures</b>
+                <span style="font-size:11px;color:var(--muted);">Version v2026.12 · Form inputs preserved beneath</span>
+              </div>
+              <button type="button" class="icon-btn" data-act="close-policy">${ICO.close}</button>
+            </div>
+            <div class="quick-chips-scroll" style="margin-bottom:8px;">
+              ${[["fcra", "FCRA Soft Check"], ["rates", "Rates & APR"], ["esign", "E-Sign & Terms"], ["privacy", "Privacy"], ["ccpa", "CCPA Opt-Out"]].map(([k, lbl]) => `
+                <button type="button" class="choice-chip ${t === k ? "selected" : ""}" style="padding:5px 10px;font-size:11.3px;" data-act="open-policy" data-tab="${k}">${lbl}</button>
+              `).join("")}
+            </div>
+            <div class="scroll-y" style="font-size:12.3px;line-height:1.52;color:var(--ink-2);max-height:290px;padding-right:4px;margin-bottom:12px;">
+              ${clauses[t] || clauses.fcra}
+            </div>
+            <button type="button" class="btn-primary" data-act="close-policy">Close &amp; return</button>
+          </div>
+        </div>`;
+    }
+
+    // 29: Post-Auth Biometric Opt-In Invitation Sheet
+    if (app.showBioOptIn) {
+      html += `
+        <div class="sheet-backdrop" data-act="skip-bio-optin">
+          <div class="bottom-sheet" style="text-align:center;">
+            <div class="sheet-handle"></div>
+            <div style="width:88px;height:88px;margin:0 auto 8px;background:url('state-5-biometric.png') center/contain no-repeat;"></div>
+            <span class="soft-badge" style="margin:0 auto 8px;">🔒 Android USE_BIOMETRIC · Stays on device</span>
+            <h3 style="font-size:17px;margin:0 0 5px;">Enable fingerprint or face?</h3>
+            <p class="card-sub">Unlock saved 7-day loan offers without retyping your password. Biometric verification runs inside Android’s hardware TEE — no camera permission required.</p>
+            <div style="display:flex;justify-content:center;gap:22px;margin:4px 0 14px;color:var(--green);font-size:12px;font-weight:700;">
+              <span style="display:inline-flex;align-items:center;gap:6px;">${ICO.fp} Fingerprint</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;">${ICO.face} Face unlock</span>
+            </div>
+            <button type="button" class="btn-primary" data-act="enable-bio-optin">Enable fingerprint or face</button>
+            <button type="button" class="btn-text" style="margin-top:4px;" data-act="skip-bio-optin">Not now (set up later in Account)</button>
+          </div>
+        </div>`;
+    }
+
+    // 30: Android Native BiometricPrompt Dual-Modality Sheet
+    if (app.showBioPrompt) {
+      html += `
+        <div class="sheet-backdrop" data-act="dismiss-bio-prompt">
+          <div class="bottom-sheet" style="text-align:center;">
+            <div class="sheet-handle"></div>
+            <div style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;">
+              <span class="bara-av-sm" style="width:20px;height:20px;"></span>
+              <span>Credybara · Android BiometricPrompt</span>
+            </div>
+            <h3 style="font-size:17px;margin:0 0 5px;">Verify it’s you</h3>
+            <span class="stage-pill" style="margin:0 auto 7px;display:inline-block;">${esc(app.loginEmail)}</span>
+            <p class="card-sub">Tap Fingerprint or Face below to simulate hardware verification</p>
+            <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:6px 0 16px;">
+              <button type="button" style="border:1.5px solid var(--green);background:var(--mint);border-radius:16px;padding:12px 8px;cursor:pointer;color:var(--green);" data-act="pass-biometric" data-sensor="Fingerprint">
+                <div style="width:48px;height:48px;border-radius:50%;background:var(--green);color:#FFF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;animation:bioRing 2.2s infinite;">${ICO.fp}</div>
+                <b style="font-size:12px;color:#143327;">Tap Fingerprint</b>
+              </button>
+              <span style="font-size:11.5px;color:var(--muted);font-weight:700;">or</span>
+              <button type="button" style="border:1.5px solid var(--green);background:var(--mint);border-radius:16px;padding:12px 8px;cursor:pointer;color:var(--green);" data-act="pass-biometric" data-sensor="Face Unlock">
+                <div style="width:48px;height:48px;border-radius:50%;background:var(--green);color:#FFF;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;animation:bioRing 2.2s infinite 0.5s;">${ICO.face}</div>
+                <b style="font-size:12px;color:#143327;">Tap Face Unlock</b>
+              </button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <button type="button" class="btn-text" style="color:var(--muted);" data-act="dismiss-bio-prompt">Cancel</button>
+              <button type="button" class="choice-chip" data-act="dismiss-bio-prompt">Use password instead</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // 21: Android Chrome Custom Tabs In-App Lender Contract Signing Page
+    if (app.customTabLender) {
+      const isTx = app.customTabLender === "lonestar";
+      const isPartner = app.customTabLender === "roundsky";
+      const apr = app.tilaAutopay ? 15.25 : 15.5;
+      const tila = calcMonthly(app.amount, apr, 24, 0);
+      const domain = isPartner ? "apply.roundsky.com" : isTx ? "portal.lonestardirect-tx.com" : "apply.cedarpinefinance.com";
+      const lenderTitle = isPartner ? "Round Sky Partner Network" : isTx ? "LoneStar Direct (TX CAB)" : "Cedar & Pine Finance";
+
+      html += `
+        <div class="cct-overlay">
+          <div class="cct-bar">
+            <button type="button" class="icon-btn" data-act="close-cct" aria-label="Close Custom Tab and return to Credybara">${ICO.close}</button>
+            <div class="cct-url-box">
+              <b>${esc(lenderTitle)} — Loan Review</b>
+              <span>🔒 https://${domain}</span>
+            </div>
+            <span class="stage-pill" style="font-size:10.5px;">Custom Tab</span>
+          </div>
+          <div style="background:#E6F4EC;padding:6px 14px;font-size:11px;font-weight:700;color:#143327;display:flex;justify-content:space-between;">
+            <span>External lender site · Pre-filled via token</span>
+            <span>✕ returns to Credybara</span>
+          </div>
+          <div class="scroll-y" style="padding:13px 15px;">
+            <div class="card-box" style="margin-bottom:11px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <b style="font-size:15px;">${esc(lenderTitle)}</b>
+                <span class="tag-pick">Pre-screened</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F4F7F5;border-radius:12px;padding:10px;margin-bottom:10px;">
+                <div><span style="font-size:10.5px;color:var(--muted);display:block;">APR (Truth in Lending)</span><b style="font-size:16px;">${apr.toFixed(2)}%</b></div>
+                <div><span style="font-size:10.5px;color:var(--muted);display:block;">Monthly Payment</span><b style="font-size:16px;color:var(--green);">$${tila.monthly}/mo</b></div>
+                <div><span style="font-size:10.5px;color:var(--muted);display:block;">Amount Financed</span><b style="font-size:14px;">${money(app.amount)}</b></div>
+                <div><span style="font-size:10.5px;color:var(--muted);display:block;">Total of 24 Payments</span><b style="font-size:14px;">$${tila.total.toLocaleString()}</b></div>
+              </div>
+              <label class="m3-switch-row" style="padding:6px 0 2px;">
+                <div class="m3-sw-copy"><b>Optional AutoPay (-0.25% APR)</b><span>Not required for loan approval</span></div>
+                <span class="m3-switch"><input type="checkbox" ${app.tilaAutopay ? "checked" : ""} data-act="toggle-app-bool" data-key="tilaAutopay" /><i class="m3-slider"></i></span>
+              </label>
+            </div>
+
+            <form class="card-box" data-act="sign-lender-contract">
+              <h3 style="font-size:14px;">Final Lender Verification &amp; E-Signature</h3>
+              <p class="card-sub">Applicant: <b>${esc(app.profile.firstName)} ${esc(app.profile.lastName)}</b> · ${esc(app.profile.city)}, ${esc(app.profile.state)}</p>
+              <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin-bottom:10px;">
+                <input type="checkbox" ${app.tilaAgreed ? "checked" : ""} data-act="toggle-app-bool" data-key="tilaAgreed" style="width:17px;height:17px;margin-top:2px;accent-color:var(--green);" />
+                <span style="font-size:11.5px;color:var(--ink-2);line-height:1.4;">I agree to ${esc(lenderTitle)}’s Truth-in-Lending Agreement and authorize a final credit review by the lender.</span>
+              </label>
+              <div class="form-group">
+                <label class="form-label">Full legal name (electronic signature)</label>
+                <div class="field-wrap">
+                  <input class="real-input" type="text" data-afield="tilaSignature" value="${esc(app.tilaSignature)}" placeholder="${esc(app.profile.firstName + " " + app.profile.lastName)}" />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Sign &amp; continue on lender site</button>
+            </form>
+          </div>
+          <div class="gesture-bar"><i></i></div>
+        </div>`;
+    }
+
+    return html;
+  }
+
+  // =========================================================================
+  // MASTER RENDER & NON-DESTRUCTIVE EVENT DELEGATION
+  // =========================================================================
+  function render() {
+    const root = document.getElementById("appMount");
+    if (!root) return;
+
+    let screenHtml = "";
+    if (app.screen === "splash") screenHtml = renderSplash();
+    else if (app.screen === "home") screenHtml = renderHome();
+    else if (app.screen === "saved_compare") screenHtml = renderSavedOffersCompare();
+    else if (app.screen === "flow") screenHtml = renderFlow();
+    else if (app.screen === "account") screenHtml = renderAccount();
+    else if (app.screen === "auth") screenHtml = renderAuth();
+    else if (app.screen === "forgot") screenHtml = renderForgot();
+
+    root.innerHTML = screenHtml + renderOverlays();
+
+    bindLiveDomEvents(root);
+    updateWorkbenchSidebar();
+  }
+
+  function bindLiveDomEvents(root) {
+    // 1. REAL Smoothly Draggable Range Slider (60fps in-place DOM updates — never interrupts drag!)
+    const slider = document.getElementById("amtRangeSlider");
+    const directInp = document.getElementById("amtDirectInput");
+    const continueBtn = document.getElementById("btnAmtContinue");
+    const presetRow = document.getElementById("amtPresetRow");
+
+    function updateAmountInPlace(newVal, skipDirectInput) {
+      const clamped = Math.max(500, Math.min(35000, Math.round((Number(newVal) || 500) / 100) * 100));
+      app.amount = clamped;
+      const pct = (((clamped - 500) / (35000 - 500)) * 100).toFixed(2) + "%";
+      if (slider) {
+        slider.value = String(clamped);
+        slider.style.setProperty("--pct", pct);
+      }
+      if (directInp && !skipDirectInput) {
+        directInp.value = clamped.toLocaleString("en-US");
+      }
+      if (continueBtn) {
+        continueBtn.textContent = "Continue with " + money(clamped) + " →";
+      }
+      if (presetRow) {
+        presetRow.querySelectorAll("[data-val]").forEach((btn) => {
+          btn.classList.toggle("selected", Number(btn.dataset.val) === clamped);
+        });
+      }
+    }
+
+    if (slider) {
+      slider.addEventListener("input", () => updateAmountInPlace(slider.value, false));
+    }
+    if (directInp) {
+      directInp.addEventListener("input", () => {
+        const raw = Number(directInp.value.replace(/\D/g, ""));
+        if (raw >= 500) updateAmountInPlace(raw, true);
+      });
+      directInp.addEventListener("blur", () => {
+        const raw = Number(directInp.value.replace(/\D/g, "")) || 500;
+        updateAmountInPlace(raw, false);
+      });
+    }
+
+    // 2. Real Scroll Listener for Step 4 Sticky Selection Bar (Screen 15)
+    const flowScroll = document.getElementById("flowScrollArea");
+    if (flowScroll && app.flowStep === "compare" && app.compareEmailSubmitted) {
+      flowScroll.addEventListener("scroll", () => {
+        const cta = document.getElementById("compareInlineCta");
+        if (!cta) return;
+        const containerTop = flowScroll.getBoundingClientRect().top;
+        const ctaBottom = cta.getBoundingClientRect().bottom;
+        const shouldPin = ctaBottom < containerTop + 18;
+        if (shouldPin !== app.compareStickyVisible) {
+          const savedScroll = flowScroll.scrollTop;
+          app.compareStickyVisible = shouldPin;
+          app.activeSpecId = shouldPin ? "15" : "13";
+          render();
+          const newScroll = document.getElementById("flowScrollArea");
+          if (newScroll) newScroll.scrollTop = savedScroll;
+        }
+      });
+    }
+
+    // 3. Live Bara Composer Input (Real-time SSN / Account # Guardrail WITHOUT losing cursor focus!)
+    root.querySelectorAll(".composer-input").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const prevBlocked = hasSensitiveDigits(app.promptText);
+        app.promptText = inp.value;
+        const nowBlocked = hasSensitiveDigits(app.promptText);
+        if (prevBlocked !== nowBlocked) {
+          const pos = inp.selectionStart;
+          const id = inp.id;
+          render();
+          const restored = document.getElementById(id);
+          if (restored) {
+            restored.focus();
+            try { restored.setSelectionRange(pos, pos); } catch (e) {}
+          }
+        }
+      });
+    });
+
+    // 4. Compare Email Input live typo check
+    const cmpEmail = document.getElementById("cmpEmailInput");
+    if (cmpEmail) {
+      cmpEmail.addEventListener("input", () => {
+        const oldTypo = checkEmailTypo(app.profile.email);
+        app.profile.email = cmpEmail.value;
+        delete app.errors.compareEmail;
+        const newTypo = checkEmailTypo(app.profile.email);
+        if (oldTypo !== newTypo) {
+          const pos = cmpEmail.selectionStart;
+          render();
+          const r = document.getElementById("cmpEmailInput");
+          if (r) { r.focus(); try { r.setSelectionRange(pos, pos); } catch (e) {} }
+        }
+      });
+    }
+
+    // 5. Real Profile Inputs (Step 5 & Step 6b Texas Fields) — Format & Auto-Clear Errors Live!
+    root.querySelectorAll("[data-pfield]").forEach((el) => {
+      const key = el.dataset.pfield;
+      const evName = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evName, () => {
+        let val = el.value;
+        if (key === "phone") {
+          val = formatPhoneInput(val);
+          el.value = val;
+        } else if (key === "dob") {
+          val = formatDobInput(val);
+          el.value = val;
+        } else if (key === "ssn") {
+          val = formatSsnInput(val);
+          el.value = val;
+        } else if (key === "zip" || key === "routingNumber" || key === "accountNumber" || key === "monthlyIncome") {
+          val = val.replace(/\D/g, "");
+          el.value = val;
+        } else if (key === "photoIdNumber") {
+          val = val.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 20);
+          el.value = val;
+        }
+
+        app.profile[key] = val;
+
+        // Auto-clear field error immediately when user edits!
+        if (app.errors[key]) {
+          delete app.errors[key];
+          const wrap = el.closest(".field-wrap");
+          if (wrap) wrap.classList.remove("invalid");
+          const errP = wrap && wrap.parentElement && wrap.parentElement.querySelector(".field-err-msg");
+          if (errP) errP.remove();
+        }
+
+        // 5-digit ZIP auto-fills City & State
+        if (key === "zip" && val.length === 5 && ZIP_LOOKUP[val]) {
+          app.profile.city = ZIP_LOOKUP[val].city;
+          app.profile.state = ZIP_LOOKUP[val].state;
+          app.profile.photoIdState = ZIP_LOOKUP[val].state;
+          render();
+          toast("✓ ZIP " + val + " → Auto-filled " + app.profile.city + ", " + app.profile.state);
+        }
+
+        // 9-digit ABA Routing Number live check against checksum & 42 Texas blacklist
+        if (key === "routingNumber" && val.length === 9) {
+          render();
+        }
+      });
+    });
+
+    // 6. Auth & Signature Real Inputs
+    root.querySelectorAll("[data-afield]").forEach((el) => {
+      const key = el.dataset.afield;
+      el.addEventListener("input", () => {
+        app[key] = el.value;
+        if (app.errors[key]) {
+          delete app.errors[key];
+          const wrap = el.closest(".field-wrap");
+          if (wrap) wrap.classList.remove("invalid");
+        }
+      });
+    });
+
+    // 7. 6-Box Real OTP Inputs (Auto-advance, Backspace, Paste 6 digits!)
+    const otpInputs = Array.from(root.querySelectorAll("[data-otp-idx]"));
+    otpInputs.forEach((inp, idx) => {
+      inp.addEventListener("input", (e) => {
+        const d = inp.value.replace(/\D/g, "").slice(-1);
+        inp.value = d;
+        app.otpDigits[idx] = d;
+        app.otpError = "";
+        render();
+        const nextBoxes = document.querySelectorAll("[data-otp-idx]");
+        const focusIdx = d && idx < 5 ? idx + 1 : idx;
+        if (nextBoxes[focusIdx]) nextBoxes[focusIdx].focus();
+      });
+      inp.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !inp.value && idx > 0) {
+          app.otpDigits[idx - 1] = "";
+          render();
+          const prevBox = document.querySelectorAll("[data-otp-idx]")[idx - 1];
+          if (prevBox) prevBox.focus();
+        }
+      });
+      inp.addEventListener("paste", (e) => {
+        const pasted = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "").slice(0, 6);
+        if (pasted) {
+          e.preventDefault();
+          for (let i = 0; i < 6; i++) app.otpDigits[i] = pasted[i] || "";
+          app.otpError = "";
+          render();
+          const boxes = document.querySelectorAll("[data-otp-idx]");
+          if (boxes[Math.min(5, pasted.length - 1)]) boxes[Math.min(5, pasted.length - 1)].focus();
+        }
+      });
+    });
+  }
+
+  // =========================================================================
+  // GLOBAL CLICK & FORM SUBMIT HANDLER
+  // =========================================================================
+  function handleActionClick(e) {
+    const target = e.target.closest("[data-act]");
+    if (!target || target.tagName === "FORM") return;
+    if (target.classList.contains("sheet-backdrop") && e.target !== target) return;
+    if (e.type === "click" && target.tagName === "INPUT" && target.type === "checkbox") return;
+    if (e.type === "click" && target.tagName === "BUTTON" && target.type !== "submit" && target.closest("label")) {
+      e.preventDefault();
+    }
+    const act = target.dataset.act;
+
+    switch (act) {
+      case "skip-splash":
+        jumpToState("02");
+        break;
+      case "tab-home":
+        clearTimers();
+        app.screen = "home";
+        app.activeSpecId = { new: "02", draft: "03", active: "04", expired: "05" }[app.homeState] || "02";
+        render();
+        break;
+      case "tab-account":
+        clearTimers();
+        app.screen = "account";
+        app.activeSpecId = app.isSignedIn ? "25" : "24";
+        render();
+        break;
+      case "go-state":
+        jumpToState(target.dataset.id);
+        break;
+      case "pick-goal":
+        app.purpose = target.dataset.goal;
+        app.amount = goalObj(app.purpose).preset;
+        jumpToState("10");
+        break;
+      case "resume-draft":
+        app.screen = "flow";
+        if (["delivery", "partner_fallback", "all_declined"].includes(app.flowStep)) app.flowStep = "details";
+        app.activeSpecId = "16";
+        render();
+        break;
+      case "fresh-start":
+        app.homeState = "new";
+        app.flowStep = "amount";
+        app.amount = 3000;
+        app.purpose = "debt";
+        app.compareQa = [];
+        jumpToState("02");
+        toast("Started a fresh loan check");
+        break;
+      case "exit-flow-draft":
+        clearTimers();
+        if (app.flowStep === "delivery") {
+          app.homeState = "active";
+          jumpToState("04");
+        } else {
+          app.homeState = "draft";
+          jumpToState("03");
+          toast("Draft automatically saved on this phone (Home State B)");
+        }
+        break;
+      case "flow-back": {
+        const backOrder = {
+          ai_prompt: "02",
+          ai_confirm: "07",
+          ai_redacted: "07",
+          amount: "02",
+          priority: "10",
+          credit: "11",
+          compare: "12",
+          details: "13",
+          checking: "16",
+          results: "16",
+          tx_details: "18",
+          delivery: "19",
+          partner_fallback: "16",
+          all_declined: "18",
+          conn_error: "16",
+          no_match: "16"
+        };
+        jumpToState(backOrder[app.flowStep] || "02");
+        break;
+      }
+      case "amt-step": {
+        const delta = Number(target.dataset.delta) || 500;
+        app.amount = Math.max(500, Math.min(35000, app.amount + delta));
+        render();
+        break;
+      }
+      case "amt-preset":
+        app.amount = Number(target.dataset.val) || 3000;
+        render();
+        break;
+      case "confirm-amount":
+        jumpToState("11");
+        break;
+      case "pick-priority":
+        app.priority = target.dataset.id;
+        app.sortBy = app.priority;
+        render();
+        setTimeout(() => jumpToState("12"), 150);
+        break;
+      case "pick-credit":
+        app.credit = target.dataset.id;
+        app.compareEmailSubmitted = false;
+        render();
+        setTimeout(() => {
+          app.screen = "flow";
+          app.flowStep = "compare";
+          app.activeSpecId = "13";
+          render();
+        }, 150);
+        break;
+      case "reopen-compare-email":
+        app.compareEmailSubmitted = false;
+        render();
+        break;
+      case "fix-email-typo":
+        app.profile.email = target.dataset.fix;
+        delete app.errors.compareEmail;
+        render();
+        break;
+      case "sort-compare":
+        app.sortBy = target.dataset.sort;
+        render();
+        break;
+      case "toggle-cmp-lender": {
+        const lid = target.dataset.id;
+        app.compareSelected[lid] = !app.compareSelected[lid];
+        render();
+        break;
+      }
+      case "scroll-to-cards": {
+        const sc = document.getElementById("flowScrollArea");
+        if (sc) sc.scrollTo({ top: 0, behavior: "smooth" });
+        app.compareStickyVisible = false;
+        render();
+        break;
+      }
+      case "stop-ai-reply":
+        clearTimers();
+        app.aiReplying = false;
+        app.pendingQuestion = "";
+        app.activeSpecId = "13";
+        render();
+        break;
+      case "use-example":
+        parsePromptToDemand(target.dataset.val);
+        app.promptText = "";
+        jumpToState("08");
+        break;
+      case "quick-chip": {
+        const val = target.dataset.val;
+        const mode = target.dataset.mode;
+        if (val === "__OPEN_LONESTAR__") {
+          app.customTabLender = "lonestar";
+          render();
+          return;
+        }
+        if (mode === "append") {
+          app.promptText = (app.promptText || "Need $3,000 to pay off cards") + val;
+          render();
+        } else if (mode === "fill") {
+          app.promptText = val;
+          render();
+        } else {
+          submitChatText(val);
+        }
+        break;
+      }
+      case "scrub-input":
+        app.promptText = scrubSensitiveDigits(app.promptText);
+        render();
+        if (target.dataset.target) {
+          const inp = document.getElementById(target.dataset.target);
+          if (inp) inp.focus();
+        }
+        toast("✓ Sensitive digits scrubbed locally");
+        break;
+      case "edit-confirm-row":
+        app.editingConfirmField = target.dataset.field;
+        app.activeSpecId = "09";
+        render();
+        break;
+      case "set-budget-chip": {
+        const v = Number(target.dataset.val);
+        app.monthlyBudget = v > 0 ? v : null;
+        render();
+        break;
+      }
+      case "set-term-chip": {
+        const v = Number(target.dataset.val);
+        app.desiredTerm = v > 0 ? v : null;
+        render();
+        break;
+      }
+      case "save-confirm-sheet": {
+        const numInp = document.getElementById("sheetNumInput");
+        if (numInp && numInp.value) {
+          app.amount = Math.max(500, Math.min(35000, Math.round(Number(numInp.value) / 100) * 100));
+        }
+        const bInp = document.getElementById("sheetBudgetInput");
+        if (bInp) {
+          const bv = Number(bInp.value);
+          app.monthlyBudget = bv > 0 ? bv : null;
+        }
+        app.editingConfirmField = null;
+        app.activeSpecId = "08";
+        render();
+        break;
+      }
+      case "confirm-understood":
+        if (app.monthlyBudget) app.sortBy = "monthly";
+        app.compareEmailSubmitted = true;
+        jumpToState("13");
+        toast("✓ Skipped answered steps straight to your " + money(app.amount) + " comparison");
+        break;
+      case "open-section":
+        app.editingSection = target.dataset.sec;
+        render();
+        break;
+      case "save-section":
+        app.editingSection = null;
+        render();
+        break;
+      case "set-bool":
+        app.profile[target.dataset.key] = target.dataset.val === "true";
+        render();
+        break;
+      case "set-num":
+        if (target.dataset.key === "amount") app.amount = Number(target.dataset.val);
+        else app.profile[target.dataset.key] = Number(target.dataset.val);
+        render();
+        break;
+      case "set-str":
+        if (["purpose", "credit"].includes(target.dataset.key)) app[target.dataset.key] = target.dataset.val;
+        else app.profile[target.dataset.key] = target.dataset.val;
+        render();
+        break;
+      case "set-photo-type": {
+        const v = Number(target.dataset.val);
+        app.profile.photoIdType = v;
+        if (v === 11) app.profile.photoIdState = app.profile.state; // Passport defaults to residential state
+        render();
+        break;
+      }
+      case "toggle-secret":
+        app.profile[target.dataset.key] = !app.profile[target.dataset.key];
+        render();
+        break;
+      case "toggle-fcra":
+        app.profile.fcraConsent = target.checked;
+        delete app.errors.fcraConsent;
+        render();
+        break;
+      case "submit-step5":
+        validateAndSubmitStep5();
+        break;
+      case "toggle-matched": {
+        const id = target.dataset.id;
+        if (id === "lonestar" && !isTxLocallyEligible()) return;
+        app.matchedSelected[id] = !app.matchedSelected[id];
+        render();
+        break;
+      }
+      case "continue-from-results":
+        if (app.matchedSelected.lonestar && isTxLocallyEligible()) {
+          jumpToState("19");
+        } else {
+          jumpToState("20");
+        }
+        break;
+      case "test-chime-aba":
+        app.profile.routingNumber = "031101279"; // Chime — on TX 42 blacklist
+        delete app.errors.routingNumber;
+        render();
+        toast("Filled Chime ABA 031101279 — hits 42-item Texas excluded routing list!");
+        break;
+      case "restore-boa-aba":
+        app.profile.routingNumber = "111000025";
+        delete app.errors.routingNumber;
+        render();
+        break;
+      case "submit-tx-details":
+        validateAndSubmitTxDetails();
+        break;
+      case "cancel-delivery-auto":
+        app.deliveryAutoCancelled = true;
+        clearTimers();
+        render();
+        toast("Auto-open cancelled");
+        break;
+      case "cancel-partner-auto":
+        app.partnerAutoCancelled = true;
+        clearTimers();
+        render();
+        toast("Partner auto-open cancelled");
+        break;
+      case "open-cct":
+        clearTimers();
+        app.deliveryAutoCancelled = true;
+        app.partnerAutoCancelled = true;
+        app.customTabLender = target.dataset.lender || "cedar";
+        app.tilaSignature = app.profile.firstName + " " + app.profile.lastName;
+        app.activeSpecId = "21";
+        render();
+        break;
+      case "close-cct":
+        app.customTabLender = null;
+        if (app.screen === "flow" && app.flowStep === "delivery") app.homeState = "active";
+        app.activeSpecId = app.screen === "saved_compare" ? "06" : app.screen === "home" ? "04" : "20";
+        render();
+        break;
+      case "try-lower-amt":
+        app.amount = Number(target.dataset.val) || 1500;
+        jumpToState("10");
+        toast("Profile preserved — adjusted loan amount to " + money(app.amount));
+        break;
+      case "open-policy":
+        app.policySheetTab = target.dataset.tab || "fcra";
+        render();
+        break;
+      case "close-policy":
+        app.policySheetTab = null;
+        render();
+        break;
+      case "toggle-sw":
+        app[target.dataset.key] = target.checked;
+        render();
+        toast((target.checked ? "Enabled: " : "Disabled: ") + target.dataset.key);
+        break;
+      case "toggle-app-bool":
+        app[target.dataset.key] = target.type === "checkbox" ? target.checked : !app[target.dataset.key];
+        delete app.errors[target.dataset.key];
+        render();
+        break;
+      case "sign-out":
+        app.isSignedIn = false;
+        jumpToState("24");
+        toast("Signed out");
+        break;
+      case "switch-auth":
+        app.authTab = target.dataset.tab;
+        app.errors = {};
+        app.activeSpecId = app.authTab === "register" ? "26" : "30";
+        render();
+        break;
+      case "reg-change-email":
+        app.regStep = "form";
+        app.activeSpecId = "26";
+        render();
+        break;
+      case "fill-otp":
+        app.otpDigits = String(target.dataset.code || "482916").split("");
+        app.otpError = "";
+        render();
+        break;
+      case "skip-otp-timer":
+        app.otpCooldown = 0;
+        app.activeSpecId = "28";
+        render();
+        break;
+      case "resend-otp":
+        app.otpCooldown = 42;
+        app.otpError = "";
+        app.activeSpecId = "27";
+        startOtpTimer();
+        render();
+        toast("↻ Sent a fresh 6-digit verification code");
+        break;
+      case "enable-bio-optin":
+        app.biometricsEnabled = true;
+        app.showBioOptIn = false;
+        app.isSignedIn = true;
+        app.activeSpecId = "25";
+        render();
+        toast("✓ Fingerprint & Face Unlock enabled via Android Keystore");
+        break;
+      case "skip-bio-optin":
+        app.biometricsEnabled = false;
+        app.showBioOptIn = false;
+        app.activeSpecId = "25";
+        render();
+        break;
+      case "open-biometric-prompt":
+        app.showBioPrompt = true;
+        app.activeSpecId = "30";
+        render();
+        break;
+      case "dismiss-bio-prompt":
+        app.showBioPrompt = false;
+        render();
+        break;
+      case "pass-biometric":
+        app.showBioPrompt = false;
+        app.isSignedIn = true;
+        app.homeState = "active";
+        jumpToState("04");
+        toast("✓ Verified with Android " + (target.dataset.sensor || "Biometrics"));
+        break;
+      case "open-forgot":
+        app.screen = "forgot";
+        app.forgotSent = false;
+        app.activeSpecId = "31";
+        render();
+        break;
+      case "edit-forgot-email":
+        app.forgotSent = false;
+        render();
+        break;
+      case "resend-forgot":
+        toast("↻ Reset link resent to " + app.forgotEmail);
+        break;
+      case "back-to-password-login":
+        app.screen = "auth";
+        app.authTab = "login";
+        app.showBioPrompt = false;
+        render();
+        break;
+    }
+  }
+
+  function handleFormSubmit(e) {
+    const form = e.target.closest("form[data-act]");
+    if (!form) return;
+    e.preventDefault();
+    const act = form.dataset.act;
+
+    if (act === "home-bara-submit" || act === "composer-submit") {
+      const inp = document.getElementById(form.dataset.target || "homeBaraInput");
+      const val = (inp ? inp.value : app.promptText).trim();
+      if (!val || hasSensitiveDigits(val)) return;
+      app.promptText = "";
+      submitChatText(val);
+    } else if (act === "submit-compare-email") {
+      const em = String(app.profile.email || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        app.errors.compareEmail = "Enter a valid email, like name@example.com.";
+        render();
+        return;
+      }
+      delete app.errors.compareEmail;
+      app.compareEmailSubmitted = true;
+      render();
+      toast("✓ Comparison unlocked & copy sent to " + em);
+    } else if (act === "submit-reg-step1") {
+      const errs = {};
+      if (!app.regUsername.trim()) errs.regUsername = "Enter a username.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.regEmail.trim())) errs.regEmail = "Enter a valid email address.";
+      if (app.regPassword.length < 12 || /^\d+$/.test(app.regPassword)) errs.regPassword = "Use at least 12 characters (not all numbers).";
+      if (app.regConfirm !== app.regPassword) errs.regConfirm = "Passwords don’t match.";
+      if (!app.regTerms) errs.regTerms = "Check the box to agree to the Terms & Privacy Notice.";
+      app.errors = errs;
+      if (Object.keys(errs).length) {
+        render();
+        return;
+      }
+      app.regStep = "otp";
+      app.otpDigits = ["", "", "", "", "", ""];
+      app.otpCooldown = 42;
+      app.activeSpecId = "27";
+      startOtpTimer();
+      render();
+      setTimeout(() => {
+        const firstOtp = document.querySelector('[data-otp-idx="0"]');
+        if (firstOtp) firstOtp.focus();
+      }, 50);
+    } else if (act === "verify-otp-submit") {
+      const code = app.otpDigits.join("");
+      if (code.length < 6) return;
+      if (code === "000000") {
+        app.otpError = "That 6-digit code doesn’t match or expired. Try 482916 or tap Resend code.";
+        render();
+        return;
+      }
+      clearTimers();
+      app.otpError = "";
+      app.isSignedIn = true;
+      app.homeState = "active";
+      app.screen = "account";
+      app.showBioOptIn = true;
+      app.activeSpecId = "29";
+      render();
+    } else if (act === "login-submit") {
+      const errs = {};
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(app.loginEmail.trim())) errs.loginEmail = "Enter a valid email.";
+      if (!app.loginPassword) errs.loginPassword = "Enter your password.";
+      app.errors = errs;
+      if (Object.keys(errs).length) {
+        render();
+        return;
+      }
+      app.isSignedIn = true;
+      app.regEmail = app.loginEmail;
+      app.homeState = "active";
+      jumpToState("04");
+      toast("✓ Signed in as " + app.loginEmail);
+    } else if (act === "send-forgot-submit") {
+      app.forgotSent = true;
+      render();
+    } else if (act === "sign-lender-contract") {
+      if (!app.tilaAgreed) {
+        toast("Please check the lender’s Truth-in-Lending agreement box first");
+        return;
+      }
+      app.customTabLender = null;
+      app.homeState = "active";
+      jumpToState("04");
+      toast("✓ Demo complete: Contract signed on lender’s site! Returned to Credybara Home.");
+    }
+  }
+
+  function submitChatText(text) {
+    if (app.screen === "saved_compare") {
+      const cedar = calcMonthly(app.amount, 15.5, 24, 0);
+      let reply = "Cedar & Pine locks a fixed 15.50% APR ($" + cedar.monthly + "/mo · $" + cedar.total.toLocaleString() + " total), while LoneStar Direct confirms your Texas CAB schedule on its portal.";
+      if (/credit|hurt|hard/i.test(text)) {
+        reply = "Opening both accepted links does not hurt your credit. Only signing a final loan agreement on a lender’s site triggers that lender’s standard hard inquiry.";
+      } else if (/early|prepay/i.test(text)) {
+        reply = "Cedar & Pine has $0 prepayment penalty — you can pay extra or pay off early anytime to cut remaining interest.";
+      }
+      app.savedOffersQa.push({ q: text, a: reply });
+      render();
+      setTimeout(() => {
+        const sc = document.getElementById("savedCompareScroll");
+        if (sc) sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" });
+      }, 40);
       return;
     }
-    const availH = Math.max(540, vh - 124);
-    const s = Math.min(1, availH / 868);
-    wrap.style.transform = "scale(" + s.toFixed(4) + ")";
-    wrap.style.height = Math.ceil(868 * s) + "px";
-  }
 
-  function syncUrlHash() {
-    const num = state.overlayScreen || state.currentScreen;
-    const nextHash = state.viewMode === "canvas" ? "#mode=canvas" : "#s=" + num;
-    if (location.hash !== nextHash) {
-      history.replaceState(null, "", nextHash);
-    }
-  }
-
-  function readInitialHash() {
-    const h = location.hash || "";
-    if (h.includes("mode=canvas")) {
-      setViewMode("canvas");
+    if (app.screen === "flow" && app.flowStep === "compare") {
+      app.pendingQuestion = text;
+      app.aiReplying = true;
+      app.activeSpecId = "14";
+      render();
+      setTimeout(() => {
+        const sc = document.getElementById("flowScrollArea");
+        if (sc) sc.scrollTo({ top: sc.scrollHeight, behavior: "smooth" });
+      }, 30);
+      later(finishAiCompareReply, 950);
       return;
     }
-    const m = h.match(/s=(\d{2})/);
-    if (m && phoneScreens[m[1]]) {
-      go(m[1], { noHistory: true });
-    } else {
-      go("01", { noHistory: true });
-    }
+
+    // Demand parsing across Home / Step 1–3 / Confirm Card
+    parsePromptToDemand(text);
+    jumpToState("08");
   }
 
-  // Bootstrap on DOM ready
-  document.addEventListener("DOMContentLoaded", function () {
-    const canvasStage = document.getElementById("cb-canvas-stage");
-    const phoneHost = document.getElementById("cb-phone-screen-host");
-    if (!canvasStage || !phoneHost) return;
+  function validateAndSubmitStep5() {
+    const p = app.profile;
+    const errs = {};
 
-    // Clone all 36 artboards from canvasStage into interactive phoneHost
-    Array.from(canvasStage.children).forEach((el) => {
-      const nm = el.dataset && el.dataset.pencilName;
-      if (!nm || !/^\d{2}\s*·/.test(nm)) return;
-      const num = nm.slice(0, 2);
-      screenTitles[num] = nm;
-      const clone = el.cloneNode(true);
-      clone.style.left = "0px";
-      clone.style.top = "0px";
-      phoneHost.appendChild(clone);
-      phoneScreens[num] = clone;
-    });
+    if (!/^[A-Za-z][A-Za-z .'-]*$/.test(p.firstName.trim())) errs.firstName = "Enter your legal first name (letters only).";
+    if (!/^[A-Za-z][A-Za-z .'-]*$/.test(p.lastName.trim())) errs.lastName = "Enter your legal last name (letters only).";
 
-    wireAllPhoneHotspots();
-    buildWorkbenchPanels();
-    initFullCanvasMode(canvasStage);
-    fitPhoneScale();
-
-    // Topbar & Prev/Next Controls
-    document.getElementById("btnModePhone").addEventListener("click", () => setViewMode("phone"));
-    document.getElementById("btnModeCanvas").addEventListener("click", () => setViewMode("canvas"));
-
-    const btnHot = document.getElementById("btnToggleHotspots");
-    if (btnHot) {
-      btnHot.addEventListener("click", () => {
-        const on = document.body.classList.toggle("show-hotspots");
-        btnHot.classList.toggle("active", on);
-      });
+    const dobM = p.dob.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+    if (!dobM) {
+      errs.dob = "Use MM/DD/YYYY, like 04/18/1991.";
+    } else {
+      const yr = Number(dobM[3]);
+      if (2026 - yr < 18 || yr < 1920) errs.dob = "You must be 18 or older to apply.";
     }
 
-    const btnReset = document.getElementById("btnResetProto");
-    if (btnReset) {
-      btnReset.addEventListener("click", () => {
-        state.history = [];
-        state.homeState = "02";
-        state.isSignedIn = false;
-        state.loanGoal = "Pay off cards";
-        state.loanAmount = 3000;
-        state.monthlyBudget = "Up to $150 / mo";
-        state.creditLabel = "Ask me next";
-        setViewMode("phone");
-        go("01", { noHistory: true });
-        showToast("↺ 已重置体验状态，从 01 品牌开屏页重新开始");
-      });
+    const ph = p.phone.replace(/\D/g, "");
+    if (ph.length !== 10) errs.phone = "Enter a 10-digit US mobile number.";
+    else if (/^[01]/.test(ph)) errs.phone = "Area codes don’t start with 0 or 1.";
+
+    if (!p.street.trim() || !/\d/.test(p.street)) errs.street = "Enter a street address with a house number.";
+    if (!/^\d{5}$/.test(p.zip)) errs.zip = "Enter a 5-digit ZIP code.";
+    if (!p.city.trim()) errs.city = "Enter your city.";
+    if (!p.employer.trim()) errs.employer = "Enter your employer or income source.";
+    if (!(Number(p.monthlyIncome) > 0)) errs.monthlyIncome = "Enter pre-tax monthly income above $0.";
+    if (!isValidSSN(p.ssn)) errs.ssn = "Enter a valid 9-digit SSN (cannot start with 000, 666, or 9).";
+    if (!p.fcraConsent) errs.fcraConsent = "Check the box to authorize a soft credit inquiry.";
+
+    app.errors = errs;
+    if (Object.keys(errs).length > 0) {
+      if (errs.firstName || errs.lastName || errs.dob) app.editingSection = "about";
+      else if (errs.phone || errs.street || errs.zip || errs.city) app.editingSection = "contact";
+      else if (errs.employer || errs.monthlyIncome) app.editingSection = "income";
+      render();
+      return;
     }
 
-    const btnMobileDir = document.getElementById("btnMobileDrawer");
-    if (btnMobileDir) {
-      btnMobileDir.addEventListener("click", () => {
-        document.body.classList.toggle("mobile-drawer-open");
-      });
+    jumpToState("32");
+  }
+
+  function validateAndSubmitTxDetails() {
+    const p = app.profile;
+    const errs = {};
+    const excl = getTxPostExclusions();
+    if (Object.keys(excl).length === 0) {
+      if (!/^[A-Z0-9]{4,20}$/.test(p.photoIdNumber)) errs.photoIdNumber = "Enter 4–20 letters or digits shown on your ID.";
+      if (!isValidABA(p.routingNumber)) errs.routingNumber = "This 9-digit ABA routing number failed checksum verification.";
+      const acct = String(p.accountNumber || "").replace(/\D/g, "");
+      if (acct.length < 4 || acct.length > 17) errs.accountNumber = "Enter a 4 to 17-digit account number.";
+    }
+    app.errors = errs;
+    if (Object.keys(errs).length > 0) {
+      render();
+      return;
+    }
+    jumpToState("20");
+  }
+
+  // =========================================================================
+  // WORKBENCH SIDEBAR & PHONE AUTO-SCALE
+  // =========================================================================
+  function buildWorkbenchUI() {
+    const scList = document.getElementById("wbScenarios");
+    if (scList) {
+      scList.innerHTML = SCENARIOS.map((s) => `
+        <button type="button" class="wb-sc-btn" data-wb-jump="${s.id}">
+          <b><span>${esc(s.title)}</span><span>›</span></b>
+          <span>${esc(s.desc)}</span>
+        </button>`).join("");
     }
 
-    document.getElementById("btnPrevScreen").addEventListener("click", () => {
-      const cur = parseInt(state.currentScreen, 10) || 1;
-      const prev = String(cur <= 1 ? 36 : cur - 1).padStart(2, "0");
-      go(prev);
+    const dirMount = document.getElementById("wbDirectory");
+    if (dirMount) {
+      dirMount.innerHTML = DIR_GROUPS.map((g) => `
+        <div class="wb-dir-grp">
+          <div class="wb-dir-grp-t">${esc(g.title)}</div>
+          <div class="wb-dir-list">
+            ${g.ids.map((id) => `
+              <button type="button" class="wb-dir-btn" data-wb-jump="${id}">
+                <span class="wb-dir-n">${id}</span>
+                <span class="wb-dir-txt">${esc((SCREEN_CATALOG[id] || {}).title || id)}</span>
+              </button>`).join("")}
+          </div>
+        </div>`).join("");
+    }
+
+    document.body.addEventListener("click", (e) => {
+      const jb = e.target.closest("[data-wb-jump]");
+      if (jb) {
+        document.body.classList.remove("drawer-open");
+        setWorkbenchMode("app");
+        jumpToState(jb.dataset.wbJump);
+        return;
+      }
+      const outBtn = e.target.closest("[data-precheck-sim]");
+      if (outBtn) {
+        setWorkbenchMode("app");
+        app.precheckOutcomeMode = outBtn.dataset.precheckSim;
+        jumpToState("32");
+        toast("Simulating Step 6 precheck → " + app.precheckOutcomeMode);
+      }
     });
-    document.getElementById("btnNextScreen").addEventListener("click", () => {
-      const cur = parseInt(state.currentScreen, 10) || 1;
-      const nxt = String(cur >= 36 ? 1 : cur + 1).padStart(2, "0");
-      go(nxt);
+  }
+
+  function updateWorkbenchSidebar() {
+    const id = app.activeSpecId || "02";
+    const meta = SCREEN_CATALOG[id] || SCREEN_CATALOG["02"];
+    const tagEl = document.getElementById("wbSpecTag");
+    const titleEl = document.getElementById("wbSpecTitle");
+    const descEl = document.getElementById("wbSpecDesc");
+
+    if (tagEl) tagEl.textContent = "对应画板 " + id + " / 36 · 真控件可交互";
+    if (titleEl) titleEl.textContent = meta.title;
+    if (descEl) descEl.textContent = meta.note;
+
+    document.querySelectorAll("[data-wb-jump]").forEach((b) => {
+      if (b.classList.contains("wb-dir-btn") || b.classList.contains("wb-chip")) {
+        b.classList.toggle("active", b.dataset.wbJump === id);
+      }
+    });
+  }
+
+  function setWorkbenchMode(mode) {
+    const m = mode === "poster" ? "poster" : "app";
+    document.body.setAttribute("data-wb-mode", m);
+    document.getElementById("tabModeApp").classList.toggle("active", m === "app");
+    document.getElementById("tabModePoster").classList.toggle("active", m === "poster");
+  }
+
+  function fitPhoneToViewport() {
+    const box = document.getElementById("phoneScaleBox");
+    if (!box) return;
+    if (window.innerWidth <= 768) {
+      box.style.transform = "none";
+      box.style.height = "auto";
+      return;
+    }
+    const availH = Math.max(540, window.innerHeight - 92);
+    const scale = Math.min(1, availH / 868);
+    box.style.transform = "scale(" + scale.toFixed(4) + ")";
+    box.style.height = Math.ceil(868 * scale) + "px";
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const mount = document.getElementById("appMount");
+    if (!mount) return;
+
+    mount.addEventListener("click", handleActionClick);
+    mount.addEventListener("change", (e) => {
+      if (e.target && e.target.matches('input[type="checkbox"][data-act]')) {
+        handleActionClick(e);
+      }
+    });
+    mount.addEventListener("submit", handleFormSubmit);
+
+    buildWorkbenchUI();
+    fitPhoneToViewport();
+    window.addEventListener("resize", fitPhoneToViewport);
+
+    document.getElementById("tabModeApp").addEventListener("click", () => setWorkbenchMode("app"));
+    document.getElementById("tabModePoster").addEventListener("click", () => setWorkbenchMode("poster"));
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      app.homeState = "new";
+      app.isSignedIn = false;
+      app.amount = 3000;
+      app.purpose = "debt";
+      app.compareQa = [];
+      app.errors = {};
+      setWorkbenchMode("app");
+      jumpToState("01");
+      toast("↺ 已重置全部应用状态");
+    });
+    document.getElementById("btnMobileMenu").addEventListener("click", () => {
+      document.body.classList.toggle("drawer-open");
     });
 
-    // Keyboard shortcuts: H for hotspot highlight, Left/Right arrows when not typing in input
     document.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-      if (e.key === "h" || e.key === "H") {
-        const on = document.body.classList.toggle("show-hotspots");
-        if (btnHot) btnHot.classList.toggle("active", on);
-      } else if (e.key === "Escape" && state.overlayScreen) {
-        closeOverlay();
-      } else if (e.key === "ArrowLeft" && state.viewMode === "phone") {
-        const cur = parseInt(state.currentScreen, 10) || 1;
-        go(String(cur <= 1 ? 36 : cur - 1).padStart(2, "0"));
-      } else if (e.key === "ArrowRight" && state.viewMode === "phone") {
-        const cur = parseInt(state.currentScreen, 10) || 1;
-        go(String(cur >= 36 ? 1 : cur + 1).padStart(2, "0"));
+      if (e.key === "Escape") {
+        if (app.policySheetTab || app.editingConfirmField || app.showBioOptIn || app.showBioPrompt || app.customTabLender) {
+          app.policySheetTab = null;
+          app.editingConfirmField = null;
+          app.showBioOptIn = false;
+          app.showBioPrompt = false;
+          app.customTabLender = null;
+          render();
+        }
       }
     });
 
-    readInitialHash();
+    // Poster zoom buttons
+    document.querySelectorAll("[data-poster-w]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const img = document.getElementById("posterOverviewImg");
+        if (img) img.style.width = btn.dataset.posterW;
+      });
+    });
+
+    // Initial deep-link routing (#s=10 or #mode=poster)
+    const h = location.hash || "";
+    if (h.includes("mode=poster") || h.includes("mode=canvas")) {
+      setWorkbenchMode("poster");
+      jumpToState("02", true);
+    } else {
+      const m = h.match(/s=(\d{2})/);
+      jumpToState(m && SCREEN_CATALOG[m[1]] ? m[1] : "01", true);
+    }
   });
 })();
