@@ -58,6 +58,7 @@
   const ANSWERS = {
     'Why is Cedar cheaper?': "Cedar's 18.90% APR costs $504 in interest and fees over 24 months. Brightpath's 24.99% costs $832 — saving you $328 while staying within your $150/mo budget.",
     'Any prepayment penalty?': 'None of our direct US lenders charge prepayment penalties. Paying extra toward principal lowers your remaining interest right away.',
+    'Prepayment penalty?': 'None of our direct US lenders charge prepayment penalties. Paying extra toward principal lowers your remaining interest right away.',
     'Compare fees': "Cedar's example includes a $120 origination fee; Brightpath's includes $150. LoneStar displays exact fees on its site before signing.",
     'Which costs less?': 'Cedar Lending locks in $3,504 total ($146/mo fixed). LoneStar displays its exact APR schedule on its own site so you can compare before signing.',
     'Pay off early?': "Cedar charges $0 prepayment penalty. LoneStar's early-payoff terms are shown clearly in its Truth in Lending box before you sign.",
@@ -66,6 +67,7 @@
 
   const init = () => ({
     homeState: 'A', signedIn: false, purpose: 'cards', amount: 3000, budget: 150, priority: 'monthly', credit: 'fair',
+    prioPicked: false, creditPicked: false,
     sel: { cedar: true, bright: false, lone: true }, ssn: '', ssnShow: false, consent: false,
     preSel: { cedar: true, lone: true }, sim: 'matched', bio: true, idType: 'License', acct: 'Checking',
     acctAge: '2+ yr', dd: 'Yes', payday: 'Fri, Dec 19', tenure: '1–2 yr', routing: '111000025',
@@ -303,17 +305,16 @@
     const on = edit === k;
     const muted = v === 'No preference' || v === 'Ask me next';
     return `<button class="rcard ${on ? 'sel' : ''}" data-act="edit-field" data-v="${k}"><span class="grow"><small>${l}</small><b style="color:${on ? 'var(--gink)' : muted ? 'var(--ink3)' : 'var(--ink)'}">${v}</b></span><span class="edit-pill ${on ? 'on' : ''}">${on ? 'Editing' : 'Edit'}</span></button>`;
-  }).join('')}</div>`;
+  }).join('')}${edit ? '' : `<div style="padding-top:2px">${primary('Looks right — continue', { act: 'confirm-ok', icon: 'arrow_forward' })}</div>`}</div>`;
 
   SCREENS['08'] = () => scr(`${flowbar(1, 'Step 1 of 6 · Confirm')}
     <div class="chat">
       ${user(S.plan || 'I need $3,000 to pay off cards, around $150 a month')}
-      ${bara(["Here's what I understood — tap any row to adjust before continuing."])}
+      ${bara(["Here's what I understood — tap any row to adjust, or continue below."])}
       <div class="ans">${confirmCard()}</div>
     </div>
     <div class="dock">
       ${qchips([['Make it $2,500', 'Make it $2,500'], ['My credit is fair', 'My credit is fair']], 'tweak-plan')}
-      ${primary('Looks right — continue', { act: 'confirm-ok', icon: 'arrow_forward' })}
       ${composer('Type a change, e.g. “$4,000”…')}
     </div>${gest()}`);
 
@@ -354,46 +355,51 @@
               <div class="range-scale"><span>$500</span><span>$35,000</span></div>
             </div>
             <div class="chips-f">${[1000, 3000, 5000, 10000].map((v) => `<button class="chip ${S.amount === v ? 'sel' : ''}" data-act="amt" data-v="${v}">${fmt(v)}</button>`).join('')}</div>
+            <button class="btn-p" data-act="next" data-amtbtn>Continue with ${fmt(S.amount)}${ms('arrow_forward')}</button>
           </div>
         </div>
       </div>
       <div class="dock">
         ${qchips([[`“${fmt(S.amount)}, under $150/mo”`, `${fmt(S.amount)}, around $150/mo`], ['“Around $2,500”', '$2,500']])}
-        <button class="btn-p" data-act="next" data-amtbtn>Continue with ${fmt(S.amount)}${ms('arrow_forward')}</button>
         ${composer('Or type amount & budget…')}
       </div>${gest()}`);
   };
 
-  /* 11 Step 2 · Priority */
+  /* 11 Step 2 · Priority (Single-Select Tap-to-Advance, No Redundant Continue) */
   SCREENS['11'] = () => scr(`${flowbar(2, 'Step 2 of 6 · Priority')}
     <div class="chat">
       ${user(`${purposeName()} · ${fmt(S.amount)}`, '10')}
-      ${bara([{ t: `What matters most for this ${fmt(S.amount)} loan?`, b: true }, { t: "Choose one — I'll sort your lender examples by it.", s: true }])}
+      ${bara([{ t: `What matters most for this ${fmt(S.amount)} loan?`, b: true }, { t: "Tap one to continue — I'll sort your lender examples by it.", s: true }])}
       <div class="ans">
         <div class="tray">
-          ${PRIOS.map(([k, n, s, i]) => `<button class="opt ${S.priority === k ? 'sel' : ''}" data-act="prio" data-v="${k}"><span class="ico-tile"><img src="${i}" alt=""></span><span class="grow"><span class="t15" style="display:block">${n}</span><span class="t12">${s}</span></span>${radio(S.priority === k)}</button>`).join('')}
+          ${PRIOS.map(([k, n, s, i]) => {
+            const on = S.prioPicked && S.priority === k;
+            return `<button class="opt ${on ? 'sel' : ''}" data-act="prio" data-v="${k}"><span class="ico-tile"><img src="${i}" alt=""></span><span class="grow"><span class="t15" style="display:block">${n}</span><span class="t12">${s}</span></span>${radio(on)}</button>`;
+          }).join('')}
         </div>
       </div>
     </div>
     <div class="dock">
       ${qchips([['Keep monthly under $150', 'Keep monthly under $150/mo'], ['Pay off in 12 months', 'Pay off faster in 12 months']])}
-      ${primary('Continue', { icon: 'arrow_forward' })}
       ${composer('Ask Bara or type your preference…')}
     </div>${gest()}`);
 
-  /* 12 Step 3 · Self-Reported Credit */
+  /* 12 Step 3 · Self-Reported Credit (Single-Select Tap-to-Advance, No Redundant Continue) */
   SCREENS['12'] = () => scr(`${flowbar(3, 'Step 3 of 6 · Credit')}
     <div class="chat">
       ${user(`${fmt(S.amount)} · ${prioTitle().replace(' payment', '')}`, '11')}
-      ${bara([{ t: 'Roughly how would you describe your credit?', b: true }, { t: "Self-reported only — this doesn't pull your credit.", s: true }])}
+      ${bara([{ t: 'Roughly how would you describe your credit?', b: true }, { t: "Tap your range to see examples — this doesn't pull your credit.", s: true }])}
       <div class="ans">
         <div class="tray">
-          ${CREDITS.map(([k, n, s]) => `<button class="opt ${S.credit === k ? 'sel' : ''}" data-act="credit" data-v="${k}"><span class="grow"><span class="t15" style="display:block">${n}</span><span class="t12">${s}</span></span>${radio(S.credit === k)}</button>`).join('')}
+          ${CREDITS.map(([k, n, s]) => {
+            const on = S.creditPicked && S.credit === k;
+            return `<button class="opt ${on ? 'sel' : ''}" data-act="credit" data-v="${k}"><span class="grow"><span class="t15" style="display:block">${n}</span><span class="t12">${s}</span></span>${radio(on)}</button>`;
+          }).join('')}
         </div>
       </div>
     </div>
     <div class="dock">
-      ${primary('See example options', { icon: 'arrow_forward' })}
+      ${qchips([['My score is ~630', 'My score is around 630, fair credit'], ['Does checking hurt credit?', 'Does checking options affect my credit score?']], 'credit-chip')}
       ${composer('Not sure? Ask how credit affects APR…')}
     </div>${gest()}`);
 
@@ -444,11 +450,11 @@
           })}
           <div class="t12" style="padding:2px 2px 0;font-weight:600">Also available to check (exact terms after review)</div>
           ${lcard('lone', { check: S.sel.lone, act: 'sel' })}
+          <button class="btn-p" data-act="next" data-cntbtn style="margin-top:2px" ${selCount() ? '' : 'disabled'}>Check real options (${selCount()})${ms('arrow_forward')}</button>
         </div>
-        <div class="sugg">${['Why is Cedar cheaper?', 'Any prepayment penalty?'].map((q) => `<button class="chip" data-act="ask" data-v="${q}">${q}</button>`).join('')}</div>
+        <div class="sugg">${['Why is Cedar cheaper?', 'Prepayment penalty?'].map((q) => `<button class="chip" data-act="ask" data-v="${q}">${q}</button>`).join('')}</div>
       </div>
       <div class="dock">
-        <button class="btn-p" data-act="next" data-cntbtn ${selCount() ? '' : 'disabled'}>Check real options (${selCount()})${ms('arrow_forward')}</button>
         ${composer('Ask Bara to compare options…')}
       </div>${gest()}`);
   };
@@ -492,11 +498,13 @@
     <div style="padding:8px 20px 10px"><button class="btn-t" data-act="close-sheet">Close</button></div>${gest('#fff')}</div>`;
   SCREENS['17'] = () => SCREENS['16']().replace(/<\/div>$/, termsSheet() + '</div>');
 
-  /* 18 Step 6a · Prequalified Results */
+  /* 18 Step 6a · Prequalified Results (Inline Card-Follow CTA + Sticky Fallback) */
+  const preCount = () => Object.values(S.preSel).filter(Boolean).length;
   SCREENS['18'] = () => scr(`${flowbar(6, 'Step 6 of 6 · Results')}
-    <div class="chat">
+    <div data-sticky-slot></div>
+    <div class="chat" data-qa>
       ${bara([`2 lenders prequalified your ${fmt(S.amount)} request. Select the ones you want to continue with.`, { t: "Soft check complete · Your credit score wasn't affected.", s: true }])}
-      <div class="ans">
+      <div class="ans" data-cards>
         ${lcard('cedar', {
           check: S.preSel.cedar, act: 'presel', sub: 'Valid until Dec 22 · Fixed rate', badge: ['Prequalified', 'ok'],
           metrics: [[fmt(Q('cedar').mo) + '/mo', 'Monthly'], ['24 mos', 'Term'], ['18.90%', 'APR']],
@@ -504,10 +512,11 @@
         })}
         ${lcard('lone', { check: S.preSel.lone, act: 'presel', sub: "Final terms shown on LoneStar's site", badge: ['Prescreened', 'ok'], needs: ['Photo ID', 'Bank', 'Payday', 'Job tenure'] })}
         ${lcard('bright', { dim: true, sub: 'Unable to match this request' })}
+        <div style="padding-top:2px">${primary(`Continue with ${preCount()} lender${preCount() === 1 ? '' : 's'}`, { disabled: !preCount(), icon: 'arrow_forward' })}</div>
       </div>
+      <div class="sugg">${['Which costs less?', 'Pay off early?'].map((q) => `<button class="chip" data-act="ask" data-v="${q}">${q}</button>`).join('')}</div>
     </div>
     <div class="dock">
-      ${primary(`Continue with ${Object.values(S.preSel).filter(Boolean).length} lender${Object.values(S.preSel).filter(Boolean).length === 1 ? '' : 's'}`, { disabled: !Object.values(S.preSel).some(Boolean), icon: 'arrow_forward' })}
       ${composer('Ask Bara about these offers…')}
     </div>${gest()}`);
 
@@ -812,8 +821,8 @@
       if (id === '35') ta.addEventListener('input', () => { if (!sensitive(ta.value)) go('07', { noHistory: true, keep: ta.value }); });
     }
     if (id === '10') bindAmount();
-    if (id === '13' || id === '14' || id === '15') {
-      bindSticky();
+    if (id === '13' || id === '14' || id === '15' || id === '18') {
+      bindSticky(id === '18');
       if (id === '14') ask('Why is Cedar cheaper?', { hold: true });
       if (id === '15') { ask('Why is Cedar cheaper?', { instant: true }); ask('Any prepayment penalty?', { instant: true }); }
     }
@@ -869,7 +878,15 @@
     if (['07', '02', '03', '05'].includes(cur)) { S.plan = t; parsePlan(t); go('08'); return; }
     if (cur === '08' || cur === '09') { S.plan = t; parsePlan(t); go('08', { noHistory: true }); toast('Plan updated'); return; }
     if (cur === '10') { parsePlan(t); go('11'); return; }
-    if (cur === '11') { parsePlan(t); go('12'); return; }
+    if (cur === '11') { parsePlan(t); S.prioPicked = true; go('12'); return; }
+    if (cur === '12') {
+      if (/\?|hurt|affect|score|apr/i.test(t)) {
+        ta.value = ''; ta.dispatchEvent(new Event('input'));
+        toast('Checking options uses a soft inquiry — zero impact on your score.');
+        return;
+      }
+      parsePlan(t); S.creditPicked = true; go('13'); return;
+    }
     if ($('[data-qa]')) { ta.value = ''; ta.dispatchEvent(new Event('input')); ask(t); return; }
     ta.value = ''; ta.dispatchEvent(new Event('input')); toast('Bara noted that preference');
   }
@@ -903,18 +920,21 @@
     if (!o.hold) later(finish, 1400);
   }
 
-  function bindSticky() {
+  function bindSticky(isPre) {
     const cards = $('[data-cards]'), chat = $('[data-qa]'), slot = $('[data-sticky-slot]');
-    if (!cards || !('IntersectionObserver' in window)) return;
+    const targetBtn = cards ? (cards.querySelector('.btn-p') || cards) : null;
+    if (!targetBtn || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver(([e]) => {
-      const show = !e.isIntersecting && S.qa.length > 0 && e.boundingClientRect.top < e.rootBounds.top + 10;
+      const show = !e.isIntersecting && e.boundingClientRect.top < e.rootBounds.top + 12;
       if (show && !slot.firstChild) {
-        const n = selCount();
-        slot.innerHTML = `<div class="sticky-sel"><div class="grow"><b style="font-size:13.5px;color:var(--gink);display:block">${n} checked · Show cards</b><span class="t12" style="color:var(--ink2)">${Object.keys(S.sel).filter((k) => S.sel[k]).map((k) => k === 'cedar' ? `Cedar (${fmt(Q('cedar').mo)}/mo)` : LENDERS[k].short).join(' · ')}</span></div><button class="link" style="display:flex;align-items:center;gap:3px;font-size:13px;padding:6px 8px" data-act="to-cards">${ms('arrow_upward')}Cards</button><button class="btn-sm" data-act="next">Continue</button></div>`;
+        const mapObj = isPre ? S.preSel : S.sel;
+        const n = Object.values(mapObj).filter(Boolean).length;
+        const names = Object.keys(mapObj).filter((k) => mapObj[k]).map((k) => k === 'cedar' ? `Cedar (${fmt(Q('cedar').mo)}/mo)` : LENDERS[k].short).join(' · ');
+        slot.innerHTML = `<div class="sticky-sel"><div class="grow"><b style="font-size:13.5px;color:var(--gink);display:block">${n} selected</b><span class="t12" style="color:var(--ink2)">${names || 'Tap Cards to choose'}</span></div><button class="link" style="display:flex;align-items:center;gap:3px;font-size:13px;padding:6px 8px" data-act="to-cards">${ms('arrow_upward')}Cards</button><button class="btn-sm" data-act="next" ${n ? '' : 'disabled'}>Continue</button></div>`;
       }
       if (!show && slot.firstChild) slot.innerHTML = '';
     }, { root: chat, threshold: 0 });
-    io.observe(cards);
+    io.observe(targetBtn);
   }
 
   function bindAmount() {
@@ -1034,7 +1054,11 @@
     signin: () => { S.tab = 'login'; go('30'); },
     login: () => { S.tab = 'login'; go('30'); },
     purpose: (v) => { S.purpose = v; S.amount = PURPOSES.find((p) => p[0] === v)[4]; go('10'); },
-    'quick-plan': (v) => { S.plan = v; parsePlan(v); if (cur === '10') { go('11'); return; } if (cur === '11') { go('12'); return; } go('08'); },
+    'quick-plan': (v) => { S.plan = v; parsePlan(v); if (cur === '10') { go('11'); return; } if (cur === '11') { S.prioPicked = true; go('12'); return; } go('08'); },
+    'credit-chip': (v) => {
+      if (/affect|hurt/i.test(v)) { toast('Soft inquiry only — checking never affects your credit score.'); return; }
+      S.credit = 'fair'; S.creditPicked = true; go('13');
+    },
     'tweak-plan': (v) => { S.plan = v; parsePlan(v); go('08', { noHistory: true }); toast('Updated: ' + v); },
     resume: () => go('12'),
     'new-search': () => { S = Object.assign(init(), { signedIn: S.signedIn }); prev = []; toast('Started a fresh loan check'); go('02', { noHistory: true }); },
@@ -1077,8 +1101,26 @@
     'amt-': () => { S.amount = Math.max(500, S.amount - 500); go('10', { noHistory: true }); },
     'amt+': () => { S.amount = Math.min(35000, S.amount + 500); go('10', { noHistory: true }); },
     amt: (v) => { S.amount = +v; go('10', { noHistory: true }); },
-    prio: (v) => { S.priority = v; go('11', { noHistory: true }); },
-    credit: (v) => { S.credit = v; go('12', { noHistory: true }); },
+    prio: (v, el) => {
+      S.priority = v; S.prioPicked = true;
+      $$('[data-act=prio]').forEach((b) => {
+        const on = b === el;
+        b.classList.toggle('sel', on);
+        b.querySelector('.radio').classList.toggle('on', on);
+      });
+      clearTimers();
+      later(() => go('12'), 180);
+    },
+    credit: (v, el) => {
+      S.credit = v; S.creditPicked = true;
+      $$('[data-act=credit]').forEach((b) => {
+        const on = b === el;
+        b.classList.toggle('sel', on);
+        b.querySelector('.radio').classList.toggle('on', on);
+      });
+      clearTimers();
+      later(() => go('13'), 180);
+    },
     sel: (v, el) => {
       S.sel[v] = !S.sel[v];
       el.classList.toggle('sel', S.sel[v]);
@@ -1094,7 +1136,7 @@
     terms: (v, el, e) => { e.stopPropagation(); app.firstElementChild.insertAdjacentHTML('beforeend', termsSheet()); if (cur === '16') { cur = '17'; markDir(); } },
     'close-sheet': () => { $$('.scrim, .sheet').forEach((n) => n.remove()); if (cur === '17') { cur = '16'; markDir(); } },
     'close-sheet-focus': () => { $$('.scrim, .sheet').forEach((n) => n.remove()); const p = $('[data-loginpw]'); p && p.focus(); },
-    presel: (v) => { S.preSel[v] = !S.preSel[v]; go('18', { noHistory: true }); },
+    presel: (v) => { S.preSel[v] = !S.preSel[v]; const keep = $('.chat') ? $('.chat').scrollTop : 0; go('18', { noHistory: true }); if ($('.chat')) $('.chat').scrollTop = keep; },
     pick: (v, el) => { S[el.dataset.k] = v; const keep = $('.chat').scrollTop; go(cur, { noHistory: true }); $('.chat').scrollTop = keep; },
     'cancel-cd': () => window._stopCd && window._stopCd(),
     smaller: () => { S.amount = 1500; toast('Amount updated to $1,500'); go('10'); },
@@ -1153,6 +1195,7 @@
     '04': () => { S.homeState = 'C'; S.signedIn = true; },
     '05': () => { S.homeState = 'D'; S.signedIn = true; },
     '06': () => { S.homeState = 'C'; S.signedIn = true; },
+    '11': () => { S.prioPicked = true; }, '12': () => { S.creditPicked = true; },
     '13': () => { S.qa = []; }, '14': () => { S.qa = []; }, '15': () => { S.qa = []; },
     '16': () => { S.ssn = '512446742'; S.consent = true; },
     '17': () => { S.ssn = '512446742'; S.consent = true; },
