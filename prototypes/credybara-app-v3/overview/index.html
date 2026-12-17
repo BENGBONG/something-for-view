@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Credybara 安卓原型 V3 · 36 页全状态（9排×4页）</title>
+<style>
+  :root { --ink:#1A231F; --ink3:#6E7873; --green:#1F4D3A; --mint:#E6F4EC; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #E6DFD1; color: var(--ink); font-family: "Plus Jakarta Sans", "PingFang SC", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 32px; background: rgba(251,247,239,.94); backdrop-filter: blur(10px); border-bottom: 1px solid #DCD4C4; }
+  header .title-wrap { display: flex; align-items: center; gap: 10px; }
+  header h1 { margin: 0; font-size: 14.5px; font-weight: 700; }
+  header .tag { font-size: 11.5px; font-weight: 700; color: var(--green); background: var(--mint); padding: 3px 9px; border-radius: 999px; }
+  header nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  header a { font-size: 12px; font-weight: 600; color: var(--ink); text-decoration: none; padding: 5px 11px; border-radius: 999px; border: 1px solid #D5CDBD; background: #fff; }
+  header a.cta { background: var(--green); border-color: var(--green); color: #fff; }
+  main { max-width: 1720px; margin: 0 auto; padding: 28px 32px 64px; }
+  section { margin-bottom: 40px; scroll-margin-top: 70px; }
+  section h2 { margin: 0 0 16px; font-size: 15px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; aspect-ratio: 390 / 844; border-radius: 26px; box-shadow: 0 18px 40px -18px rgba(40,34,20,.25), 0 0 0 1px rgba(40,34,20,.08); background: #FBF7EF; }
+  figcaption { margin-top: 10px; font-size: 12.5px; font-weight: 600; color: #4A4740; }
+  figcaption b { color: var(--green); margin-right: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-wrap">
+    <h1>Credybara 安卓原型 V3 · 36 页全状态</h1>
+    <span class="tag">对话流骨架 + 金融细节融合版</span>
+  </div>
+  <nav>
+    <a href="#g1">首页与启动</a>
+    <a href="#g2">Bara 对话流</a>
+    <a href="#g3">资料与机构</a>
+    <a href="#g4">账户</a>
+    <a href="#g5">状态与异常</a>
+    <a class="cta" href="../">打开可交互原型 ›</a>
+  </nav>
+</header>
+<main id="root"></main>
+<script>
+const S = [
+  ["ZHzS6","01","启动页 · 持盾徽章"],["jyoZu","02","首页 · 新用户探索"],["n8zDGU","03","首页 · 草稿续填"],["ygXgL","04","首页 · 报价生效"],
+  ["Rxd0Y","05","首页 · 报价已过期"],["ykyZL","06","已获批报价 · Bara 对比"],["XMsES","07","对话 · 输入借款计划"],["ixzJ9","08","对话 · AI 理解确认卡"],
+  ["D2BC8","09","对话 · 确认卡单行编辑"],["KM67N","10","Step 1 · 选金额"],["oR6Tn","11","Step 2 · 还款偏好"],["euLB1","12","Step 3 · 自评信用"],
+  ["JXm7r","13","Step 4 · 示例比价"],["x22Gw","14","Step 4 · 追问等待"],["JzgJP","15","Step 4 · 多轮追问与吸顶条"],["NJPmF","16","Step 5 · 资料与 SSN 授权"],
+  ["kZ5WV","17","协议 · 半屏条款抽屉"],["feK6K","18","Step 6 · 预审结果多选"],["PMgyR","19","Step 6 · 德州直连补充资料"],["u3OuVn","20","Step 6 · 投递结果与自动跳转"],
+  ["Ka30c","21","机构承接 · Chrome Custom Tab"],["GLaGf","22","兜底 A · 合作贷超推荐"],["IJeMY","23","兜底 B · 全拒无贷超自救"],["BYuWp","24","账户 · 未登录访客"],
+  ["E2F8kb","25","账户 · 已登录"],["ujAqH","26","注册 · 发送验证码前"],["eAGdY","27","注册 · 验证码倒计时"],["ZMKJL","28","注册 · 重发验证码"],
+  ["d9jgI","29","开启指纹与面容"],["POYQG","30","登录 · BiometricPrompt"],["y9ztLl","31","找回密码 · 邮件已发送"],["ss3cq","32","预审轮询等待"],
+  ["vSvXK","33","连接超时 · 非拒贷"],["J6BEC","34","预审无匹配 · 调额引导"],["HZnXE","35","敏感信息拦截"],["S3lpJq","36","表单校验报错"]
+];
+const G = [["g1","首页与启动",0,6],["g2","Bara 对话流",6,15],["g3","资料、预审与机构承接",15,23],["g4","账户与生物识别",23,31],["g5","等待、异常与报错",31,36]];
+const root = document.getElementById('root');
+for (const [id, title, a, b] of G) {
+  const sec = document.createElement('section'); sec.id = id;
+  sec.innerHTML = `<h2>${title}</h2><div class="grid">` + S.slice(a, b).map(([f, n, t]) => `<figure><img src="screens/${f}.png" alt="${n} ${t}" loading="lazy"><figcaption><b>${n}</b>${t}</figcaption></figure>`).join('') + `</div>`;
+  root.appendChild(sec);
+}
+</script>
+</body>
+</html>
