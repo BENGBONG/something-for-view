@@ -58,8 +58,10 @@ body.mobile .dir-fab { display: block; }
 .logo { display: flex; align-items: center; gap: 8px; }
 .logo img { width: 29px; height: 29px; object-fit: contain; }
 .logo span { font-family: Manrope, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.025em; color: var(--green); }
-.trust-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; background: var(--mint); border: 1px solid var(--mintLine); font-size: 12px; font-weight: 600; color: var(--gink); }
-.trust-pill .ms { font-size: 15px; color: var(--green); font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20; }
+.score-guard { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 7px 0 8px; border-radius: 10px; background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EB 100%); border: 1px solid #E1D8C6; box-shadow: 0 1px 2px rgba(26,35,31,.05), inset 0 1px 0 #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); transition: transform .12s, background .12s; }
+.score-guard img { width: 20px; height: 20px; object-fit: contain; flex: none; }
+.score-guard .ms { font-size: 15px; color: #968E7F; margin-left: -2px; }
+.score-guard:active { transform: translateY(.5px); background: var(--bg2); }
 .status-tag { padding: 5px 11px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink2); }
 .page-title { font-family: Manrope, sans-serif; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; }
 .flowbar { height: 54px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 4px; }
@@ -108,9 +110,8 @@ body.mobile .dir-fab { display: block; }
 .sugg { display: flex; gap: 7px; padding-left: 44px; flex-wrap: wrap; }
 .assure { display: flex; gap: 6px; align-items: center; font-size: 12.5px; font-weight: 600; color: var(--ink2); padding-left: 46px; }
 .assure .ms { font-size: 15px; color: var(--green); font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20; }
-.pillars { display: flex; align-items: center; justify-content: space-between; padding: 7px 11px; border-radius: 12px; background: var(--bg2); border: 1px solid #EAE2D3; font-size: 11.5px; font-weight: 600; color: var(--ink2); }
-.pillars span { display: inline-flex; align-items: center; gap: 4px; }
-.pillars .ms { font-size: 14px; color: var(--green); font-variation-settings: "FILL" 1, "wght" 700, "GRAD" 0, "opsz" 20; }
+.pillars { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: var(--bg2); border: 1px solid #EAE2D3; font-size: 11.5px; font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.pillars i { width: 1px; height: 11px; background: #DDD4C2; }
 
 /* ---------- Tactile Trays, Cards & Home 2x2 Grid ---------- */
 .tray { background: var(--bg2); border: 1px solid #EAE2D3; border-radius: 18px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
@@ -338,8 +339,8 @@ input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 
 .splash-foot { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; padding-bottom: 14px; }
 .splash-loader { width: 56px; height: 4px; border-radius: 2px; background: #E2DACB; overflow: hidden; }
 .splash-loader i { display: block; width: 62%; height: 100%; border-radius: 2px; background: var(--green); }
-.splash-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); font-size: 12px; font-weight: 600; color: var(--ink2); }
-.splash-badge .ms { font-size: 15px; color: var(--green); font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20; }
+.splash-badge { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 13px 0 10px; border-radius: 11px; background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EB 100%); border: 1px solid #E1D8C6; box-shadow: 0 1px 2px rgba(26,35,31,.04); font-size: 12px; font-weight: 600; color: var(--ink2); }
+.splash-badge img { width: 19px; height: 19px; object-fit: contain; }
 
 .web { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; background: #fff; color: #222; }
 .tila { border: 1.5px solid #333; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

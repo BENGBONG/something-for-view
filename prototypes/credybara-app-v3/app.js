@@ -3,6 +3,7 @@
   const A = 'assets/';
   const IMG = {
     crest: A + 'v3-splash-crest.png',
+    gauge: A + 'v3-score-gauge.png',
     mascot: A + 'credybara-mascot.png',
     cards: A + 'spot-cards.png',
     cash: A + 'spot-cash.png',
@@ -91,7 +92,7 @@
   const status = () => `<div class="statusbar"><span>9:41</span><span>${ms('wifi')} ${ms('signal_cellular_4_bar')} ${ms('battery_full')}</span></div>`;
   const gest = (bg) => `<div class="gesture" ${bg ? `style="background:${bg}"` : ''}><i></i></div>`;
   const avatar = (c = '') => `<div class="avatar ${c}"><img src="${IMG.mascot}" alt=""></div>`;
-  const homebar = () => `<div class="appbar"><div class="logo"><img src="${IMG.mascot}" alt=""><span>Credybara</span></div><button class="trust-pill" data-act="toast" data-v="Soft credit inquiry only — checking rates never affects your credit score.">${ms('verified_user')}No credit impact</button></div>`;
+  const homebar = () => `<div class="appbar"><div class="logo"><img src="${IMG.mascot}" alt=""><span>Credybara</span></div><button class="score-guard" data-act="disclosures" aria-label="Soft check and rate disclosures"><img src="${IMG.gauge}" alt=""><span>No credit impact</span>${ms('chevron_right')}</button></div>`;
   const titlebar = (t, tag) => `<div class="appbar"><span class="page-title">${t}</span>${tag ? `<span class="status-tag">${tag}</span>` : ''}</div>`;
   const flowbar = (step, sub, o = {}) => `<div class="flowbar"><button class="icon-btn" data-act="back" aria-label="Back">${ms('arrow_back')}</button><div class="flow-title">${o.plain ? '' : avatar('s32')}<div class="t ${o.plain ? 'plain' : ''}"><b>${o.title || 'Bara'}</b>${sub ? `<small>${sub}</small>` : ''}</div></div>${o.noClose ? '' : `<button class="icon-btn" data-act="exit" aria-label="Close">${ms('close')}</button>`}</div>${step ? `<div class="progress">${[1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>` : ''}`;
   const pagebar = (t, close) => `<div class="flowbar"><button class="icon-btn" data-act="back">${ms(close ? 'close' : 'arrow_back')}</button><div class="flow-title"><div class="t plain"><b>${t}</b></div></div></div>`;
@@ -140,7 +141,7 @@
     </div>
     <div class="splash-foot">
       <div class="splash-loader"><i></i></div>
-      <div class="splash-badge">${ms('verified_user')}Soft credit check · Zero score impact</div>
+      <div class="splash-badge"><img src="${IMG.gauge}" alt=""><span>Soft credit check · Zero score impact</span></div>
       ${gest()}
     </div>
   </div>`;
@@ -158,9 +159,11 @@
         </div>
       </div>
       <div class="pillars">
-        <span>${ms('check_circle')}Soft check</span>
-        <span>${ms('check_circle')}Direct US lenders</span>
-        <span>${ms('check_circle')}100% free</span>
+        <span>$500 – $35,000</span>
+        <i></i>
+        <span>Direct US lenders</span>
+        <i></i>
+        <span>Free to compare</span>
       </div>
     </div>`,
     qchips([['“$3k for cards, ~$150/mo”', 'I need $3,000 to pay off cards, around $150 a month'], ['“$1.5k emergency”', 'Need $1,500 for an emergency, fair credit']])
@@ -492,6 +495,20 @@
       <button class="btn-p" data-act="next" data-ssnbtn ${ssnOk() && S.consent ? '' : 'disabled'}>Check available options${ms('arrow_forward')}</button>
       <div class="hint center">${ms('verified_user')}Soft inquiry only · Zero credit score impact</div>
     </div>${gest()}`);
+
+  const softSheet = () => `<div class="scrim" data-act="close-sheet"></div><div class="sheet" style="max-height:80%"><div class="handle"></div>
+    <div style="padding:14px 20px 10px;display:flex;align-items:center;gap:12px">
+      <img src="${IMG.gauge}" style="width:44px;height:44px;object-fit:contain;flex:none" alt="">
+      <div class="grow"><b style="font-family:Manrope,sans-serif;font-size:18px;font-weight:800;letter-spacing:-.02em;display:block">Your credit score stays intact</b><span class="t12">Soft inquiry guarantee & rate disclosures</span></div>
+    </div>
+    <div style="padding:2px 18px 12px;display:flex;flex-direction:column;gap:10px;overflow:auto">
+      <div class="tray">
+        <div class="rcard"><div class="grow"><b>0-point credit score impact</b><small>Checking options uses a soft credit inquiry visible only to you. FICO® & VantageScore® are unaffected.</small></div></div>
+        <div class="rcard"><div class="grow"><b>5.99% – 35.99% APR · 61 days – 60 mos</b><small>Representative example: $3,000 over 24 mos at 18.90% APR ($120 fee) = $146/mo ($3,504 total).</small></div></div>
+        <div class="rcard"><div class="grow"><b>Direct US lenders · Zero Credybara fees</b><small>A lender only runs a final check if you choose an offer and sign directly on their site.</small></div></div>
+      </div>
+      <button class="btn-t" data-act="close-sheet">Got it</button>
+    </div>${gest('#fff')}</div>`;
 
   const termsSheet = () => `<div class="scrim" data-act="close-sheet"></div><div class="sheet" style="height:77%"><div class="handle"></div><div style="padding:14px 20px 0;display:flex;flex-direction:column;gap:4px"><b style="font-size:20px;letter-spacing:-.01em">FCRA Soft Inquiry Authorization</b><span class="t12">Version 3.2 · Updated Nov 1, 2026</span></div><div class="divi" style="margin:14px 20px 0"></div>
     <div style="flex:1;overflow:auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.55;color:var(--ink2)"><p style="margin:0">By checking the box, you authorize Credybara and the lenders you selected to obtain your consumer credit report from one or more reporting agencies.</p><p style="margin:0">This is a soft inquiry. It is visible only to you and never affects your credit score.</p><p style="margin:0">Lenders use this information solely to determine prequalified loan options. Credybara is a marketplace and does not make credit decisions.</p><p style="margin:0">You may withdraw authorization anytime via support@credybara.com.</p></div>
@@ -1143,7 +1160,7 @@
     nfcc: () => toast('Opens NFCC.org in a secure browser tab'),
     toast: (v) => toast(v),
     'toast-mail': () => toast('Opens your email app'),
-    disclosures: () => toast('APR 5.99%–35.99% · 61 days–60 mos · Zero Credybara fees'),
+    disclosures: () => { $$('.scrim, .sheet').forEach((n) => n.remove()); app.firstElementChild.insertAdjacentHTML('beforeend', softSheet()); },
     switch: (v, el) => { S.switches[v] = !S.switches[v]; el.querySelector('.switch').classList.toggle('on', S.switches[v]); if (v === 'alerts' && S.switches[v]) toast('Android notification permission enabled'); },
     signout: () => { S.signedIn = false; S.homeState = 'A'; prev = []; go('24', { noHistory: true }); },
     'reg-consent': (v, el, e) => {
