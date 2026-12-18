@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FBF7EF" />
+  <title>Credybara · Android 原型 V4（初版无 AI · 纯流程适配）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0&icon_names=add,arrow_back,arrow_drop_down,arrow_forward,arrow_upward,battery_full,check,check_circle,chevron_right,close,description,error,fingerprint,help,home,hourglass_top,info,lock,mail,more_vert,no_photography,notifications,open_in_new,percent,person,privacy_tip,receipt_long,refresh,remove,schedule,shield,signal_cellular_4_bar,trending_down,verified,verified_user,visibility,visibility_off,wifi&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="app.css?v=v4-20261218b" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone" id="phone"><div class="app" id="app"></div><div class="toast" id="toast"></div></div>
+    <aside class="side">
+      <h1>Credybara Android 原型 V4</h1>
+      <p>APP 初版上线方案（零 AI 耦合）：100% 承接 Web 端已跑通的流程式比价、邮箱纠错、三段式个人资料、软查询预审与德州补件能力，保留拟对话卡片骨架，方便二期 PC 与移动端同步接入 AI。</p>
+      <div id="side-dir"></div>
+      <button class="reset" id="reset">重置并从开屏开始</button>
+      <a class="overview-link" href="overview/" target="_blank" style="display:block;margin-top:8px;font-size:12px;font-weight:600;color:var(--ink2);text-decoration:none">查看 36 页静态全景画布 ↗</a>
+    </aside>
+  </div>
+  <button class="dir-fab" id="dir-fab">目录</button>
+  <div class="dir-sheet" id="dir-sheet"><div class="panel"><button class="close">关闭</button><b style="font-size:15px">V4 · 36 页目录（初版无 AI）</b><div id="sheet-dir"></div></div></div>
+  <script src="app.js?v=v4-20261218b"></script>
+</body>
+</html>
