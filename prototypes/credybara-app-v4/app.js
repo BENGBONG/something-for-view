@@ -303,10 +303,9 @@
   const progress = (n) => `<div class="progress">${[1,2,3,4,5,6].map((i) => `<i class="${i <= n ? 'on' : ''}"></i>`).join('')}</div>`;
 
   const baraMsg = (html, opts = {}) => `
-    <div class="msg ${opts.label ? 'label' : ''}">
+    <div class="msg">
       <div class="avatar"><img src="assets/credybara-mascot.png" alt="Bara" /></div>
       <div class="col">
-        ${opts.label ? `<div class="who"><i></i><span>Bara · Loan guide</span></div>` : ''}
         <div class="bubble first ${opts.bold ? 'b' : ''}">${html}</div>
       </div>
     </div>`;
@@ -393,13 +392,13 @@
               <div class="pillars">
                 <span>$500 – $35,000</span><i></i><span>Direct US lenders</span><i></i><span>Free to compare</span>
               </div>
-              <button class="guide-bar" data-act="open-guide">
-                <span class="ico-soft mint"><span class="ms">help</span></span>
-                <span class="grow">
-                  <b>How a calm check works</b>
-                  <small>4 quick steps · No credit impact to compare</small>
+              <button class="guide-rail" data-act="open-guide">
+                <span class="gh"><b>How it works</b><span>Guide <span class="ms">chevron_right</span></span></span>
+                <span class="rail-steps">
+                  <span class="rail-st"><span class="nd">01</span><small>Set plan</small></span>
+                  <span class="rail-st"><span class="nd">02</span><small>Compare APR</small></span>
+                  <span class="rail-st"><span class="nd">03</span><small>Sign direct</small></span>
                 </span>
-                <span class="ms chev">chevron_right</span>
               </button>
               ${legalFooter()}
             </main>
@@ -431,11 +430,7 @@
                 </div>
                 <button class="btn-p" data-act="resume-draft">Continue $1,200 request <span class="ms">arrow_forward</span></button>
               </div>
-              <button class="rcard" data-go="02">
-                <span class="ico-soft"><span class="ms">refresh</span></span>
-                <span class="grow"><b>Start a new loan check</b><small>Replaces your current local draft</small></span>
-                <span class="ms chev">chevron_right</span>
-              </button>
+              <button class="btn-x mute" data-go="02">Start a new loan check instead</button>
               ${legalFooter()}
             </main>
             ${bottomNav('home')}
@@ -478,16 +473,18 @@
                 </div>
                 <button class="btn-p" data-act="open-lender" data-val="Cedar Lending">Continue to Cedar Lending <span class="ms">open_in_new</span></button>
               </div>
-              <button class="rcard" data-go="36">
-                <span class="ico-soft mint"><span class="ms">receipt_long</span></span>
-                <span class="grow"><b>View saved comparison details</b><small>Side-by-side breakdown & submitted info</small></span>
-                <span class="ms chev">chevron_right</span>
-              </button>
-              <button class="rcard" data-go="02">
-                <span class="ico-soft"><span class="ms">refresh</span></span>
-                <span class="grow"><b>Start a new loan check</b><small>Compare a different amount or goal</small></span>
-                <span class="ms chev">chevron_right</span>
-              </button>
+              <div class="list-group">
+                <button class="list-row" data-go="36">
+                  <span class="mono-stack"><i style="background:var(--cedar)">C</i><i style="background:var(--lone)">L</i></span>
+                  <span class="grow"><b>Comparison breakdown</b><small>Full terms, APR & submitted summary</small></span>
+                  <span class="ms chev">chevron_right</span>
+                </button>
+                <button class="list-row" data-go="02">
+                  <span class="l-ic"><span class="ms">refresh</span></span>
+                  <span class="grow"><b>Start a new loan check</b><small>Try a different amount or goal</small></span>
+                  <span class="ms chev">chevron_right</span>
+                </button>
+              </div>
               ${legalFooter()}
             </main>
             ${bottomNav('home')}
@@ -514,16 +511,20 @@
                 <button class="btn-x" data-go="02">Or change loan amount & goal</button>
               </div>
               <div class="sec-h"><span>Past activity</span><small>Saved 7+ days</small></div>
-              <button class="rcard" data-go="36">
-                <span class="ico-soft"><span class="ms">receipt_long</span></span>
-                <span class="grow"><b>$3,000 · Pay off cards</b><small>Nov 28 · Cedar Lending, LoneStar (TX)</small></span>
-                <span class="badge neutral">Expired</span>
-              </button>
-              <button class="rcard" data-go="36">
-                <span class="ico-soft"><span class="ms">receipt_long</span></span>
-                <span class="grow"><b>$1,500 · Home & auto fix</b><small>Oct 12 · Continued to Brightpath</small></span>
-                <span class="badge ok">Visited</span>
-              </button>
+              <div class="list-group">
+                <button class="list-row" data-go="36">
+                  <span class="date-col"><em>Nov</em><strong>28</strong></span>
+                  <span class="grow"><b>$3,000 · Pay off cards</b><small>Cedar Lending · LoneStar (TX)</small></span>
+                  <span class="stat-dot">Expired</span>
+                  <span class="ms chev">chevron_right</span>
+                </button>
+                <button class="list-row" data-go="36">
+                  <span class="date-col"><em>Oct</em><strong>12</strong></span>
+                  <span class="grow"><b>$1,500 · Home & auto fix</b><small>Continued to Brightpath</small></span>
+                  <span class="stat-dot ok">Visited</span>
+                  <span class="ms chev">chevron_right</span>
+                </button>
+              </div>
               ${legalFooter()}
             </main>
             ${bottomNav('home')}
@@ -537,33 +538,44 @@
           <div class="scrim" data-act="close-guide"></div>
           <div class="sheet" style="max-height:84%">
             <div class="handle"></div>
-            <div style="padding:14px 18px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px">
+            <div style="padding:14px 20px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
               <div class="row">
                 <div class="grow">
-                  <div class="t15" style="font-size:17px">How Credybara works</div>
-                  <div class="t12">Free US loan marketplace · Soft check only</div>
+                  <div class="t15" style="font-size:18px;font-family:Manrope,sans-serif;font-weight:800">How Credybara works</div>
+                  <div class="t12" style="margin-top:2px">Direct US loan marketplace · Free & soft check only</div>
                 </div>
                 <button class="icon-btn" data-act="close-guide" aria-label="Close"><span class="ms">close</span></button>
               </div>
-              <div class="tray">
-                <div class="rcard">
-                  <span class="step-pill">1</span>
-                  <span class="grow"><b>Set your loan plan</b><small>Goal, amount, repayment priority & self-reported credit (~60 sec).</small></span>
+              <div class="timeline">
+                <div class="tl-item">
+                  <span class="tl-num">01</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><b>Set your loan plan</b><span class="tl-meta">~60 sec</span></div>
+                    <p>Pick your goal, loan amount, repayment priority, and self-reported credit tier.</p>
+                  </div>
                 </div>
-                <div class="rcard">
-                  <span class="step-pill">2</span>
-                  <span class="grow"><b>Compare real examples upfront</b><small>See estimated monthly payment, APR, and total cost side by side.</small></span>
+                <div class="tl-item">
+                  <span class="tl-num">02</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><b>Compare examples side by side</b><span class="tl-meta">Upfront APR</span></div>
+                    <p>Review estimated monthly payments, APR, and total repayment before choosing lenders.</p>
+                  </div>
                 </div>
-                <div class="rcard">
-                  <span class="step-pill">3</span>
-                  <span class="grow"><b>Soft credit check with chosen lenders</b><small>Checking real prequalified options never hurts your credit score.</small></span>
+                <div class="tl-item">
+                  <span class="tl-num">03</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><b>Soft check with chosen lenders</b><span class="tl-meta">0 score impact</span></div>
+                    <p>Check real prequalified offers across direct US lenders without hurting your score.</p>
+                  </div>
                 </div>
-                <div class="rcard">
-                  <span class="step-pill">4</span>
-                  <span class="grow"><b>Finish on the lender's site</b><small>Review final TILA terms and sign only if an offer fits your budget.</small></span>
+                <div class="tl-item">
+                  <span class="tl-num">04</span>
+                  <div class="tl-body">
+                    <div class="tl-head"><b>Finish on the lender's site</b><span class="tl-meta">No obligation</span></div>
+                    <p>Inspect final federal TILA disclosures and sign only if an offer fits your budget.</p>
+                  </div>
                 </div>
               </div>
-              <div class="assure"><span class="ms">verified_user</span><span>No hidden fees · You stay in control at every step</span></div>
               <button class="btn-p" data-act="close-guide">Got it</button>
             </div>
             ${gestureBar()}
@@ -1218,10 +1230,12 @@
                   <button class="btn-o" data-act="open-lender" data-val="LoneStar Direct (TX)">Open <span class="ms">open_in_new</span></button>
                 </div>
               </div>
-              <div class="rcard">
-                <span class="ico-soft mint"><span class="ms">verified_user</span></span>
-                <span class="grow"><b>Save these 2 offers for 7 days</b><small>Re-open anytime without re-entering info</small></span>
-                <button class="btn-o" data-go="26">Save</button>
+              <div class="list-group">
+                <div class="list-row">
+                  <span class="l-ic g"><span class="ms">verified_user</span></span>
+                  <span class="grow"><b>Save these 2 offers for 7 days</b><small>Re-open anytime without re-entering info</small></span>
+                  <button class="btn-o" data-go="26">Save</button>
+                </div>
               </div>
             </main>
             ${gestureBar()}
@@ -1316,19 +1330,19 @@
                 <h2>No matching offers right now</h2>
                 <p>None of our direct lenders could match this request today. Your credit score was not affected.</p>
               </div>
-              <div class="tray">
-                <button class="rcard" data-act="retry-1500">
-                  <span class="ico-soft mint"><span class="ms">trending_down</span></span>
+              <div class="list-group">
+                <button class="list-row" data-act="retry-1500">
+                  <span class="l-ic g"><span class="ms">trending_down</span></span>
                   <span class="grow"><b>Try a smaller amount ($1,500)</b><small>Smaller loan requests match more lenders</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
-                <button class="rcard" data-go="14">
-                  <span class="ico-soft"><span class="ms">description</span></span>
+                <button class="list-row" data-go="14">
+                  <span class="l-ic"><span class="ms">description</span></span>
                   <span class="grow"><b>Review your income & details</b><small>Include all verifiable household income</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
-                <button class="rcard" data-act="nfcc">
-                  <span class="ico-soft"><span class="ms">verified_user</span></span>
+                <button class="list-row" data-act="nfcc">
+                  <span class="l-ic"><span class="ms">verified_user</span></span>
                   <span class="grow"><b>Free nonprofit credit help (NFCC)</b><small>Independent budgeting & debt guidance</small></span>
                   <span class="ms chev">open_in_new</span>
                 </button>
@@ -1360,19 +1374,19 @@
                 </div>
               </div>
               <div class="sec-h"><span>Disclosures, privacy & support</span></div>
-              <div class="tray">
-                <button class="rcard" data-act="open-disc">
-                  <span class="ico-soft"><span class="ms">percent</span></span>
+              <div class="list-group">
+                <button class="list-row" data-act="open-disc">
+                  <span class="l-ic"><span class="ms">percent</span></span>
                   <span class="grow"><b>Rates, APR & example</b><small>5.99% – 35.99% APR · 61 days – 60 mos</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
-                <button class="rcard" data-act="open-guide">
-                  <span class="ico-soft"><span class="ms">help</span></span>
+                <button class="list-row" data-act="open-guide">
+                  <span class="l-ic"><span class="ms">help</span></span>
                   <span class="grow"><b>How Credybara works</b><small>Step-by-step marketplace guide</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
-                <button class="rcard" data-go="16">
-                  <span class="ico-soft"><span class="ms">description</span></span>
+                <button class="list-row" data-go="16">
+                  <span class="l-ic"><span class="ms">description</span></span>
                   <span class="grow"><b>FCRA, Terms & Privacy</b><small>Do Not Sell or Share My Info</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
@@ -1402,38 +1416,41 @@
                   <span class="badge ok">Verified</span>
                 </div>
               </div>
-              <button class="rcard" data-go="36">
-                <span class="ico-soft mint"><span class="ms">receipt_long</span></span>
-                <span class="grow"><b>My saved applications</b><small>$3,000 · Pay off cards · 2 accepted (6d left)</small></span>
-                <span class="ms chev">chevron_right</span>
-              </button>
+              <div class="list-group">
+                <button class="list-row" data-go="36">
+                  <span class="mono-stack"><i style="background:var(--cedar)">C</i><i style="background:var(--lone)">L</i></span>
+                  <span class="grow"><b>$3,000 · Pay off cards</b><small>2 accepted offers · 6 days left</small></span>
+                  <span class="stat-dot ok">Active</span>
+                  <span class="ms chev">chevron_right</span>
+                </button>
+              </div>
               <div class="sec-h"><span>Security & alerts</span></div>
-              <div class="tray">
-                <button class="rcard" data-act="toggle-bio">
-                  <span class="ico-soft"><span class="ms">fingerprint</span></span>
+              <div class="list-group">
+                <button class="list-row" data-act="toggle-bio">
+                  <span class="l-ic"><span class="ms">fingerprint</span></span>
                   <span class="grow"><b>Biometric unlock</b><small>Android fingerprint or face unlock</small></span>
                   <span class="switch ${S.bioOn ? 'on' : ''}"></span>
                 </button>
-                <button class="rcard" data-act="toggle-push">
-                  <span class="ico-soft"><span class="ms">notifications</span></span>
+                <button class="list-row" data-act="toggle-push">
+                  <span class="l-ic"><span class="ms">notifications</span></span>
                   <span class="grow"><b>7-day offer expiry alerts</b><small>Notify 24h before accepted offers expire</small></span>
                   <span class="switch ${S.pushOn ? 'on' : ''}"></span>
                 </button>
-                <button class="rcard" data-act="toggle-remind">
-                  <span class="ico-soft"><span class="ms">mail</span></span>
+                <button class="list-row" data-act="toggle-remind">
+                  <span class="l-ic"><span class="ms">mail</span></span>
                   <span class="grow"><b>Comparison copy emails</b><small>Send draft link & lender summary</small></span>
                   <span class="switch ${S.remindOn ? 'on' : ''}"></span>
                 </button>
               </div>
               <div class="sec-h"><span>Disclosures & support</span></div>
-              <div class="tray">
-                <button class="rcard" data-act="open-disc">
-                  <span class="ico-soft"><span class="ms">percent</span></span>
+              <div class="list-group">
+                <button class="list-row" data-act="open-disc">
+                  <span class="l-ic"><span class="ms">percent</span></span>
                   <span class="grow"><b>Rates, APR & example</b><small>5.99% – 35.99% APR · Disclosures</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
-                <button class="rcard" data-go="16">
-                  <span class="ico-soft"><span class="ms">privacy_tip</span></span>
+                <button class="list-row" data-go="16">
+                  <span class="l-ic"><span class="ms">privacy_tip</span></span>
                   <span class="grow"><b>Privacy & Do Not Sell</b><small>CCPA & state privacy opt-out</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
@@ -1703,27 +1720,36 @@
           <div class="scrim" data-act="close-disc"></div>
           <div class="sheet" style="max-height:84%">
             <div class="handle"></div>
-            <div style="padding:14px 18px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px">
+            <div style="padding:14px 20px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
               <div class="row">
                 <img src="assets/v3-score-gauge.png" alt="" style="width:28px;height:28px;object-fit:contain" />
                 <div class="grow">
-                  <div class="t15" style="font-size:17px">Your credit score stays intact</div>
-                  <div class="t12">Soft check & marketplace disclosures</div>
+                  <div class="t15" style="font-size:18px;font-family:Manrope,sans-serif;font-weight:800">Your credit score stays intact</div>
+                  <div class="t12" style="margin-top:2px">Soft check & marketplace disclosures</div>
                 </div>
                 <button class="icon-btn" data-act="close-disc" aria-label="Close"><span class="ms">close</span></button>
               </div>
-              <div class="tray">
-                <div class="rcard">
-                  <span class="ico-soft mint"><span class="ms">verified_user</span></span>
-                  <span class="grow"><b>Soft credit inquiry only</b><small>Checking prequalified options on Credybara never lowers your credit score.</small></span>
+              <div class="fact-ledger">
+                <div class="fact-row">
+                  <div class="fact-k">0 pts<small>Soft pull</small></div>
+                  <div class="fact-v">
+                    <b>Soft credit inquiry only</b>
+                    <p>Checking prequalified options on Credybara never lowers your credit score.</p>
+                  </div>
                 </div>
-                <div class="rcard">
-                  <span class="ico-soft"><span class="ms">shield</span></span>
-                  <span class="grow"><b>US loan marketplace, not a lender</b><small>Free to compare. Direct lenders set final APR, fees, and repayment schedules.</small></span>
+                <div class="fact-row">
+                  <div class="fact-k">$0 fee<small>Marketplace</small></div>
+                  <div class="fact-v">
+                    <b>Free to compare · Not a lender</b>
+                    <p>Direct US lenders set final APR, origination fees, and repayment schedules.</p>
+                  </div>
                 </div>
-                <div class="rcard">
-                  <span class="ico-soft"><span class="ms">percent</span></span>
-                  <span class="grow"><b>APR 5.99% – 35.99% · 61d – 60 mos</b><small>Example: $3,000 over 24 mos at 18.90% APR ($120 fee) = $146/mo ($3,504 total).</small></span>
+                <div class="fact-row">
+                  <div class="fact-k">5.99%–<br />35.99%<small>61d – 60 mos</small></div>
+                  <div class="fact-v">
+                    <b>Representative APR example</b>
+                    <p>$3,000 over 24 mos at 18.90% APR ($120 fee) = $146/mo ($3,504 total).</p>
+                  </div>
                 </div>
               </div>
               <button class="btn-p" data-act="close-disc">Got it</button>
