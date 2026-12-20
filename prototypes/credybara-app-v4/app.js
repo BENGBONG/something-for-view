@@ -1,4 +1,4 @@
-/* Credybara Android App V4 · Launch Edition (Zero AI · 100% Web Flow Parity) */
+/* Credybara Android App V4 · Launch Edition (Zero AI · 100% Web Flow Parity · Unified Design System) */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const app = $('#app');
@@ -35,6 +35,7 @@
   ];
 
   const PAY_FREQS = ['Weekly', 'Every 2 weeks', 'Twice a month', 'Monthly'];
+  const TX_STATES = ['TX · Texas', 'CA · California', 'FL · Florida', 'NY · New York'];
 
   const EMAIL_TYPOS = {
     'gmial.com': 'gmail.com',
@@ -63,12 +64,12 @@
     {
       name: '1 · 启动与首页四态',
       items: [
-        ['01', '启动页 · 持盾徽章'],
+        ['01', '启动页 · 品牌开屏'],
         ['02', '首页 · 新用户探索'],
         ['03', '首页 · 草稿续填'],
         ['04', '首页 · 报价生效'],
         ['05', '首页 · 报价已过期'],
-        ['06', '流程指南 · How it works'],
+        ['06', '流程说明弹窗（点首页 Guide 或顶栏 ?）'],
       ],
     },
     {
@@ -97,32 +98,32 @@
         ['17', 'Step 6 · 预审轮询等待'],
         ['18', 'Step 6 · 预审结果多选'],
         ['19', 'Step 6 · 德州直连补充资料'],
-        ['20', 'Step 6 · 投递结果与 5s 跳转'],
+        ['20', '结果页 · 机构已受理与跳转'],
         ['21', '机构承接 · Chrome Custom Tab'],
         ['22', '兜底 A · 合作贷超推荐'],
         ['23', '兜底 B · 全拒无贷超自救'],
       ],
     },
     {
-      name: '5 · 账户与生物识别',
+      name: '5 · 账户与登录（初版简洁版）',
       items: [
         ['24', '账户 · 未登录访客'],
         ['25', '账户 · 已登录'],
         ['26', '注册 · 发送验证码前'],
         ['27', '注册 · 验证码倒计时（42s）'],
         ['28', '注册 · 重发验证码（无框）'],
-        ['29', '开启指纹与面容'],
-        ['30', '登录 · BiometricPrompt'],
-        ['31', '找回密码 · 邮件已发送'],
+        ['29', '登录 · 邮箱密码登录'],
+        ['30', '找回密码 · 邮件已发送'],
       ],
     },
     {
-      name: '6 · 异常、披露抽屉与历史明细',
+      name: '6 · 挽留弹窗、异常、披露与历史',
       items: [
+        ['31', '挽留弹窗 · 返回终止流程确认'],
         ['32', '异常 · 连接超时'],
         ['33', '异常 · 预审无匹配'],
         ['34', '异常 · 表单校验报错'],
-        ['35', '弹窗 · 软查询 0 扣分披露'],
+        ['35', '披露弹窗（点首页 Disclosures 或账户费率）'],
         ['36', '历史比价详情 · Saved Offers'],
       ],
     },
@@ -132,6 +133,7 @@
     s: '01',
     guideBg: '02',
     discBg: '02',
+    exitBg: '08',
     prevBg: '04',
     purpose: 'Pay off cards',
     amount: 3000,
@@ -160,7 +162,7 @@
     consent: true,
     txIdType: "Driver's license",
     txIdNum: '38491027',
-    txState: 'TX',
+    txStateIdx: 0,
     txAcctType: 'Checking',
     txRouting: '111000025',
     txAcctNum: '8820194829',
@@ -174,7 +176,6 @@
     countdown: 5,
     countdownPaused: false,
     signedIn: false,
-    bioOn: true,
     pushOn: true,
     remindOn: true,
     regEmail: 'alex.rivera@gmail.com',
@@ -182,7 +183,6 @@
     regAgree: true,
     otp: '482916',
     otpSec: 42,
-    bioSheetOpen: true,
     dirJump: false,
   });
 
@@ -233,6 +233,7 @@
   }
 
   function toast(msg) {
+    if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add('show');
     clearTimeout(toastT);
@@ -243,10 +244,10 @@
     clearTimers();
     if (id === '06' && S.s !== '06') S.guideBg = S.s;
     if (id === '35' && S.s !== '35') S.discBg = S.s;
+    if (id === '31' && S.s !== '31') S.exitBg = S.s;
     if (id === '36' && ['04', '05', '25'].includes(S.s)) S.prevBg = S.s;
     if (id === '20') { S.countdown = 5; S.countdownPaused = false; }
     if (id === '27') { S.otpSec = 42; }
-    if (id === '30') { S.bioSheetOpen = true; }
     if (id === '10' && !opts.keepEmail && !S.emailInput) {
       S.emailInput = S.email || 'alex.rivera@gmial.com';
     }
@@ -278,15 +279,11 @@
         <img src="assets/credybara-mascot.png" alt="Credybara" />
         <span>Credybara</span>
       </div>
-      <button class="score-guard" data-act="open-disc" aria-label="No credit impact disclosures">
-        <img src="assets/v3-score-gauge.png" alt="" />
-        <span>No credit impact</span>
-      </button>
     </header>`;
 
-  const flowBar = (title, sub, backTo, showHelp = true) => `
+  const flowBar = (title, sub, backAttr, showHelp = true) => `
     <header class="flowbar">
-      <button class="icon-btn" data-go="${backTo}" aria-label="Back"><span class="ms">arrow_back</span></button>
+      <button class="icon-btn" ${backAttr} aria-label="Back"><span class="ms">arrow_back</span></button>
       <div class="flow-title">
         ${sub ? `<div class="avatar s32"><img src="assets/credybara-mascot.png" alt="Bara" /></div>` : ''}
         <div class="t ${sub ? '' : 'plain'}">
@@ -295,7 +292,7 @@
         </div>
       </div>
       ${showHelp
-        ? `<button class="icon-btn sub" data-act="open-guide" aria-label="How it works"><span class="ms">help</span></button>`
+        ? `<button class="icon-btn sub" data-act="open-guide" aria-label="How Credybara works"><span class="ms">help</span></button>`
         : `<div style="width:44px"></div>`}
     </header>`;
 
@@ -318,7 +315,7 @@
   const legalFooter = () => `
     <p class="legal">
       61 days – 60 mos · 5.99% – 35.99% APR · <a href="javascript:void(0)" data-act="open-disc">Disclosures ›</a><br />
-      Representative example: $3,000 over 24 mos at 18.90% APR ($120 fee) = $146/mo ($3,504 total). Credybara is a US loan marketplace, not a lender.
+      Representative example: $2,000 over 24 mos at 19.9% APR ($0 fee) = $101.69/mo ($2,440.56 total). Credybara is a US loan marketplace, not a lender.
     </p>`;
 
   const bottomNav = (active) => `
@@ -336,10 +333,19 @@
       ${gestureBar()}
     </div>`;
 
+  const doneRow = (label, value, editTo) => `
+    <div class="done-row">
+      <span class="ms">check_circle</span>
+      <span class="dk">${esc(label)}</span>
+      <span class="dv">${esc(value)}</span>
+      <button class="de" data-go="${editTo}">Edit</button>
+    </div>`;
+
   /* ---------- Screen Renderers ---------- */
   function renderScreen(id) {
     const cedar = calcLoan(S.amount, 18.9, 24);
     const bright = calcLoan(S.amount, 24.99, 24);
+    const txStateLabel = TX_STATES[S.txStateIdx] || TX_STATES[0];
 
     switch (id) {
       /* ===== 01 · Splash ===== */
@@ -348,21 +354,18 @@
           <div class="scr splash" data-go="02">
             ${statusBar()}
             <div class="splash-center">
-              <img class="splash-crest" src="assets/v3-splash-crest.png" alt="Credybara" />
+              <img class="splash-crest" src="assets/credybara-mascot.png" alt="Credybara" />
               <div class="splash-word">Credybara</div>
-              <div class="splash-sub">Direct US personal loan marketplace<br />Compare real options at your own pace</div>
+              <div class="splash-sub">Compare direct US personal loans<br />at your own pace</div>
             </div>
             <div class="splash-foot">
               <div class="splash-loader"><i></i></div>
-              <div class="splash-badge">
-                <img src="assets/v3-score-gauge.png" alt="" />
-                <span>Soft check only · $500–$35,000</span>
-              </div>
+              <div class="splash-note">Soft check only · Free to compare</div>
             </div>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 02 · Home · New User ===== */
+      /* ===== 02 · Home · New User (Unified Purpose Selection Card) ===== */
       case '02':
         return `
           <div class="scr">
@@ -370,7 +373,7 @@
             ${homeAppBar()}
             <main class="chat home" style="gap:11px">
               ${baraMsg(`Hi, I'm Bara. Compare direct US lenders in 2 minutes.<span class="sub-q">What do you need a loan for?</span>`)}
-              <div class="home-purp">
+              <div class="home-purp-card">
                 <div class="pgrid">
                   ${PURPOSES.map((p) => `
                     <button class="pcard" data-act="pick-purpose" data-val="${esc(p.label)}" data-def="${p.def}">
@@ -393,7 +396,7 @@
                 <span class="how-cols">
                   <span class="how-st"><img src="assets/how-1-plan.png" alt="" /><small>Set plan</small></span>
                   <span class="how-sep">›</span>
-                  <span class="how-st"><img src="assets/how-2-compare.png" alt="" /><small>Compare APR</small></span>
+                  <span class="how-st"><img src="assets/how-2-compare.png" alt="" /><small>Compare options</small></span>
                   <span class="how-sep">›</span>
                   <span class="how-st"><img src="assets/how-3-direct.png" alt="" /><small>Sign direct</small></span>
                 </span>
@@ -410,7 +413,7 @@
             ${statusBar()}
             ${homeAppBar()}
             <main class="chat home">
-              ${baraMsg(`Welcome back. Pick up right where you left off — your draft is saved on this Android phone.`, { label: true })}
+              ${baraMsg(`Welcome back. Pick up right where you left off — your draft is saved on this Android phone.`)}
               <div class="card pad">
                 <div class="row">
                   <div class="grow">
@@ -426,7 +429,7 @@
                   <div class="divi"></div>
                   <div class="row"><span class="t12 grow">Next up</span><b class="t12" style="color:var(--green)">Phone & address (~1 min)</b></div>
                 </div>
-                <button class="btn-p" data-act="resume-draft">Continue $1,200 request <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-act="resume-draft">Continue $1,200 request</button>
               </div>
               <button class="btn-x mute" data-go="02">Start a new loan check instead</button>
               ${legalFooter()}
@@ -441,7 +444,7 @@
             ${statusBar()}
             ${homeAppBar()}
             <main class="chat home">
-              ${baraMsg(`2 direct lenders accepted your ${fmt$(S.amount)} request. Valid for 6 more days — finish directly on the lender's site.`, { label: true })}
+              ${baraMsg(`2 direct lenders accepted your ${fmt$(S.amount)} request. Valid for 6 more days — finish directly on the lender's site.`)}
               <div class="card pad">
                 <div class="row">
                   <div class="grow">
@@ -488,14 +491,14 @@
             ${bottomNav('home')}
           </div>`;
 
-      /* ===== 05 · Home · Offers Expired ===== */
+      /* ===== 05 · Home · Offers Expired (Aligned to Web /flow?fresh=1) ===== */
       case '05':
         return `
           <div class="scr">
             ${statusBar()}
             ${homeAppBar()}
             <main class="chat home">
-              ${baraMsg(`Welcome back, Alex. Your Nov 28 estimates have expired — re-checking takes 1 tap and still won't hurt your credit.`, { label: true })}
+              ${baraMsg(`Welcome back, Alex. Your Nov 28 estimates have expired — start a fresh check anytime without hurting your credit.`)}
               <div class="card pad">
                 <div class="row">
                   <div class="grow">
@@ -504,9 +507,8 @@
                   </div>
                   <span class="badge neutral">Expired</span>
                 </div>
-                <div class="t12" style="line-height:1.45">Lender rates update weekly and expired quotes are never renewed automatically.</div>
-                <button class="btn-p" data-go="11">Check current $3,000 options <span class="ms">arrow_forward</span></button>
-                <button class="btn-x" data-go="02">Or change loan amount & goal</button>
+                <div class="t12" style="line-height:1.45">Saved summaries expire after 7 days and are never renewed automatically. Starting a fresh check takes ~2 minutes.</div>
+                <button class="btn-p" data-go="02">Check current options</button>
               </div>
               <div class="sec-h"><span>Past activity</span><small>Saved 7+ days</small></div>
               <div class="list-group">
@@ -528,7 +530,7 @@
             ${bottomNav('home')}
           </div>`;
 
-      /* ===== 06 · FlowGuide Sheet ("How it works") ===== */
+      /* ===== 06 · FlowGuide Sheet ("How Credybara works") ===== */
       case '06': {
         const bg = renderScreen(S.guideBg && S.guideBg !== '06' ? S.guideBg : '02');
         return `
@@ -580,23 +582,19 @@
           </div>`;
       }
 
-      /* ===== 07 · Step 1 · Amount ===== */
+      /* ===== 07 · Step 1 · Amount (No Redundant Header, Back Triggers Retention) ===== */
       case '07': {
         const pct = Math.round(((S.amount - 500) / (35000 - 500)) * 100);
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 1 of 6 · Amount', '02')}
+            ${flowBar('Bara', 'Step 1 of 6 · Amount', 'data-act="try-exit"')}
             ${progress(1)}
             <main class="chat">
               ${userMsg(S.purpose, '02')}
               ${baraMsg(`Got it — ${esc(S.purpose.toLowerCase())}. How much would you like to borrow?`)}
               <div class="ans">
                 <div class="card pad">
-                  <div class="row">
-                    <span class="t13 grow">Loan amount</span>
-                    <span class="t12">$500 – $35,000</span>
-                  </div>
                   <div class="stepper">
                     <button class="step-btn" data-act="amt-step" data-delta="-500" aria-label="Decrease amount"><span class="ms">remove</span></button>
                     <div class="amt"><b id="amt-val">${fmt$(S.amount)}</b></div>
@@ -610,7 +608,7 @@
                     ${[1000, 3000, 5000, 10000].map((v) => `
                       <button class="chip ${S.amount === v ? 'sel' : ''}" data-act="amt-set" data-val="${v}">${fmt$(v)}</button>`).join('')}
                   </div>
-                  <button class="btn-p" data-go="08">Continue with ${fmt$(S.amount)} <span class="ms">arrow_forward</span></button>
+                  <button class="btn-p" data-go="08">Continue with ${fmt$(S.amount)}</button>
                 </div>
                 <div class="assure"><span class="ms">verified_user</span><span>You can adjust your amount anytime before submitting.</span></div>
               </div>
@@ -624,7 +622,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 2 of 6 · Priority', '07')}
+            ${flowBar('Bara', 'Step 2 of 6 · Priority', 'data-go="07"')}
             ${progress(2)}
             <main class="chat">
               ${userMsg(`${S.purpose} · ${fmt$(S.amount)}`, '07')}
@@ -655,7 +653,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 3 of 6 · Credit', '08')}
+            ${flowBar('Bara', 'Step 3 of 6 · Credit', 'data-go="08"')}
             ${progress(3)}
             <main class="chat">
               ${userMsg(S.priority, '08')}
@@ -680,13 +678,13 @@
             ${gestureBar()}
           </div>`;
 
-      /* ===== 10 · Step 3b · EmailCard (Web Parity + Typo Suggestion) ===== */
+      /* ===== 10 · Step 3b · EmailCard (Neutral Warm Typo Pill + Clean Fix) ===== */
       case '10': {
         const typo = getEmailTypo(S.emailInput);
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 3 of 6 · Comparison copy', '09')}
+            ${flowBar('Bara', 'Step 3 of 6 · Comparison copy', 'data-go="09"')}
             ${progress(3)}
             <main class="chat">
               ${userMsg(`${S.credit} credit`, '09')}
@@ -701,12 +699,12 @@
                     </div>
                     ${typo ? `
                       <button class="typo-pill" data-act="fix-email" data-val="${esc(typo)}">
-                        <span class="ms" style="font-size:16px">check_circle</span>
-                        <span>Did you mean <u>${esc(typo)}</u>? Tap to fix</span>
+                        <span>Did you mean <b>${esc(typo)}</b>?</span>
+                        <span class="fix-tag">Fix</span>
                       </button>` : ''}
                     ${S.emailErr ? `<div class="emsg"><span class="ms">error</span><span>${esc(S.emailErr)}</span></div>` : ''}
                   </div>
-                  <button class="btn-p" data-act="submit-email">Show my comparison <span class="ms">arrow_forward</span></button>
+                  <button class="btn-p" data-act="submit-email">Show my comparison</button>
                 </div>
                 <div class="assure"><span class="ms">lock</span><span>So you never lose your spot · Unsubscribe anytime.</span></div>
               </div>
@@ -723,7 +721,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 4 of 6 · Examples', '10')}
+            ${flowBar('Bara', 'Step 4 of 6 · Examples', 'data-go="10"')}
             ${progress(4)}
             <main class="chat">
               <div class="receipt-bar">
@@ -785,7 +783,7 @@
                 </button>
 
                 <button class="btn-p" ${S.picked.length ? '' : 'disabled'} data-go="12">
-                  Check real options (${S.picked.length}) <span class="ms">arrow_forward</span>
+                  Check real options (${S.picked.length})
                 </button>
                 <div class="foot">Illustrative examples only — not an offer. Checking real options uses a soft credit pull with zero score impact.</div>
               </div>
@@ -799,7 +797,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 5 of 6 · About you', '11')}
+            ${flowBar('Bara', 'Step 5 of 6 · About you', 'data-go="11"')}
             ${progress(5)}
             <main class="chat">
               ${baraMsg(`Next, a few quick details for your ${S.picked.length || 2} chosen lenders — starting with who you are.`)}
@@ -831,25 +829,23 @@
                   </div>
                   <div class="help">Required by federal law under the Military Lending Act (MLA).</div>
                 </div>
-                <button class="btn-p" data-go="13">Continue to phone & home <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-go="13">Continue to phone & home</button>
               </div>
               <div class="assure"><span class="ms">lock</span><span>Encrypted with 256-bit TLS · Never sold to spam lists.</span></div>
             </main>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 13 · Step 5 (2/3) · Phone & Home ===== */
+      /* ===== 13 · Step 5 (2/3) · Phone & Home (Sleek Completed Summary) ===== */
       case '13':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 5 of 6 · Phone & home', '12')}
+            ${flowBar('Bara', 'Step 5 of 6 · Phone & home', 'data-go="12"')}
             ${progress(5)}
             <main class="chat">
-              <div class="rcard">
-                <span class="ico-soft mint"><span class="ms">check</span></span>
-                <span class="grow"><b>1/3 · About you</b><small>${esc(S.firstName)} ${esc(S.lastName)} · DOB ${esc(S.dob)} · Non-military</small></span>
-                <button class="edit-pill" data-go="12">Edit</button>
+              <div class="done-group">
+                ${doneRow('About you', `${S.firstName} ${S.lastName} · ${S.dob}`, '12')}
               </div>
               <div class="card pad">
                 <div class="row">
@@ -879,29 +875,23 @@
                   </div>
                 </div>
                 <div class="help">By continuing, you consent to receive service calls or texts from Credybara and your chosen lenders regarding this request. Message & data rates may apply.</div>
-                <button class="btn-p" data-go="14">Continue to income <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-go="14">Continue to income</button>
               </div>
             </main>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 14 · Step 5 (3/3) · Income ===== */
+      /* ===== 14 · Step 5 (3/3) · Income (Sleek Unified Completed Summary) ===== */
       case '14':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 5 of 6 · Income', '13')}
+            ${flowBar('Bara', 'Step 5 of 6 · Income', 'data-go="13"')}
             ${progress(5)}
             <main class="chat">
-              <div class="rcard">
-                <span class="ico-soft mint"><span class="ms">check</span></span>
-                <span class="grow"><b>1/3 · About you</b><small>${esc(S.firstName)} ${esc(S.lastName)} · DOB ${esc(S.dob)}</small></span>
-                <button class="edit-pill" data-go="12">Edit</button>
-              </div>
-              <div class="rcard">
-                <span class="ico-soft mint"><span class="ms">check</span></span>
-                <span class="grow"><b>2/3 · Phone & home</b><small>${esc(S.phone)} · ${esc(S.city)}, ${esc(S.state)} ${esc(S.zip)}</small></span>
-                <button class="edit-pill" data-go="13">Edit</button>
+              <div class="done-group">
+                ${doneRow('About you', `${S.firstName} ${S.lastName} · ${S.dob}`, '12')}
+                ${doneRow('Phone & home', `${S.phone} · ${S.city}, ${S.state}`, '13')}
               </div>
               <div class="card pad">
                 <div class="row">
@@ -927,7 +917,7 @@
                       <button class="chip ${S.payFreq === fq ? 'sel' : ''}" data-act="set-freq" data-val="${esc(fq)}">${esc(fq)}</button>`).join('')}
                   </div>
                 </div>
-                <button class="btn-p" data-go="15">Review & authorize <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-go="15">Review & authorize</button>
               </div>
             </main>
             ${gestureBar()}
@@ -938,28 +928,19 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 5 of 6 · Soft check', '14')}
+            ${flowBar('Bara', 'Step 5 of 6 · Soft check', 'data-go="14"')}
             ${progress(5)}
             <main class="chat">
               ${baraMsg(`Almost done. Review your saved info and authorize a soft check — your credit score won't be affected.`)}
-              <div class="tray">
-                <div class="rcard">
-                  <span class="grow"><b>About you</b><small>${esc(S.firstName)} ${esc(S.lastName)} · DOB ${esc(S.dob)} · ${S.military === 'No' ? 'Non-military' : 'Military'}</small></span>
-                  <button class="edit-pill" data-go="12">Edit</button>
-                </div>
-                <div class="rcard">
-                  <span class="grow"><b>Phone & home</b><small>${esc(S.phone)} · ${esc(S.city)}, ${esc(S.state)} ${esc(S.zip)}</small></span>
-                  <button class="edit-pill" data-go="13">Edit</button>
-                </div>
-                <div class="rcard">
-                  <span class="grow"><b>Income</b><small>$${esc(S.income)}/mo · ${esc(S.payFreq)} · ${esc(S.employer)}</small></span>
-                  <button class="edit-pill" data-go="14">Edit</button>
-                </div>
+              <div class="done-group">
+                ${doneRow('About you', `${S.firstName} ${S.lastName} · ${S.dob}`, '12')}
+                ${doneRow('Phone & home', `${S.phone} · ${S.city}, ${S.state}`, '13')}
+                ${doneRow('Income', `$${S.income}/mo · ${S.payFreq}`, '14')}
               </div>
               <div class="card pad">
                 <div class="row">
                   <b class="t14 grow">Social Security number</b>
-                  <span class="badge ok"><span class="ms" style="font-size:13px">lock</span> 256-bit TLS</span>
+                  <span class="badge neutral"><span class="ms" style="font-size:13px;color:var(--green)">lock</span> 256-bit TLS</span>
                 </div>
                 <div class="field">
                   <div class="inp">
@@ -978,7 +959,7 @@
               </div>
             </main>
             <div class="dock solid">
-              <button class="btn-p" ${S.consent ? '' : 'disabled'} data-act="run-prequal">Check available options <span class="ms">arrow_forward</span></button>
+              <button class="btn-p" ${S.consent ? '' : 'disabled'} data-act="run-prequal">Check available options</button>
               ${gestureBar()}
             </div>
           </div>`;
@@ -1012,34 +993,45 @@
             ${gestureBar()}
           </div>`;
 
-      /* ===== 17 · Step 6 · Polling Wait ===== */
+      /* ===== 17 · Step 6 · Polling Wait (Unified .lcard Spec + Golden-Ratio Layout) ===== */
       case '17':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 6 of 6 · Checking', '15', false)}
+            ${flowBar('Bara', 'Step 6 of 6 · Checking', 'data-go="15"', false)}
             ${progress(6)}
-            <main class="body" style="justify-content:center">
-              <div class="state">
-                <img src="assets/state-1-checking.png" alt="" />
+            <main class="state-page">
+              <div class="state-hero" style="padding-bottom:14px">
+                <img src="assets/state-1-checking.png" alt="" style="width:116px;height:116px" />
                 <h2>Checking real options with ${S.picked.length || 2} lenders…</h2>
                 <p>Using a soft credit check — your credit score stays completely intact. Usually takes under 15 seconds.</p>
                 <div class="poll-bar"><i id="poll-fill" style="width:${S.dirJump ? '64%' : '28%'}"></i></div>
-              </div>
-              <div class="card pad14">
-                <div class="row">
-                  <div class="tile s28" style="background:var(--cedar)">C</div>
-                  <span class="t14 grow">Cedar Lending</span>
-                  <span class="badge ok">Ready</span>
+                <div style="width:100%;display:flex;flex-direction:column;gap:9px;margin-top:8px">
+                  <div class="lcard">
+                    <div class="row">
+                      <div class="tile" style="background:var(--cedar)">C</div>
+                      <div class="grow">
+                        <div class="t15">Cedar Lending</div>
+                        <div class="t12">Soft credit check complete</div>
+                      </div>
+                      <span class="stat-dot ok">Ready</span>
+                    </div>
+                  </div>
+                  <div class="lcard">
+                    <div class="row">
+                      <div class="tile" style="background:var(--lone)">L</div>
+                      <div class="grow">
+                        <div class="t15">LoneStar Direct (TX)</div>
+                        <div class="t12">Reviewing state eligibility</div>
+                      </div>
+                      <span class="badge warn">Reviewing…</span>
+                    </div>
+                  </div>
                 </div>
-                <div class="divi"></div>
-                <div class="row">
-                  <div class="tile s28" style="background:var(--lone)">L</div>
-                  <span class="t14 grow">LoneStar Direct (TX)</span>
-                  <span class="badge warn"><span class="ms" style="font-size:13px">schedule</span> Reviewing…</span>
-                </div>
               </div>
-              <button class="btn-t" data-act="resolve-poll">Check request status now</button>
+              <div class="state-actions">
+                <button class="btn-t" data-act="resolve-poll">Check request status now</button>
+              </div>
             </main>
             ${gestureBar()}
           </div>`;
@@ -1051,7 +1043,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 6 of 6 · Results', '02')}
+            ${flowBar('Bara', 'Step 6 of 6 · Results', 'data-act="try-exit"')}
             ${progress(6)}
             <main class="chat">
               ${baraMsg(`Good news — 2 direct lenders prequalified your ${fmt$(S.amount)} request. Pick which options to continue with.`)}
@@ -1094,7 +1086,7 @@
                 </div>
 
                 <button class="btn-p" ${S.resPicked.length ? '' : 'disabled'} data-act="continue-results">
-                  Continue with ${S.resPicked.length} lender${S.resPicked.length === 1 ? '' : 's'} <span class="ms">arrow_forward</span>
+                  Continue with ${S.resPicked.length} lender${S.resPicked.length === 1 ? '' : 's'}
                 </button>
                 <div class="assure"><span class="ms">verified_user</span><span>No obligation until you sign on the lender's site.</span></div>
               </div>
@@ -1103,12 +1095,12 @@
           </div>`;
       }
 
-      /* ===== 19 · Step 6 · Texas CAB Provider Details ===== */
+      /* ===== 19 · Step 6 · Texas CAB Provider Details (Single Clean Dropdown Caret) ===== */
       case '19':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 6 of 6 · TX details', '18')}
+            ${flowBar('Bara', 'Step 6 of 6 · TX details', 'data-go="18"')}
             ${progress(6)}
             <main class="chat">
               ${baraMsg(`LoneStar Direct (TX) needs 4 Texas CAB items to generate your final offer link.`)}
@@ -1119,23 +1111,20 @@
                   <span class="badge neutral">TX required</span>
                 </div>
                 <div class="chips-grid2">
-                  {ID_CHIPS}
+                  ${["Driver's license", 'Military ID', 'U.S. passport', 'Green card'].map((t) =>
+                    `<button class="chip ${S.txIdType === t ? 'sel' : ''}" data-act="set-idtype" data-val="${esc(t)}">${esc(t)}</button>`).join('')}
                 </div>
                 <div class="row">
-                  <div class="field" style="flex:1.2">
+                  <div class="field" style="flex:1.05">
                     <label for="f-idn">ID number</label>
                     <div class="inp"><input id="f-idn" type="text" value="${esc(S.txIdNum)}" /></div>
                   </div>
-                  <div class="field" style="flex:0.8">
-                    <label for="f-ids">Issuing state</label>
-                    <div class="inp">
-                      <select id="f-ids">
-                        <option value="TX" ${S.txState === 'TX' ? 'selected' : ''}>TX · Texas</option>
-                        <option value="CA" ${S.txState === 'CA' ? 'selected' : ''}>CA · California</option>
-                        <option value="FL" ${S.txState === 'FL' ? 'selected' : ''}>FL · Florida</option>
-                      </select>
-                      <span class="ms">arrow_drop_down</span>
-                    </div>
+                  <div class="field" style="flex:0.95">
+                    <label>Issuing state</label>
+                    <button type="button" class="inp" style="justify-content:space-between;text-align:left" data-act="cycle-tx-state">
+                      <span style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(txStateLabel)}</span>
+                      <span class="ms sel-caret">arrow_drop_down</span>
+                    </button>
                   </div>
                 </div>
                 <div class="divi"></div>
@@ -1184,49 +1173,54 @@
               </div>
             </main>
             <div class="dock solid">
-              <button class="btn-p" data-go="20">Send to selected lenders <span class="ms">arrow_forward</span></button>
+              <button class="btn-p" data-go="20">Send to selected lenders</button>
               ${gestureBar()}
             </div>
-          </div>`.replace('{ID_CHIPS}', ["Driver's license", 'Military ID', 'U.S. passport', 'Green card'].map((t) =>
-            `<button class="chip ${S.txIdType === t ? 'sel' : ''}" data-act="set-idtype" data-val="${esc(t)}">${esc(t)}</button>`).join(''));
+          </div>`;
 
-      /* ===== 20 · Step 6 · Delivery & Auto-Redirect ===== */
+      /* ===== 20 · Final Result · Delivery & Auto-Redirect (No Progress Bar, Unified Symmetrical .lcard, Neutral Countdown) ===== */
       case '20':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 6 of 6 · Accepted', '04', false)}
-            ${progress(6)}
-            <main class="body">
-              <div class="state">
-                <img src="assets/account-saved-vault.png" alt="" />
+            ${flowBar('Accepted offers', '', 'data-go="04"', false)}
+            <main class="body" style="padding-top:12px;gap:12px">
+              <div class="state" style="padding-top:8px">
+                <img src="assets/account-saved-vault.png" alt="" style="width:94px;height:94px" />
                 <h2>2 lenders accepted your request</h2>
-                <p>Finish directly on the lender's site to review final TILA disclosures and sign if the terms work for you.</p>
-                <div class="pill-ok" id="deliv-pill">
-                  <span class="ms">schedule</span>
-                  <span>${S.countdownPaused ? 'Auto-redirect paused' : `Opening Cedar Lending in ${S.countdown}s…`}</span>
-                </div>
+                <p>Finish on the lender's site to review final TILA disclosures and sign if the terms work for you.</p>
               </div>
-              <div class="card pad14">
+              <div class="notice-bar" id="deliv-pill">
+                <span class="nl">
+                  <span class="ms">schedule</span>
+                  <span>${S.countdownPaused ? 'Auto-redirect paused' : `Opening Cedar Lending in ${S.countdown}s`}</span>
+                </span>
+                <button data-act="toggle-pause">${S.countdownPaused ? 'Resume' : 'Pause'}</button>
+              </div>
+              <div class="lcard">
                 <div class="row">
-                  <div class="tile s32" style="background:var(--cedar)">C</div>
+                  <div class="tile" style="background:var(--cedar)">C</div>
                   <div class="grow">
-                    <div class="t14">Cedar Lending</div>
-                    <div class="t12">Est. ${fmt$(cedar.pmt)}/mo · 24 mos · 18.90% APR</div>
+                    <div class="name-row"><b class="t15">Cedar Lending</b><span class="badge ok">Accepted</span></div>
+                    <div class="t12">Fixed rate · No prepayment penalty</div>
                   </div>
-                  <span class="badge ok">Accepted</span>
                 </div>
-                <button class="btn-p" data-act="open-lender" data-val="Cedar Lending">Continue to Cedar Lending <span class="ms">open_in_new</span></button>
-                <button class="btn-x mute" data-act="toggle-pause">${S.countdownPaused ? 'Resume countdown' : 'Pause auto-redirect'}</button>
-                <div class="divi"></div>
+                <div class="mwell">
+                  <div><small>Est. monthly</small><b>${fmt$(cedar.pmt)}/mo</b></div>
+                  <div><small>Term</small><b>24 mos</b></div>
+                  <div><small>APR</small><b>18.90%</b></div>
+                </div>
+                <button class="btn-p" style="height:44px;font-size:14.5px" data-act="open-lender" data-val="Cedar Lending">Continue to Cedar Lending <span class="ms">open_in_new</span></button>
+              </div>
+              <div class="lcard">
                 <div class="row">
-                  <div class="tile s32" style="background:var(--lone)">L</div>
+                  <div class="tile" style="background:var(--lone)">L</div>
                   <div class="grow">
-                    <div class="t14">LoneStar Direct (TX)</div>
-                    <div class="t12">Final terms ready on lender site</div>
+                    <div class="name-row"><b class="t15">LoneStar Direct (TX)</b><span class="badge ok">Accepted</span></div>
+                    <div class="t12">Final APR & schedule shown on lender site</div>
                   </div>
-                  <button class="btn-o" data-act="open-lender" data-val="LoneStar Direct (TX)">Open <span class="ms">open_in_new</span></button>
                 </div>
+                <button class="btn-t" style="height:44px;font-size:14.5px" data-act="open-lender" data-val="LoneStar Direct (TX)">Continue to LoneStar <span class="ms">open_in_new</span></button>
               </div>
               <div class="list-group">
                 <div class="list-row">
@@ -1278,40 +1272,45 @@
             ${gestureBar()}
           </div>`;
 
-      /* ===== 22 · Fallback A · Partner Options ===== */
+      /* ===== 22 · Fallback A · Partner Options (Unified Individual .lcard Spec) ===== */
       case '22':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('More options', '', '02', false)}
-            <main class="body">
-              <div class="state">
-                <img src="assets/state-3-nomatch.png" alt="" />
-                <h2>Direct lenders didn't match this request</h2>
-                <p>Your credit score wasn't affected. You can explore optional US partner networks below, or try a smaller amount.</p>
-              </div>
-              <div class="sec-h"><span>Partner networks</span><small>Advertiser disclosure</small></div>
-              <div class="card pad14">
-                <div class="row">
-                  <div class="tile s32" style="background:var(--nova)">N</div>
-                  <div class="grow">
-                    <div class="t14">NovaCredit Network</div>
-                    <div class="t12">Broader credit profiles · $500 – $10,000</div>
-                  </div>
-                  <button class="btn-o" data-act="open-lender" data-val="NovaCredit Network">Visit <span class="ms">open_in_new</span></button>
+            ${flowBar('More options', '', 'data-go="02"', false)}
+            <main class="state-page">
+              <div style="flex:1;display:flex;flex-direction:column;gap:12px;padding-top:10px">
+                <div class="state" style="padding-top:4px">
+                  <img src="assets/state-3-nomatch.png" alt="" style="width:104px;height:104px" />
+                  <h2>Direct lenders didn't match this request</h2>
+                  <p>Your credit score wasn't affected. You can explore optional US partner networks below, or try a smaller amount.</p>
                 </div>
-                <div class="divi"></div>
-                <div class="row">
-                  <div class="tile s32" style="background:var(--bright)">S</div>
-                  <div class="grow">
-                    <div class="t14">Summit Direct Partners</div>
-                    <div class="t12">Flexible installment terms · Soft check</div>
+                <div class="sec-h"><span>Partner networks</span><small>Advertiser disclosure</small></div>
+                <div class="lcard">
+                  <div class="row">
+                    <div class="tile" style="background:var(--nova)">N</div>
+                    <div class="grow">
+                      <div class="t15">NovaCredit Network</div>
+                      <div class="t12">Broader credit profiles · $500 – $10,000</div>
+                    </div>
+                    <button class="btn-o" data-act="open-lender" data-val="NovaCredit Network">Visit <span class="ms">open_in_new</span></button>
                   </div>
-                  <button class="btn-o" data-act="open-lender" data-val="Summit Direct Partners">Visit <span class="ms">open_in_new</span></button>
+                </div>
+                <div class="lcard">
+                  <div class="row">
+                    <div class="tile" style="background:var(--bright)">S</div>
+                    <div class="grow">
+                      <div class="t15">Summit Direct Partners</div>
+                      <div class="t12">Flexible installment terms · Soft check</div>
+                    </div>
+                    <button class="btn-o" data-act="open-lender" data-val="Summit Direct Partners">Visit <span class="ms">open_in_new</span></button>
+                  </div>
                 </div>
               </div>
-              <button class="btn-p" data-act="retry-1500">Try a smaller amount ($1,500) <span class="ms">arrow_forward</span></button>
-              <button class="btn-x mute" data-go="02">Back to home</button>
+              <div class="state-actions">
+                <button class="btn-p" data-act="retry-1500">Try a smaller amount ($1,500)</button>
+                <button class="btn-x mute" data-go="02">Back to home</button>
+              </div>
             </main>
             ${gestureBar()}
           </div>`;
@@ -1321,31 +1320,33 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Next steps', '', '02', false)}
-            <main class="body">
-              <div class="state">
-                <img src="assets/state-3-nomatch.png" alt="" />
+            ${flowBar('Next steps', '', 'data-go="02"', false)}
+            <main class="state-page">
+              <div class="state-hero" style="padding-bottom:14px">
+                <img src="assets/state-3-nomatch.png" alt="" style="width:112px;height:112px" />
                 <h2>No matching offers right now</h2>
                 <p>None of our direct lenders could match this request today. Your credit score was not affected.</p>
+                <div class="list-group" style="width:100%;margin-top:8px">
+                  <button class="list-row" data-act="retry-1500">
+                    <span class="l-ic g"><span class="ms">trending_down</span></span>
+                    <span class="grow"><b>Try a smaller amount ($1,500)</b><small>Smaller loan requests match more lenders</small></span>
+                    <span class="ms chev">chevron_right</span>
+                  </button>
+                  <button class="list-row" data-go="14">
+                    <span class="l-ic"><span class="ms">description</span></span>
+                    <span class="grow"><b>Review your income & details</b><small>Include all verifiable household income</small></span>
+                    <span class="ms chev">chevron_right</span>
+                  </button>
+                  <button class="list-row" data-act="nfcc">
+                    <span class="l-ic"><span class="ms">verified_user</span></span>
+                    <span class="grow"><b>Free nonprofit credit help (NFCC)</b><small>Independent budgeting & debt guidance</small></span>
+                    <span class="ms chev">open_in_new</span>
+                  </button>
+                </div>
               </div>
-              <div class="list-group">
-                <button class="list-row" data-act="retry-1500">
-                  <span class="l-ic g"><span class="ms">trending_down</span></span>
-                  <span class="grow"><b>Try a smaller amount ($1,500)</b><small>Smaller loan requests match more lenders</small></span>
-                  <span class="ms chev">chevron_right</span>
-                </button>
-                <button class="list-row" data-go="14">
-                  <span class="l-ic"><span class="ms">description</span></span>
-                  <span class="grow"><b>Review your income & details</b><small>Include all verifiable household income</small></span>
-                  <span class="ms chev">chevron_right</span>
-                </button>
-                <button class="list-row" data-act="nfcc">
-                  <span class="l-ic"><span class="ms">verified_user</span></span>
-                  <span class="grow"><b>Free nonprofit credit help (NFCC)</b><small>Independent budgeting & debt guidance</small></span>
-                  <span class="ms chev">open_in_new</span>
-                </button>
+              <div class="state-actions">
+                <button class="btn-t" data-go="02">Back to home</button>
               </div>
-              <button class="btn-t" data-go="02">Back to home</button>
             </main>
             ${gestureBar()}
           </div>`;
@@ -1368,7 +1369,7 @@
                 </div>
                 <div class="row" style="width:100%">
                   <button class="btn-p" style="flex:1;height:46px" data-go="26">Create account</button>
-                  <button class="btn-t" style="flex:1;height:46px" data-go="30">Log in</button>
+                  <button class="btn-t" style="flex:1;height:46px" data-go="29">Log in</button>
                 </div>
               </div>
               <div class="sec-h"><span>Disclosures, privacy & support</span></div>
@@ -1394,7 +1395,7 @@
             ${bottomNav('account')}
           </div>`;
 
-      /* ===== 25 · Account · Signed In ===== */
+      /* ===== 25 · Account · Signed In (No Biometrics for V4 Launch) ===== */
       case '25':
         return `
           <div class="scr">
@@ -1406,7 +1407,7 @@
             <main class="body">
               <div class="card pad14">
                 <div class="row">
-                  <div class="ico-soft mint"><span class="ms">verified</span></div>
+                  <span class="l-ic g" style="width:24px"><span class="ms">verified</span></span>
                   <div class="grow">
                     <div class="t14">${esc(S.email)}</div>
                     <div class="t12">Saved summaries omit SSN & bank #</div>
@@ -1422,13 +1423,8 @@
                   <span class="ms chev">chevron_right</span>
                 </button>
               </div>
-              <div class="sec-h"><span>Security & alerts</span></div>
+              <div class="sec-h"><span>Alerts & notifications</span></div>
               <div class="list-group">
-                <button class="list-row" data-act="toggle-bio">
-                  <span class="l-ic"><span class="ms">fingerprint</span></span>
-                  <span class="grow"><b>Biometric unlock</b><small>Android fingerprint or face unlock</small></span>
-                  <span class="switch ${S.bioOn ? 'on' : ''}"></span>
-                </button>
                 <button class="list-row" data-act="toggle-push">
                   <span class="l-ic"><span class="ms">notifications</span></span>
                   <span class="grow"><b>7-day offer expiry alerts</b><small>Notify 24h before accepted offers expire</small></span>
@@ -1462,11 +1458,11 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Create account', '', '24', false)}
+            ${flowBar('Create account', '', 'data-go="24"', false)}
             <main class="body">
               <div class="seg">
                 <button class="on">Create account</button>
-                <button data-go="30">Log in</button>
+                <button data-go="29">Log in</button>
               </div>
               <div class="card pad">
                 <div>
@@ -1485,7 +1481,7 @@
                   <span class="check ${S.regAgree ? 'on' : ''}"><span class="ms">check</span></span>
                   <span>I agree to the Credybara Terms of Use and Privacy Notice.</span>
                 </button>
-                <button class="btn-p" ${S.regAgree ? '' : 'disabled'} data-go="27">Send 6-digit code <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" ${S.regAgree ? '' : 'disabled'} data-go="27">Send 6-digit code</button>
               </div>
             </main>
             ${gestureBar()}
@@ -1496,7 +1492,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Verify email', '', '26', false)}
+            ${flowBar('Verify email', '', 'data-go="26"', false)}
             <main class="body">
               <div class="card pad">
                 <div>
@@ -1511,7 +1507,7 @@
                   <span class="t12 grow">Check inbox or spam folder</span>
                   <button class="t12" id="otp-timer" data-go="28" style="color:var(--ink3);font-weight:600">Resend in ${S.otpSec}s</button>
                 </div>
-                <button class="btn-p" data-act="verify-otp">Verify & create account <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-act="verify-otp">Verify & create account</button>
                 <button class="btn-x mute" data-go="26">Change email address</button>
               </div>
             </main>
@@ -1523,7 +1519,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Verify email', '', '26', false)}
+            ${flowBar('Verify email', '', 'data-go="26"', false)}
             <main class="body">
               <div class="card pad">
                 <div>
@@ -1538,137 +1534,126 @@
                   <span class="t12 grow">Didn't get the code?</span>
                   <button class="link" style="font-size:13px" data-act="resend-code">Resend code</button>
                 </div>
-                <button class="btn-p" data-act="verify-otp">Verify & create account <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-act="verify-otp">Verify & create account</button>
                 <button class="btn-x mute" data-go="26">Change email address</button>
               </div>
             </main>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 29 · Enable Biometrics ===== */
+      /* ===== 29 · Log In (Simple Email + Password, No Biometrics) ===== */
       case '29':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Quick unlock', '', '25', false)}
-            <main class="body" style="justify-content:center;align-items:center;text-align:center">
-              <div class="bio-circle"><span class="ms">fingerprint</span></div>
-              <div style="max-width:300px">
-                <div class="page-title" style="font-size:21px;margin-bottom:6px">Unlock with fingerprint or face</div>
-                <div class="t13" style="line-height:1.5">Use Android BiometricPrompt to open your saved 7-day offers faster. Credybara never sees your biometric data.</div>
-              </div>
-              <div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:10px">
-                <button class="btn-p" data-act="enable-bio">Enable fingerprint or face</button>
-                <button class="btn-x mute" data-act="skip-bio">Skip for now</button>
-              </div>
-            </main>
-            ${gestureBar()}
-          </div>`;
-
-      /* ===== 30 · Log In + Android BiometricPrompt ===== */
-      case '30':
-        return `
-          <div class="scr">
-            ${statusBar()}
-            ${flowBar('Log in', '', '24', false)}
+            ${flowBar('Log in', '', 'data-go="24"', false)}
             <main class="body">
               <div class="seg">
                 <button data-go="26">Create account</button>
                 <button class="on">Log in</button>
               </div>
               <div class="card pad">
-                <div class="t15" style="font-size:17px">Welcome back</div>
+                <div>
+                  <div class="t15" style="font-size:17px">Welcome back</div>
+                  <div class="t12" style="margin-top:3px">Access your saved 7-day loan comparisons.</div>
+                </div>
                 <div class="field">
                   <label for="f-lem">Email address</label>
-                  <div class="inp"><input id="f-lem" type="email" value="${esc(S.email)}" /></div>
+                  <div class="inp"><input id="f-lem" type="email" inputmode="email" value="${esc(S.email)}" /></div>
                 </div>
                 <div class="field">
                   <label for="f-lpw">Password</label>
                   <div class="inp">
                     <input id="f-lpw" type="password" value="••••••••••" />
-                    <button class="act" data-go="31">Forgot?</button>
+                    <button class="act" data-go="30">Forgot?</button>
                   </div>
                 </div>
                 <button class="btn-p" data-act="do-login">Log in</button>
-                <button class="btn-x" data-act="reopen-bio"><span class="ms">fingerprint</span> Sign in with fingerprint or face</button>
               </div>
+              <div class="assure" style="justify-content:center"><span class="ms">lock</span><span>Saved summaries never store SSN or bank numbers.</span></div>
             </main>
             ${gestureBar()}
-            ${S.bioSheetOpen ? `
-              <div class="scrim" data-act="close-bio"></div>
-              <div class="sheet">
-                <div class="handle"></div>
-                <div style="padding:16px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
-                  <div class="row" style="justify-content:center;gap:6px">
-                    <img src="assets/credybara-mascot.png" alt="" style="width:20px;height:20px;object-fit:contain" />
-                    <span class="t12" style="font-weight:600">Credybara · Android BiometricPrompt</span>
-                  </div>
-                  <b style="font-size:18px;font-family:Manrope,sans-serif">Sign in with fingerprint or face</b>
-                  <span class="status-tag">${esc(S.email)}</span>
-                  <div class="t12">Touch the sensor or look at your device to unlock saved 7-day offers</div>
-                  <button class="bio-circle" style="background:var(--green);margin:4px 0" data-act="do-login" aria-label="Authenticate">
-                    <span class="ms" style="color:#fff">fingerprint</span>
-                  </button>
-                  <span class="t12" style="color:var(--green);font-weight:600">Tap sensor to verify</span>
-                  <div class="row" style="width:100%;margin-top:4px">
-                    <button class="btn-x mute" style="flex:1" data-act="close-bio">Cancel</button>
-                    <button class="btn-t" style="flex:1.4;height:42px;font-size:13.5px" data-act="close-bio">Use password</button>
-                  </div>
-                </div>
-                ${gestureBar()}
-              </div>` : ''}
           </div>`;
 
-      /* ===== 31 · Forgot Password Sent ===== */
-      case '31':
+      /* ===== 30 · Forgot Password Sent ===== */
+      case '30':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Reset password', '', '30', false)}
-            <main class="body" style="justify-content:center">
-              <div class="card pad" style="align-items:center;text-align:center">
-                <div class="bio-circle"><span class="ms">mail</span></div>
-                <div class="t15" style="font-size:18px">Check your inbox</div>
-                <div class="t13" style="line-height:1.5">We sent a password reset link to <b style="color:var(--ink)">${esc(S.email)}</b>. The link expires in 30 minutes.</div>
+            ${flowBar('Reset password', '', 'data-go="29"', false)}
+            <main class="state-page">
+              <div class="state-hero">
+                <img src="assets/state-4-resetmail.png" alt="" />
+                <h2>Check your inbox</h2>
+                <p>We sent a password reset link to <b style="color:var(--ink)">${esc(S.email)}</b>. The link expires in 30 minutes.</p>
+              </div>
+              <div class="state-actions">
                 <button class="btn-p" data-act="open-mail">Open email app</button>
-                <button class="btn-x mute" data-go="30">Back to log in</button>
+                <button class="btn-t" data-go="29">Back to log in</button>
               </div>
             </main>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 32 · Error · Timeout ===== */
+      /* ===== 31 · Exit-Retention Modal (Back Abandonment Prompt) ===== */
+      case '31': {
+        const bg = renderScreen(S.exitBg && S.exitBg !== '31' ? S.exitBg : '08');
+        return `
+          ${bg}
+          <div class="scrim" data-act="stay-flow"></div>
+          <div class="sheet">
+            <div class="handle"></div>
+            <div style="padding:18px 20px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center">
+              <img src="assets/credybara-mascot.png" alt="" style="width:62px;height:62px;object-fit:contain" />
+              <div>
+                <div style="font-family:Manrope,sans-serif;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-0.02em">Leave your ${fmt$(S.amount)} check?</div>
+                <p style="margin:6px 0 0;font-size:13.5px;line-height:1.48;color:var(--ink2);max-width:300px">You're almost there — finishing takes under 2 minutes and checking options won't affect your credit score.</p>
+              </div>
+              <div style="width:100%;display:flex;flex-direction:column;gap:8px;margin-top:4px">
+                <button class="btn-p" data-act="stay-flow">Keep going</button>
+                <button class="btn-x mute" data-act="confirm-exit">Save draft & exit</button>
+              </div>
+            </div>
+            ${gestureBar()}
+          </div>`;
+      }
+
+      /* ===== 32 · Error · Timeout (Golden-Ratio Upper Hero + Bottom Dock) ===== */
       case '32':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Connection timed out', '', '15', false)}
-            <main class="body" style="justify-content:center">
-              <div class="state">
+            ${flowBar('Connection timed out', '', 'data-go="15"', false)}
+            <main class="state-page">
+              <div class="state-hero">
                 <img src="assets/state-2-connection.png" alt="" />
                 <h2>Taking longer than expected</h2>
                 <p>This is not a denial and your credit score was not affected. Your details are still saved safely on this phone.</p>
               </div>
-              <button class="btn-p" data-go="17">Check request status again <span class="ms">refresh</span></button>
-              <button class="btn-t" data-go="03">Save draft & return home</button>
+              <div class="state-actions">
+                <button class="btn-p" data-go="17">Check request status again</button>
+                <button class="btn-t" data-go="03">Save draft & return home</button>
+              </div>
             </main>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 33 · Error · No Match ===== */
+      /* ===== 33 · Error · No Match (Golden-Ratio Upper Hero + Bottom Dock) ===== */
       case '33':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('No matches found', '', '02', false)}
-            <main class="body" style="justify-content:center">
-              <div class="state">
+            ${flowBar('No matches found', '', 'data-go="02"', false)}
+            <main class="state-page">
+              <div class="state-hero">
                 <img src="assets/state-3-nomatch.png" alt="" />
                 <h2>No prequalified matches for ${fmt$(S.amount)}</h2>
                 <p>Lenders weigh loan amount, income, and state eligibility together. Adjusting your amount often opens new options.</p>
               </div>
-              <button class="btn-p" data-act="retry-1500">Try $1,500 instead <span class="ms">arrow_forward</span></button>
-              <button class="btn-t" data-go="22">Explore partner networks</button>
+              <div class="state-actions">
+                <button class="btn-p" data-act="retry-1500">Try $1,500 instead</button>
+                <button class="btn-t" data-go="22">Explore partner networks</button>
+              </div>
             </main>
             ${gestureBar()}
           </div>`;
@@ -1678,7 +1663,7 @@
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Bara', 'Step 5 of 6 · Fix details', '11')}
+            ${flowBar('Bara', 'Step 5 of 6 · Fix details', 'data-go="11"')}
             ${progress(5)}
             <main class="chat">
               <div class="warn-note">
@@ -1704,7 +1689,7 @@
                   </div>
                   <div class="emsg"><span class="ms">error</span><span>Please select Yes or No (required by MLA).</span></div>
                 </div>
-                <button class="btn-p" data-go="12">Fix & continue <span class="ms">arrow_forward</span></button>
+                <button class="btn-p" data-go="12">Fix & continue</button>
               </div>
             </main>
             ${gestureBar()}
@@ -1746,7 +1731,7 @@
                   <div class="fact-k">5.99%–<br />35.99%<small>61d – 60 mos</small></div>
                   <div class="fact-v">
                     <b>Representative APR example</b>
-                    <p>$3,000 over 24 mos at 18.90% APR ($120 fee) = $146/mo ($3,504 total).</p>
+                    <p>$2,000 over 24 mos at 19.9% APR ($0 fee) = $101.69/mo ($2,440.56 total).</p>
                   </div>
                 </div>
               </div>
@@ -1756,12 +1741,12 @@
           </div>`;
       }
 
-      /* ===== 36 · Saved Comparison Details (Web PreviousComparison Parity) ===== */
+      /* ===== 36 · Saved Comparison Details ===== */
       case '36':
         return `
           <div class="scr">
             ${statusBar()}
-            ${flowBar('Saved comparison', '', S.prevBg || '04')}
+            ${flowBar('Saved comparison', '', `data-go="${S.prevBg || '04'}"`)}
             <main class="body">
               <div class="card pad14">
                 <div class="row">
@@ -1773,7 +1758,7 @@
                 </div>
               </div>
               <div class="sec-h"><span>Accepted direct lenders</span><small>2 offers</small></div>
-              <div class="lcard sel">
+              <div class="lcard">
                 <div class="row">
                   <div class="tile" style="background:var(--cedar)">C</div>
                   <div class="grow">
@@ -1795,8 +1780,8 @@
                     <div class="name-row"><b class="t15">LoneStar Direct (TX)</b><span class="badge neutral">Direct TX</span></div>
                     <div class="t12">Final APR & schedule shown on lender site</div>
                   </div>
-                  <button class="btn-o" data-act="open-lender" data-val="LoneStar Direct (TX)">Open <span class="ms">open_in_new</span></button>
                 </div>
+                <button class="btn-t" style="height:44px;font-size:14.5px" data-act="open-lender" data-val="LoneStar Direct (TX)">Continue to LoneStar <span class="ms">open_in_new</span></button>
               </div>
               <div class="sec-h"><span>Submitted request summary</span></div>
               <div class="well">
@@ -1817,6 +1802,7 @@
   }
 
   function render() {
+    if (!app) return;
     app.innerHTML = renderScreen(S.s);
     bindInputs();
     scheduleAuto();
@@ -1837,13 +1823,13 @@
       delivT = setInterval(() => {
         if (S.countdownPaused) return;
         S.countdown -= 1;
-        const pill = $('#deliv-pill span:last-child');
+        const pill = $('#deliv-pill .nl span:last-child');
         if (S.countdown <= 0) {
           clearInterval(delivT);
           S.lenderSite = 'Cedar Lending';
           go('21');
         } else if (pill) {
-          pill.textContent = `Opening Cedar Lending in ${S.countdown}s…`;
+          pill.textContent = `Opening Cedar Lending in ${S.countdown}s`;
         }
       }, 1000);
     }
@@ -1876,7 +1862,7 @@
         const valEl = $('#amt-val');
         if (valEl) valEl.textContent = fmt$(S.amount);
         const cta = app.querySelector('[data-go="08"]');
-        if (cta) cta.innerHTML = `Continue with ${fmt$(S.amount)} <span class="ms">arrow_forward</span>`;
+        if (cta) cta.textContent = `Continue with ${fmt$(S.amount)}`;
         app.querySelectorAll('[data-act="amt-set"]').forEach((b) => {
           b.classList.toggle('sel', Number(b.dataset.val) === S.amount);
         });
@@ -1900,7 +1886,7 @@
           btn.className = 'typo-pill';
           btn.dataset.act = 'fix-email';
           btn.dataset.val = typo;
-          btn.innerHTML = `<span class="ms" style="font-size:16px">check_circle</span><span>Did you mean <u>${esc(typo)}</u>? Tap to fix</span>`;
+          btn.innerHTML = `<span>Did you mean <b>${esc(typo)}</b>?</span><span class="fix-tag">Fix</span>`;
           field.appendChild(btn);
         }
       });
@@ -1946,9 +1932,6 @@
       });
     }
 
-    const idState = $('#f-ids');
-    if (idState) idState.addEventListener('change', (e) => { S.txState = e.target.value; });
-
     const otpEl = $('#f-otp');
     if (otpEl) {
       otpEl.addEventListener('input', (e) => {
@@ -1974,6 +1957,11 @@
         case 'close-guide': return go(S.guideBg || '02');
         case 'open-disc': return go('35');
         case 'close-disc': return go(S.discBg || '02');
+        case 'try-exit': return go('31');
+        case 'stay-flow': return go(S.exitBg || '08');
+        case 'confirm-exit':
+          toast('Draft saved on this phone');
+          return go('03');
         case 'tab-home': return go(S.signedIn ? '04' : '02');
         case 'tab-account': return go(S.signedIn ? '25' : '24');
         case 'pick-purpose':
@@ -2053,6 +2041,9 @@
         case 'set-idtype':
           S.txIdType = v;
           return render();
+        case 'cycle-tx-state':
+          S.txStateIdx = (S.txStateIdx + 1) % TX_STATES.length;
+          return render();
         case 'set-acct-type':
           S.txAcctType = v;
           return render();
@@ -2086,10 +2077,6 @@
           S.signedIn = false;
           toast('Signed out');
           return go('24');
-        case 'toggle-bio':
-          S.bioOn = !S.bioOn;
-          if (S.bioOn) return go('29');
-          return render();
         case 'toggle-push':
           S.pushOn = !S.pushOn;
           return render();
@@ -2102,24 +2089,11 @@
         case 'verify-otp':
           S.signedIn = true;
           S.email = S.regEmail;
-          return go('29');
+          toast('Account verified');
+          return go('25');
         case 'resend-code':
           toast('New 6-digit code sent');
           return go('27');
-        case 'enable-bio':
-          S.bioOn = true;
-          S.signedIn = true;
-          toast('Biometric unlock enabled');
-          return go('25');
-        case 'skip-bio':
-          S.signedIn = true;
-          return go('25');
-        case 'close-bio':
-          S.bioSheetOpen = false;
-          return render();
-        case 'reopen-bio':
-          S.bioSheetOpen = true;
-          return render();
         case 'do-login':
           S.signedIn = true;
           toast('Signed in as ' + S.email);
@@ -2196,6 +2170,7 @@
     const isMob = window.innerWidth <= 560;
     document.body.classList.toggle('mobile', isMob);
     const phone = $('#phone');
+    if (!phone || !app) return;
     if (isMob) {
       phone.style.transform = '';
       app.style.width = '100%';
@@ -2207,6 +2182,7 @@
       app.style.height = '844px';
     }
   }
+
   if (!window.CREDYBARA_OVERVIEW_MODE) {
     window.addEventListener('resize', fit);
     window.addEventListener('hashchange', () => {
@@ -2229,8 +2205,8 @@
         S.dirJump = true;
         S.guideBg = '02';
         S.discBg = '02';
+        S.exitBg = '08';
         S.prevBg = '04';
-        S.bioSheetOpen = true;
         return applyAssetPrefix(renderScreen(id));
       },
     };
