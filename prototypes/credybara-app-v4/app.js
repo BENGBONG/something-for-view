@@ -35,7 +35,33 @@
   ];
 
   const PAY_FREQS = ['Weekly', 'Every 2 weeks', 'Twice a month', 'Monthly'];
-  const TX_STATES = ['TX · Texas', 'CA · California', 'FL · Florida', 'NY · New York'];
+  const MONTH_OPTIONS = ['Less than 3 months', '3–12 months', '1–2 years', '2+ years'];
+  const SORT_OPTIONS = ['Total cost', 'Monthly', 'Payoff speed', 'Credit fit'];
+  const US_STATES = [
+    { code: 'TX', label: 'TX (Texas)' },
+    { code: 'CA', label: 'CA (California)' },
+    { code: 'FL', label: 'FL (Florida)' },
+    { code: 'NY', label: 'NY (New York)' },
+    { code: 'IL', label: 'IL (Illinois)' },
+  ];
+  const PAYDAY_BY_FREQ = {
+    'Weekly': [
+      { label: 'Fri, Dec 19', date: '12/19/2025' },
+      { label: 'Fri, Dec 26', date: '12/26/2025' },
+    ],
+    'Every 2 weeks': [
+      { label: 'Fri, Dec 19', date: '12/19/2025' },
+      { label: 'Fri, Jan 2', date: '01/02/2026' },
+    ],
+    'Twice a month': [
+      { label: 'Wed, Dec 31', date: '12/31/2025' },
+      { label: 'Thu, Jan 15', date: '01/15/2026' },
+    ],
+    'Monthly': [
+      { label: 'Wed, Dec 31', date: '12/31/2025' },
+      { label: 'Fri, Jan 30', date: '01/30/2026' },
+    ],
+  };
 
   const EMAIL_TYPOS = {
     'gmial.com': 'gmail.com',
@@ -50,14 +76,15 @@
   };
 
   const ZIP_MAP = {
-    '78701': ['Austin', 'TX'],
-    '75201': ['Dallas', 'TX'],
-    '77002': ['Houston', 'TX'],
-    '78205': ['San Antonio', 'TX'],
-    '90001': ['Los Angeles', 'CA'],
-    '10001': ['New York', 'NY'],
-    '33101': ['Miami', 'FL'],
-    '60601': ['Chicago', 'IL'],
+    '78701': [{ city: 'Austin', state: 'TX' }],
+    '78750': [{ city: 'Austin', state: 'TX' }, { city: 'Jollyville', state: 'TX' }],
+    '75201': [{ city: 'Dallas', state: 'TX' }],
+    '77002': [{ city: 'Houston', state: 'TX' }],
+    '78205': [{ city: 'San Antonio', state: 'TX' }],
+    '90001': [{ city: 'Los Angeles', state: 'CA' }],
+    '10001': [{ city: 'New York', state: 'NY' }],
+    '33101': [{ city: 'Miami', state: 'FL' }],
+    '60601': [{ city: 'Chicago', state: 'IL' }],
   };
 
   const GROUPS = [
@@ -144,6 +171,7 @@
     emailErr: '',
     picked: ['cedar', 'lonestar'],
     resPicked: ['cedar', 'lonestar'],
+    sortIdx: 0,
     firstName: 'Alex',
     lastName: 'Rivera',
     dob: '04/18/1991',
@@ -152,6 +180,8 @@
     street: '408 Congress Ave',
     street2: 'Apt 4B',
     zip: '78701',
+    zipPlaces: [],
+    zipMsg: '',
     city: 'Austin',
     state: 'TX',
     employer: 'Travis County Health',
@@ -162,15 +192,17 @@
     consent: true,
     txIdType: "Driver's license",
     txIdNum: '38491027',
-    txStateIdx: 0,
+    txState: 'TX',
     txAcctType: 'Checking',
     txRouting: '111000025',
     txAcctNum: '8820194829',
+    txAcctConfirm: '8820194829',
     showAcct: false,
-    txBankMonths: '24',
+    showAcctConfirm: false,
+    txBankMonths: '2+ years',
     txDirectDeposit: 'Yes',
-    txPayday: 'Fri, Dec 19',
-    txJobMonths: '30',
+    txPayday: '12/19/2025',
+    txJobMonths: '2+ years',
     sim: 'matched',
     lenderSite: 'Cedar Lending',
     countdown: 5,
@@ -220,8 +252,52 @@
       if (d.length <= 5) return `${d.slice(0, 3)}-${d.slice(3)}`;
       return `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5)}`;
     }
+    if (d.length <= 4) return '•'.repeat(d.length);
     const last4 = d.slice(-4);
-    return `••• – •• – ${last4 || '••••'}`;
+    return `••• – •• – ${last4}`;
+  }
+
+  function formatDateDigits(raw) {
+    const d = String(raw || '').replace(/\D/g, '').slice(0, 8);
+    return [d.slice(0, 2), d.slice(2, 4), d.slice(4, 8)].filter(Boolean).join('/');
+  }
+
+  function formatPhoneDigits(raw) {
+    let d = String(raw || '').replace(/\D/g, '');
+    if (d.length > 10 && d.startsWith('1')) d = d.slice(1);
+    d = d.slice(0, 10);
+    if (d.length < 4) return d;
+    if (d.length <= 6) return `(${d.slice(0, 3)}) ${d.slice(3)}`;
+    return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+  }
+
+  function formatIncomeDigits(raw) {
+    const clean = String(raw || '').replace(/[^0-9.]/g, '');
+    const [whole, ...rest] = clean.split('.');
+    const formatted = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return rest.length ? `${formatted}.${rest.join('').slice(0, 2)}` : formatted;
+  }
+
+  function parseIncomeNum(raw) {
+    const n = Number(String(raw || '').replace(/[^0-9.]/g, ''));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+
+  function isValidRouting(raw) {
+    const v = String(raw || '').replace(/\D/g, '');
+    if (!/^[0-9]{9}$/.test(v) || v === '000000000') return false;
+    return [...v].reduce((n, c, i) => n + Number(c) * [3, 7, 1][i % 3], 0) % 10 === 0;
+  }
+
+  function stateLabelFor(code) {
+    return (US_STATES.find((st) => st.code === code) || US_STATES[0]).label;
+  }
+
+  function maskAcct(raw, show) {
+    const d = String(raw || '').replace(/\D/g, '').slice(0, 17);
+    if (!d) return '';
+    if (show) return d;
+    return d.length <= 4 ? '•'.repeat(d.length) : '•••• •••• ' + d.slice(-4);
   }
 
   function clearTimers() {
@@ -345,7 +421,8 @@
   function renderScreen(id) {
     const cedar = calcLoan(S.amount, 18.9, 24);
     const bright = calcLoan(S.amount, 24.99, 24);
-    const txStateLabel = TX_STATES[S.txStateIdx] || TX_STATES[0];
+    const resStateLabel = stateLabelFor(S.state);
+    const txStateLabel = stateLabelFor(S.txState);
 
     switch (id) {
       /* ===== 01 · Splash ===== */
@@ -596,13 +673,13 @@
               <div class="ans">
                 <div class="card pad">
                   <div class="stepper">
-                    <button class="step-btn" data-act="amt-step" data-delta="-500" aria-label="Decrease amount"><span class="ms">remove</span></button>
+                    <button class="step-btn" data-act="amt-step" data-delta="-200" aria-label="Decrease amount"><span class="ms">remove</span></button>
                     <div class="amt"><b id="amt-val">${fmt$(S.amount)}</b></div>
-                    <button class="step-btn" data-act="amt-step" data-delta="500" aria-label="Increase amount"><span class="ms">add</span></button>
+                    <button class="step-btn" data-act="amt-step" data-delta="200" aria-label="Increase amount"><span class="ms">add</span></button>
                   </div>
                   <div class="range-wrap">
-                    <input id="amt-range" type="range" min="500" max="35000" step="500" value="${S.amount}" style="--p:${pct}%" />
-                    <div class="range-scale"><span>$500</span><span>$35,000</span></div>
+                    <input id="amt-range" type="range" min="500" max="35000" step="100" value="${S.amount}" style="--p:${pct}%" />
+                    <div class="range-scale"><span>$500</span><span>$35,000+</span></div>
                   </div>
                   <div class="chips-f">
                     ${[1000, 3000, 5000, 10000].map((v) => `
@@ -718,6 +795,7 @@
         const hasCedar = S.picked.includes('cedar');
         const hasBright = S.picked.includes('bright');
         const hasLone = S.picked.includes('lonestar');
+        const allPicked = S.picked.length === 3;
         return `
           <div class="scr">
             ${statusBar()}
@@ -730,6 +808,13 @@
               </div>
               ${baraMsg(`Compare 3 illustrative examples for ${fmt$(S.amount)}. Check the lenders you'd like to explore.`)}
               <div class="ans">
+                <div class="ctrl-bar">
+                  <button class="ctrl-sort" data-act="cycle-sort">Sort: <b>${esc(SORT_OPTIONS[S.sortIdx])}</b><span class="ms">arrow_drop_down</span></button>
+                  <div class="ctrl-links">
+                    <button class="ctrl-link" data-go="07">Change amount</button>
+                    <button class="ctrl-link" data-act="toggle-all-lenders">${allPicked ? 'Clear' : 'Select all'}</button>
+                  </div>
+                </div>
                 <button class="lcard ${hasCedar ? 'sel' : ''}" data-act="toggle-lender" data-val="cedar">
                   <div class="row">
                     <div class="tile" style="background:var(--cedar)">C</div>
@@ -819,7 +904,7 @@
                 <div class="field">
                   <label for="f-dob">Date of birth</label>
                   <div class="inp"><input id="f-dob" type="text" inputmode="numeric" placeholder="MM/DD/YYYY" value="${esc(S.dob)}" /></div>
-                  <div class="help">Must be 18 or older to apply for a US personal loan.</div>
+                  <div class="help">Type the numbers; slashes are added for you. You must be 18 or older.</div>
                 </div>
                 <div class="field">
                   <label>Active military duty or dependent?</label>
@@ -827,8 +912,9 @@
                     <button class="${S.military === 'No' ? 'on' : ''}" data-act="set-mil" data-val="No">No</button>
                     <button class="${S.military === 'Yes' ? 'on' : ''}" data-act="set-mil" data-val="Yes">Yes</button>
                   </div>
-                  <div class="help">Required by federal law under the Military Lending Act (MLA).</div>
+                  <div class="help">Federal law sets extra protections for service members and their families.</div>
                 </div>
+                <div class="help">Use your legal name, as on your ID.</div>
                 <button class="btn-p" data-go="13">Continue to phone & home</button>
               </div>
               <div class="assure"><span class="ms">lock</span><span>Encrypted with 256-bit TLS · Never sold to spam lists.</span></div>
@@ -836,7 +922,7 @@
             ${gestureBar()}
           </div>`;
 
-      /* ===== 13 · Step 5 (2/3) · Phone & Home (Sleek Completed Summary) ===== */
+      /* ===== 13 · Step 5 (2/3) · Phone & Home (Editable City/State + ZIP Lookup) ===== */
       case '13':
         return `
           <div class="scr">
@@ -854,35 +940,52 @@
                 </div>
                 <div class="field">
                   <label for="f-phone">Mobile phone</label>
-                  <div class="inp"><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" value="${esc(S.phone)}" /></div>
+                  <div class="inp"><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(512) 555-0142" value="${esc(S.phone)}" /></div>
+                  <div class="help">Credybara and chosen lenders may call or text about this request. Consent is not required for a loan. Msg & data rates may apply.</div>
                 </div>
                 <div class="field">
                   <label for="f-st">Street address</label>
                   <div class="inp"><input id="f-st" type="text" autocomplete="street-address" value="${esc(S.street)}" /></div>
                 </div>
                 <div class="field">
-                  <label for="f-st2">Apt, suite, or unit (optional)</label>
+                  <label for="f-st2">Apartment, suite, etc. (optional)</label>
                   <div class="inp"><input id="f-st2" type="text" value="${esc(S.street2)}" placeholder="Apt 4B" /></div>
                 </div>
+                <div class="field">
+                  <label for="f-zip">ZIP code</label>
+                  <div class="inp"><input id="f-zip" type="text" inputmode="numeric" maxlength="5" placeholder="78701" value="${esc(S.zip)}" /></div>
+                  ${S.zipPlaces.length > 1 ? `
+                    <div class="quick-row" id="zip-choices">
+                      <span class="help">Pick your city:</span>
+                      ${S.zipPlaces.map((pl) => `
+                        <button type="button" class="qchip ${S.city === pl.city && S.state === pl.state ? 'sel' : ''}" data-act="pick-zip-place" data-city="${esc(pl.city)}" data-state="${esc(pl.state)}">${esc(pl.city)}, ${esc(pl.state)}</button>`).join('')}
+                    </div>` : ''}
+                  ${S.zipMsg ? `<div class="help" id="zip-msg">${esc(S.zipMsg)}</div>` : ''}
+                </div>
                 <div class="row">
-                  <div class="field" style="flex:0.85">
-                    <label for="f-zip">ZIP code</label>
-                    <div class="inp"><input id="f-zip" type="text" inputmode="numeric" maxlength="5" value="${esc(S.zip)}" /></div>
+                  <div class="field" style="flex:1.1">
+                    <label for="f-city">City</label>
+                    <div class="inp"><input id="f-city" type="text" autocomplete="address-level2" value="${esc(S.city)}" /></div>
                   </div>
-                  <div class="field" style="flex:1.15">
-                    <label>City, State (auto-filled)</label>
-                    <div class="inp ro"><input id="f-cs" type="text" readonly value="${esc(S.city)}, ${esc(S.state)}" /></div>
+                  <div class="field" style="flex:0.9">
+                    <label>State</label>
+                    <button type="button" class="inp" style="justify-content:space-between;text-align:left" data-act="cycle-res-state">
+                      <span style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(resStateLabel)}</span>
+                      <span class="ms sel-caret">arrow_drop_down</span>
+                    </button>
                   </div>
                 </div>
-                <div class="help">By continuing, you consent to receive service calls or texts from Credybara and your chosen lenders regarding this request. Message & data rates may apply.</div>
                 <button class="btn-p" data-go="14">Continue to income</button>
               </div>
             </main>
             ${gestureBar()}
           </div>`;
 
-      /* ===== 14 · Step 5 (3/3) · Income (Sleek Unified Completed Summary) ===== */
-      case '14':
+      /* ===== 14 · Step 5 (3/3) · Income (Self-Employed Quick Tap + Live Annual Calc) ===== */
+      case '14': {
+        const isSelfEmp = S.employer.trim().toLowerCase() === 'self-employed';
+        const incNum = parseIncomeNum(S.income);
+        const annualText = incNum > 0 ? ` About ${fmt$(incNum * 12)} a year.` : '';
         return `
           <div class="scr">
             ${statusBar()}
@@ -895,19 +998,28 @@
               </div>
               <div class="card pad">
                 <div class="row">
-                  <b class="t15 grow">Employment & income</b>
+                  <b class="t15 grow">Income</b>
                   <span class="step-pill">3 of 3</span>
                 </div>
                 <div class="field">
                   <label for="f-emp">Employer or income source</label>
-                  <div class="inp"><input id="f-emp" type="text" value="${esc(S.employer)}" /></div>
+                  <div class="inp"><input id="f-emp" type="text" placeholder="e.g. Walmart, Self-employed, or Uber" value="${esc(S.employer)}" /></div>
+                  <div class="quick-row">
+                    <span class="help">Company name, business name, or tap:</span>
+                    <button type="button" id="btn-self-emp" class="qchip ${isSelfEmp ? 'sel' : ''}" data-act="set-self-emp">${isSelfEmp ? '<span class="ms">check</span>' : ''}Self-employed</button>
+                  </div>
                 </div>
                 <div class="field">
                   <label for="f-inc">Monthly income before taxes</label>
                   <div class="inp">
                     <span style="font-weight:700;color:var(--ink2)">$</span>
-                    <input id="f-inc" type="text" inputmode="numeric" value="${esc(S.income)}" />
+                    <input id="f-inc" type="text" inputmode="decimal" value="${esc(S.income)}" />
                     <span class="t12">/ mo</span>
+                  </div>
+                  <div class="help" id="inc-annual">USD per month, before tax.${annualText}</div>
+                  <div class="warn-note" id="inc-warn" style="display:${incNum > 40000 ? 'flex' : 'none'}">
+                    <span class="ms">info</span>
+                    <span>Is this monthly? Most people enter a monthly amount here.</span>
                   </div>
                 </div>
                 <div class="field">
@@ -917,11 +1029,13 @@
                       <button class="chip ${S.payFreq === fq ? 'sel' : ''}" data-act="set-freq" data-val="${esc(fq)}">${esc(fq)}</button>`).join('')}
                   </div>
                 </div>
+                <div class="help">Nothing is sent until you give permission on the next step.</div>
                 <button class="btn-p" data-go="15">Review & authorize</button>
               </div>
             </main>
             ${gestureBar()}
           </div>`;
+      }
 
       /* ===== 15 · Step 5 · Review & SSN Soft Check Consent ===== */
       case '15':
@@ -959,6 +1073,7 @@
               </div>
             </main>
             <div class="dock solid">
+              <div class="hint center">Not a loan application or approval.</div>
               <button class="btn-p" ${S.consent ? '' : 'disabled'} data-act="run-prequal">Check available options</button>
               ${gestureBar()}
             </div>
@@ -1040,14 +1155,19 @@
       case '18': {
         const pCedar = S.resPicked.includes('cedar');
         const pLone = S.resPicked.includes('lonestar');
+        const allResPicked = S.resPicked.length === 2;
         return `
           <div class="scr">
             ${statusBar()}
             ${flowBar('Bara', 'Step 6 of 6 · Results', 'data-act="try-exit"')}
             ${progress(6)}
             <main class="chat">
-              ${baraMsg(`Good news — 2 direct lenders prequalified your ${fmt$(S.amount)} request. Pick which options to continue with.`)}
+              ${baraMsg(`Good news — 2 direct lenders prequalified your ${fmt$(S.amount)} request. Pick who to continue with.`)}
               <div class="ans">
+                <div class="ctrl-bar">
+                  <span class="t12" style="font-weight:600;color:var(--ink2)">${S.resPicked.length} of 2 selected</span>
+                  <button class="ctrl-link" data-act="toggle-all-res">${allResPicked ? 'Clear' : 'Select all'}</button>
+                </div>
                 <button class="lcard ${pCedar ? 'sel' : ''}" data-act="toggle-res" data-val="cedar">
                   <div class="row">
                     <div class="tile" style="background:var(--cedar)">C</div>
@@ -1069,9 +1189,16 @@
                     <div class="tile" style="background:var(--lone)">L</div>
                     <div class="grow">
                       <div class="name-row"><b class="t15">LoneStar Direct (TX)</b><span class="badge ok">TX Match</span></div>
-                      <div class="t12">4 quick Texas CAB items needed for final terms</div>
+                      <div class="t12">Terms shown after you apply · Direct lender</div>
                     </div>
                     <span class="check ${pLone ? 'on' : ''}"><span class="ms">check</span></span>
+                  </div>
+                  <div class="meta-tags">
+                    <span class="ml">Next step:</span>
+                    <span class="mt">Photo ID</span>
+                    <span class="mt">Bank</span>
+                    <span class="mt">Payday</span>
+                    <span class="mt">Job</span>
                   </div>
                 </button>
 
@@ -1095,15 +1222,27 @@
           </div>`;
       }
 
-      /* ===== 19 · Step 6 · Texas CAB Provider Details (Single Clean Dropdown Caret) ===== */
-      case '19':
+      /* ===== 19 · Step 6 · Texas CAB Provider Details (100% Web Parity) ===== */
+      case '19': {
+        const routingDigits = S.txRouting.replace(/\D/g, '');
+        const abaValid = routingDigits.length === 9 && isValidRouting(routingDigits);
+        const abaInvalid = routingDigits.length === 9 && !abaValid;
+        const acctMismatch = !!S.txAcctConfirm && S.txAcctConfirm !== S.txAcctNum;
+        const ddWarn = S.txDirectDeposit === 'No';
+        const bankNewWarn = S.txBankMonths === 'Less than 3 months';
+        const jobShortWarn = S.txJobMonths === 'Less than 3 months';
+        const loneStarExcluded = ddWarn || bankNewWarn || jobShortWarn;
+        const hasCedar = S.resPicked.includes('cedar');
+        const eligibleNames = [hasCedar ? 'Cedar Lending' : null, !loneStarExcluded ? 'LoneStar Direct (TX)' : null].filter(Boolean);
+        const paydayOpts = PAYDAY_BY_FREQ[S.payFreq] || PAYDAY_BY_FREQ['Every 2 weeks'];
+        const canSend = eligibleNames.length > 0 && !abaInvalid && !acctMismatch;
         return `
           <div class="scr">
             ${statusBar()}
             ${flowBar('Bara', 'Step 6 of 6 · TX details', 'data-go="18"')}
             ${progress(6)}
             <main class="chat">
-              ${baraMsg(`LoneStar Direct (TX) needs 4 Texas CAB items to generate your final offer link.`)}
+              ${baraMsg(`Almost done. LoneStar Direct (TX) needs 4 Texas CAB details before we send your request.`)}
               <div class="card pad">
                 <div class="row">
                   <div class="tile s28" style="background:var(--lone)">L</div>
@@ -1127,56 +1266,96 @@
                     </button>
                   </div>
                 </div>
+
                 <div class="divi"></div>
-                <b class="t14">2 · Deposit account</b>
-                <div class="seg">
-                  <button class="${S.txAcctType === 'Checking' ? 'on' : ''}" data-act="set-acct-type" data-val="Checking">Checking</button>
-                  <button class="${S.txAcctType === 'Savings' ? 'on' : ''}" data-act="set-acct-type" data-val="Savings">Savings</button>
+                <b class="t14">2 · Bank account for your loan</b>
+                <div class="field">
+                  <label>Account type</label>
+                  <div class="seg">
+                    <button class="${S.txAcctType === 'Checking' ? 'on' : ''}" data-act="set-acct-type" data-val="Checking">Checking</button>
+                    <button class="${S.txAcctType === 'Savings' ? 'on' : ''}" data-act="set-acct-type" data-val="Savings">Savings</button>
+                  </div>
                 </div>
                 <div class="field">
-                  <label for="f-aba">ABA routing number (9 digits)</label>
+                  <label for="f-aba">Routing number</label>
+                  <div class="inp ${abaInvalid ? 'err' : ''}" id="aba-wrap">
+                    <input id="f-aba" type="text" inputmode="numeric" maxlength="9" placeholder="9 digits" value="${esc(S.txRouting)}" />
+                    ${abaValid ? '<span class="ms ok" id="aba-icon">check_circle</span>' : ''}
+                  </div>
+                  <div class="help">On a check, it's the 9 digits at the bottom left.</div>
+                  <div class="help ok" id="aba-ok" style="display:${abaValid ? 'block' : 'none'}">Routing number verified ✓</div>
+                  <div class="emsg" id="aba-err" style="display:${abaInvalid ? 'flex' : 'none'}"><span class="ms">error</span><span>This routing number doesn't look right. Check the 9 digits on your check.</span></div>
+                </div>
+                <div class="field">
+                  <label for="f-acn">Account number</label>
                   <div class="inp">
-                    <input id="f-aba" type="text" inputmode="numeric" maxlength="9" value="${esc(S.txRouting)}" />
-                    <span class="ms ok">check_circle</span>
-                  </div>
-                  <div class="help" style="color:var(--green);font-weight:600">✓ Bank of America (TX) verified</div>
-                </div>
-                <div class="row">
-                  <div class="field" style="flex:1.3">
-                    <label for="f-acn">Account number</label>
-                    <div class="inp">
-                      <input id="f-acn" type="text" inputmode="numeric" value="${esc(S.showAcct ? S.txAcctNum : '•••• •••• ' + S.txAcctNum.slice(-4))}" />
-                      <button class="icon-btn" style="width:34px;height:34px" data-act="toggle-acct"><span class="ms">${S.showAcct ? 'visibility_off' : 'visibility'}</span></button>
-                    </div>
-                  </div>
-                  <div class="field" style="flex:0.7">
-                    <label for="f-bm">Months</label>
-                    <div class="inp"><input id="f-bm" type="text" inputmode="numeric" value="${esc(S.txBankMonths)}" /></div>
+                    <input id="f-acn" type="text" inputmode="numeric" value="${esc(maskAcct(S.txAcctNum, S.showAcct))}" />
+                    <button class="icon-btn" style="width:34px;height:34px" data-act="toggle-acct" aria-label="Toggle account number visibility"><span class="ms">${S.showAcct ? 'visibility_off' : 'visibility'}</span></button>
                   </div>
                 </div>
-                <div class="divi"></div>
-                <b class="t14">3 · Payday & direct deposit</b>
-                <div class="seg">
-                  <button class="${S.txDirectDeposit === 'Yes' ? 'on' : ''}" data-act="set-dd" data-val="Yes">Direct deposit: Yes</button>
-                  <button class="${S.txDirectDeposit === 'No' ? 'on' : ''}" data-act="set-dd" data-val="No">Paper check</button>
-                </div>
-                <div class="chips-f">
-                  ${['Fri, Dec 19', 'Fri, Jan 2', 'Fri, Jan 16'].map((d) => `
-                    <button class="chip ${S.txPayday === d ? 'sel' : ''}" data-act="set-payday" data-val="${esc(d)}">${esc(d)}</button>`).join('')}
-                </div>
-                <div class="divi"></div>
-                <b class="t14">4 · Time at current job</b>
                 <div class="field">
-                  <label for="f-jm">Months with ${esc(S.employer)}</label>
-                  <div class="inp"><input id="f-jm" type="text" inputmode="numeric" value="${esc(S.txJobMonths)}" /><span class="t12">months</span></div>
+                  <label for="f-acn2">Re-enter account number</label>
+                  <div class="inp ${acctMismatch ? 'err' : ''}" id="acn2-wrap">
+                    <input id="f-acn2" type="text" inputmode="numeric" value="${esc(maskAcct(S.txAcctConfirm, S.showAcctConfirm))}" />
+                    <button class="icon-btn" style="width:34px;height:34px" data-act="toggle-acct-confirm" aria-label="Toggle re-entered account number visibility"><span class="ms">${S.showAcctConfirm ? 'visibility_off' : 'visibility'}</span></button>
+                  </div>
+                  <div class="emsg" id="acn2-err" style="display:${acctMismatch ? 'flex' : 'none'}"><span class="ms">error</span><span>Account numbers don't match.</span></div>
+                </div>
+                <div class="field">
+                  <label>How long have you had this account?</label>
+                  <div class="chips-grid2">
+                    ${MONTH_OPTIONS.map((m) => `
+                      <button class="chip ${S.txBankMonths === m ? 'sel' : ''}" data-act="set-bank-mo" data-val="${esc(m)}">${esc(m)}</button>`).join('')}
+                  </div>
+                  ${bankNewWarn ? `<div class="warn-note"><span class="ms">info</span><span>LoneStar Direct (TX) needs an account you've had for at least 3 months.</span></div>` : ''}
+                </div>
+                <div class="help">Used to deposit your loan and set up payments. Find both numbers at the bottom of a check or in your banking app.</div>
+
+                <div class="divi"></div>
+                <b class="t14">3 · Payday</b>
+                <div class="field">
+                  <label>Is your pay deposited directly into this account?</label>
+                  <div class="seg">
+                    <button class="${S.txDirectDeposit === 'Yes' ? 'on' : ''}" data-act="set-dd" data-val="Yes">Yes</button>
+                    <button class="${S.txDirectDeposit === 'No' ? 'on' : ''}" data-act="set-dd" data-val="No">No</button>
+                  </div>
+                  ${ddWarn ? `<div class="warn-note"><span class="ms">info</span><span>LoneStar Direct (TX) needs your pay deposited directly into this account.</span></div>` : ''}
+                </div>
+                <div class="field">
+                  <label for="f-paydate">Next payday</label>
+                  <div class="help">You're paid ${esc(S.payFreq.toLowerCase())}, so it's likely one of these. Tap one or type the date.</div>
+                  <div class="chips-f">
+                    ${paydayOpts.map((opt) => {
+                      const sel = S.txPayday === opt.date;
+                      return `<button class="chip ${sel ? 'sel' : ''}" data-act="set-payday" data-val="${esc(opt.date)}">${sel ? '<span class="ms">check</span>' : ''}${esc(opt.label)}</button>`;
+                    }).join('')}
+                  </div>
+                  <div class="inp"><input id="f-paydate" type="text" inputmode="numeric" placeholder="MM/DD/YYYY" value="${esc(S.txPayday)}" /></div>
+                  <div class="help">Choose a weekday in the next 45 days.</div>
+                </div>
+
+                <div class="divi"></div>
+                <b class="t14">4 · Job details</b>
+                <div class="field">
+                  <label>How long have you worked there?</label>
+                  <div class="chips-grid2">
+                    ${MONTH_OPTIONS.map((m) => `
+                      <button class="chip ${S.txJobMonths === m ? 'sel' : ''}" data-act="set-job-mo" data-val="${esc(m)}">${esc(m)}</button>`).join('')}
+                  </div>
+                  ${jobShortWarn ? `<div class="warn-note"><span class="ms">info</span><span>LoneStar Direct (TX) needs at least 3 months at your current job.</span></div>` : ''}
                 </div>
               </div>
             </main>
             <div class="dock solid">
-              <button class="btn-p" data-go="20">Send to selected lenders</button>
+              <div class="dock-sub">
+                <span>Sent only to ${esc(eligibleNames.join(' & ') || 'no eligible lenders')}.</span>
+                <button data-go="18">Change providers</button>
+              </div>
+              <button class="btn-p" ${canSend ? '' : 'disabled'} data-go="20">${eligibleNames.length === 1 ? `Send to ${esc(eligibleNames[0])}` : `Send to ${eligibleNames.length} lenders`}</button>
               ${gestureBar()}
             </div>
           </div>`;
+      }
 
       /* ===== 20 · Final Result · Delivery & Auto-Redirect (No Progress Bar, Unified Symmetrical .lcard, Neutral Countdown) ===== */
       case '20':
@@ -1898,37 +2077,187 @@
     };
     bindVal('#f-fn', 'firstName');
     bindVal('#f-ln', 'lastName');
-    bindVal('#f-dob', 'dob');
-    bindVal('#f-phone', 'phone');
     bindVal('#f-st', 'street');
     bindVal('#f-st2', 'street2');
-    bindVal('#f-emp', 'employer');
-    bindVal('#f-inc', 'income');
-    bindVal('#f-idn', 'txIdNum');
-    bindVal('#f-aba', 'txRouting');
-    bindVal('#f-bm', 'txBankMonths');
-    bindVal('#f-jm', 'txJobMonths');
+    bindVal('#f-city', 'city');
     bindVal('#f-rem', 'regEmail');
     bindVal('#f-lem', 'email');
+
+    const dobEl = $('#f-dob');
+    if (dobEl) {
+      dobEl.addEventListener('input', (e) => {
+        S.dob = formatDateDigits(e.target.value);
+        dobEl.value = S.dob;
+      });
+    }
+
+    const phoneEl = $('#f-phone');
+    if (phoneEl) {
+      phoneEl.addEventListener('input', (e) => {
+        S.phone = formatPhoneDigits(e.target.value);
+        phoneEl.value = S.phone;
+      });
+    }
 
     const zipEl = $('#f-zip');
     if (zipEl) {
       zipEl.addEventListener('input', (e) => {
         S.zip = e.target.value.replace(/\D/g, '').slice(0, 5);
         zipEl.value = S.zip;
-        if (ZIP_MAP[S.zip]) {
-          [S.city, S.state] = ZIP_MAP[S.zip];
-          const cs = $('#f-cs');
-          if (cs) cs.value = `${S.city}, ${S.state}`;
+        if (S.zip.length === 5) {
+          const matches = ZIP_MAP[S.zip] || [];
+          S.zipPlaces = matches;
+          if (matches.length === 1) {
+            S.city = matches[0].city;
+            S.state = matches[0].state;
+            S.zipMsg = '';
+            render();
+            const z2 = $('#f-zip');
+            if (z2) { z2.focus(); z2.setSelectionRange(S.zip.length, S.zip.length); }
+          } else if (matches.length > 1) {
+            S.zipMsg = '';
+            render();
+            const z2 = $('#f-zip');
+            if (z2) { z2.focus(); z2.setSelectionRange(S.zip.length, S.zip.length); }
+          } else {
+            S.zipMsg = 'ZIP not found. Enter your city and choose your state.';
+            render();
+            const z2 = $('#f-zip');
+            if (z2) { z2.focus(); z2.setSelectionRange(S.zip.length, S.zip.length); }
+          }
+        } else if (S.zipPlaces.length || S.zipMsg) {
+          S.zipPlaces = [];
+          S.zipMsg = '';
+          render();
+          const z2 = $('#f-zip');
+          if (z2) { z2.focus(); z2.setSelectionRange(S.zip.length, S.zip.length); }
         }
+      });
+    }
+
+    const empEl = $('#f-emp');
+    if (empEl) {
+      empEl.addEventListener('input', (e) => {
+        S.employer = e.target.value;
+        const btn = $('#btn-self-emp');
+        if (btn) {
+          const on = S.employer.trim().toLowerCase() === 'self-employed';
+          btn.classList.toggle('sel', on);
+          btn.innerHTML = `${on ? '<span class="ms">check</span>' : ''}Self-employed`;
+        }
+      });
+    }
+
+    const incEl = $('#f-inc');
+    if (incEl) {
+      incEl.addEventListener('input', (e) => {
+        S.income = formatIncomeDigits(e.target.value);
+        incEl.value = S.income;
+        const n = parseIncomeNum(S.income);
+        const ann = $('#inc-annual');
+        if (ann) ann.textContent = `USD per month, before tax.${n > 0 ? ` About ${fmt$(n * 12)} a year.` : ''}`;
+        const warn = $('#inc-warn');
+        if (warn) warn.style.display = n > 40000 ? 'flex' : 'none';
       });
     }
 
     const ssnEl = $('#f-ssn');
     if (ssnEl) {
+      ssnEl.addEventListener('focus', () => {
+        if (!S.showSsn) ssnEl.value = formatSsn(S.ssn, true);
+      });
+      ssnEl.addEventListener('blur', () => {
+        ssnEl.value = formatSsn(S.ssn, S.showSsn);
+      });
       ssnEl.addEventListener('input', (e) => {
         const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
-        if (digits.length >= 4) S.ssn = digits;
+        S.ssn = digits;
+        ssnEl.value = formatSsn(digits, true);
+      });
+    }
+
+    const idnEl = $('#f-idn');
+    if (idnEl) {
+      idnEl.addEventListener('input', (e) => {
+        S.txIdNum = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+        idnEl.value = S.txIdNum;
+      });
+    }
+
+    const syncTxSendBtn = () => {
+      const btn = app.querySelector('.dock [data-go="20"]');
+      if (!btn) return;
+      const d = S.txRouting.replace(/\D/g, '');
+      const abaInvalid = d.length === 9 && !isValidRouting(d);
+      const acctMismatch = !!S.txAcctConfirm && S.txAcctConfirm !== S.txAcctNum;
+      const loneExcl = S.txDirectDeposit === 'No' || S.txBankMonths === 'Less than 3 months' || S.txJobMonths === 'Less than 3 months';
+      const anyEligible = S.resPicked.includes('cedar') || !loneExcl;
+      btn.disabled = !anyEligible || abaInvalid || acctMismatch;
+    };
+
+    const abaEl = $('#f-aba');
+    if (abaEl) {
+      abaEl.addEventListener('input', (e) => {
+        S.txRouting = e.target.value.replace(/\D/g, '').slice(0, 9);
+        abaEl.value = S.txRouting;
+        const valid = S.txRouting.length === 9 && isValidRouting(S.txRouting);
+        const invalid = S.txRouting.length === 9 && !valid;
+        const wrap = $('#aba-wrap');
+        if (wrap) wrap.classList.toggle('err', invalid);
+        const ok = $('#aba-ok');
+        if (ok) ok.style.display = valid ? 'block' : 'none';
+        const err = $('#aba-err');
+        if (err) err.style.display = invalid ? 'flex' : 'none';
+        const icon = $('#aba-icon');
+        if (valid && !icon && wrap) {
+          const sp = document.createElement('span');
+          sp.className = 'ms ok'; sp.id = 'aba-icon'; sp.textContent = 'check_circle';
+          wrap.appendChild(sp);
+        } else if (!valid && icon) {
+          icon.remove();
+        }
+        syncTxSendBtn();
+      });
+    }
+
+    const acnEl = $('#f-acn');
+    if (acnEl) {
+      acnEl.addEventListener('focus', () => { if (!S.showAcct) acnEl.value = S.txAcctNum; });
+      acnEl.addEventListener('blur', () => { acnEl.value = maskAcct(S.txAcctNum, S.showAcct); });
+      acnEl.addEventListener('input', (e) => {
+        S.txAcctNum = e.target.value.replace(/\D/g, '').slice(0, 17);
+        acnEl.value = S.txAcctNum;
+        const mismatch = !!S.txAcctConfirm && S.txAcctConfirm !== S.txAcctNum;
+        $('#acn2-wrap')?.classList.toggle('err', mismatch);
+        const err = $('#acn2-err');
+        if (err) err.style.display = mismatch ? 'flex' : 'none';
+        syncTxSendBtn();
+      });
+    }
+
+    const acn2El = $('#f-acn2');
+    if (acn2El) {
+      acn2El.addEventListener('focus', () => { if (!S.showAcctConfirm) acn2El.value = S.txAcctConfirm; });
+      acn2El.addEventListener('blur', () => { acn2El.value = maskAcct(S.txAcctConfirm, S.showAcctConfirm); });
+      acn2El.addEventListener('input', (e) => {
+        S.txAcctConfirm = e.target.value.replace(/\D/g, '').slice(0, 17);
+        acn2El.value = S.txAcctConfirm;
+        const mismatch = !!S.txAcctConfirm && S.txAcctConfirm !== S.txAcctNum;
+        $('#acn2-wrap')?.classList.toggle('err', mismatch);
+        const err = $('#acn2-err');
+        if (err) err.style.display = mismatch ? 'flex' : 'none';
+        syncTxSendBtn();
+      });
+    }
+
+    const payDateEl = $('#f-paydate');
+    if (payDateEl) {
+      payDateEl.addEventListener('input', (e) => {
+        S.txPayday = formatDateDigits(e.target.value);
+        payDateEl.value = S.txPayday;
+        app.querySelectorAll('[data-act="set-payday"]').forEach((b) => {
+          b.classList.toggle('sel', b.dataset.val === S.txPayday);
+        });
       });
     }
 
@@ -2011,12 +2340,35 @@
           else S.picked.push(v);
           return render();
         }
+        case 'cycle-sort':
+          S.sortIdx = (S.sortIdx + 1) % SORT_OPTIONS.length;
+          toast('Sorted by ' + SORT_OPTIONS[S.sortIdx]);
+          return render();
+        case 'toggle-all-lenders':
+          S.picked = S.picked.length === 3 ? [] : ['cedar', 'bright', 'lonestar'];
+          return render();
         case 'set-mil':
           S.military = v;
           return render();
-        case 'set-freq':
-          S.payFreq = v;
+        case 'pick-zip-place':
+          S.city = actEl.dataset.city || S.city;
+          S.state = actEl.dataset.state || S.state;
+          S.zipMsg = '';
           return render();
+        case 'cycle-res-state': {
+          const idx = US_STATES.findIndex((st) => st.code === S.state);
+          S.state = US_STATES[(idx + 1) % US_STATES.length].code;
+          return render();
+        }
+        case 'set-self-emp':
+          S.employer = 'Self-employed';
+          return render();
+        case 'set-freq': {
+          S.payFreq = v;
+          const sug = PAYDAY_BY_FREQ[v];
+          if (sug && sug[0]) S.txPayday = sug[0].date;
+          return render();
+        }
         case 'toggle-ssn':
           S.showSsn = !S.showSsn;
           return render();
@@ -2036,25 +2388,40 @@
           else S.resPicked.push(v);
           return render();
         }
+        case 'toggle-all-res':
+          S.resPicked = S.resPicked.length === 2 ? [] : ['cedar', 'lonestar'];
+          return render();
         case 'continue-results':
           return go(S.resPicked.includes('lonestar') ? '19' : '20');
         case 'set-idtype':
           S.txIdType = v;
+          if (v === 'U.S. passport' && S.state) S.txState = S.state;
           return render();
-        case 'cycle-tx-state':
-          S.txStateIdx = (S.txStateIdx + 1) % TX_STATES.length;
+        case 'cycle-tx-state': {
+          const idx = US_STATES.findIndex((st) => st.code === S.txState);
+          S.txState = US_STATES[(idx + 1) % US_STATES.length].code;
           return render();
+        }
         case 'set-acct-type':
           S.txAcctType = v;
           return render();
         case 'toggle-acct':
           S.showAcct = !S.showAcct;
           return render();
+        case 'toggle-acct-confirm':
+          S.showAcctConfirm = !S.showAcctConfirm;
+          return render();
+        case 'set-bank-mo':
+          S.txBankMonths = v;
+          return render();
         case 'set-dd':
           S.txDirectDeposit = v;
           return render();
         case 'set-payday':
           S.txPayday = v;
+          return render();
+        case 'set-job-mo':
+          S.txJobMonths = v;
           return render();
         case 'toggle-pause':
           S.countdownPaused = !S.countdownPaused;
