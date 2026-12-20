@@ -121,54 +121,48 @@ body.mobile .dir-fab { display: block; }
 .more-tag { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px; background: #fff; border: 1px solid #E4DCCB; font-size: 12px; font-weight: 600; color: var(--ink2); transition: background .12s, border-color .12s, color .12s; }
 .more-tag:active, .more-tag:hover { background: var(--mint); border-color: var(--green); color: var(--gink); }
 
-.guide-rail { display: flex; flex-direction: column; gap: 9px; width: 100%; padding: 11px 13px; border-radius: 14px; background: #fff; border: 1px solid #E6DFCE; text-align: left; transition: border-color .12s, background .12s; }
-.guide-rail:active { background: #FAF6ED; border-color: var(--field); }
-.guide-rail .gh { display: flex; align-items: center; justify-content: space-between; }
-.guide-rail .gh b { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
-.guide-rail .gh span { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; color: var(--green); }
-.guide-rail .gh .ms { font-size: 16px; }
-.rail-steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-.rail-steps::before { content: ""; position: absolute; left: 16%; right: 16%; top: 7px; border-top: 1px dashed #D5CCB8; z-index: 0; }
-.rail-st { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
-.rail-st .nd { display: inline-flex; align-items: center; justify-content: center; height: 15px; padding: 0 5px; border-radius: 999px; background: #F5F0E4; border: 1px solid #DFD6C3; font-family: Manrope, sans-serif; font-size: 9.5px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
-.rail-st small { font-size: 11px; font-weight: 600; color: var(--ink2); line-height: 1.2; }
+.how-card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 11px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid #E6DFCE; text-align: left; box-shadow: 0 2px 6px -2px rgba(26,35,31,.045); transition: border-color .12s, background .12s; }
+.how-card:active { background: #FAF6ED; border-color: var(--field); }
+.how-card .gh { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
+.how-card .gh b { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+.how-card .gh span { display: inline-flex; align-items: center; gap: 1px; font-size: 12px; font-weight: 600; color: var(--green); }
+.how-card .gh .ms { font-size: 16px; }
+.how-cols { display: grid; grid-template-columns: 1fr 12px 1fr 12px 1fr; align-items: center; gap: 2px; }
+.how-st { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.how-st .art { width: 46px; height: 46px; border-radius: 13px; background: #FAF6ED; border: 1px solid #EDE6D6; display: flex; align-items: center; justify-content: center; }
+.how-st .art img { width: 34px; height: 34px; object-fit: contain; }
+.how-st small { font-size: 11.5px; font-weight: 600; color: var(--ink2); line-height: 1.2; }
+.how-sep { text-align: center; color: #C5BCA8; font-size: 13px; font-weight: 700; margin-top: -16px; }
 
-/* Editorial Fintech List, Ledger & Dossier Rows (Zero Squircle Slop) */
-.list-group { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
-.list-row { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; background: transparent; transition: background .12s; }
+/* Editorial Fintech List, Ledger & Dossier Rows (Bespoke Illustrated Icons) */
+.list-group { background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 6px -3px rgba(26,35,31,.04); }
+.list-row { display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; padding: 11px 13px; background: transparent; transition: background .12s; }
 .list-row + .list-row { border-top: 1px solid #F1ECE0; }
 .list-row:active { background: #FAF6ED; }
 .list-row .l-ic { width: 22px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--ink2); }
 .list-row .l-ic .ms { font-size: 20px; font-variation-settings: "FILL" 0, "wght" 450, "GRAD" 0, "opsz" 20; }
 .list-row .l-ic.g { color: var(--green); }
+.list-row .art-tile { width: 40px; height: 40px; border-radius: 11px; background: #FAF6ED; border: 1px solid #EDE6D6; display: flex; align-items: center; justify-content: center; flex: none; }
+.list-row .art-tile img { width: 30px; height: 30px; object-fit: contain; }
 .list-row .grow b { display: block; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
 .list-row .grow small { display: block; font-size: 12px; font-weight: 500; color: var(--ink3); line-height: 1.35; margin-top: 1px; }
-
-.mono-stack { display: flex; align-items: center; flex: none; }
-.mono-stack i { width: 26px; height: 26px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 11.5px; font-weight: 800; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 2px rgba(26,35,31,.12); }
-.mono-stack i + i { margin-left: -8px; }
-
-.date-col { width: 38px; flex: none; padding: 4px 0; border-radius: 9px; background: #F7F2E7; border: 1px solid #EAE2D2; text-align: center; line-height: 1.05; }
-.date-col em { display: block; font-style: normal; font-size: 9px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink3); text-transform: uppercase; }
-.date-col strong { display: block; font-family: Manrope, sans-serif; font-size: 14px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 1px; }
 
 .stat-dot { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; color: var(--ink3); flex: none; }
 .stat-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink4); }
 .stat-dot.ok { color: var(--green); }
 .stat-dot.ok::before { background: #2A7B57; }
 
-/* Editorial Timeline (Sheet 06) & Key-Figure Ledger (Sheet 35) */
-.timeline { display: flex; flex-direction: column; padding: 2px 0; }
-.tl-item { position: relative; display: grid; grid-template-columns: 32px 1fr; column-gap: 12px; padding-bottom: 15px; }
-.tl-item:last-child { padding-bottom: 2px; }
-.tl-item:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 28px; bottom: 2px; border-left: 1px dashed #D5CCB8; }
-.tl-num { width: 30px; height: 30px; border-radius: 50%; background: #FAF6ED; border: 1.5px solid #D7CEBC; display: flex; align-items: center; justify-content: center; font-family: Manrope, sans-serif; font-size: 11.5px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; z-index: 1; }
-.tl-body { padding-top: 2px; padding-bottom: 12px; border-bottom: 1px solid #F2EDE2; }
-.tl-item:last-child .tl-body { border-bottom: 0; padding-bottom: 0; }
-.tl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.tl-head b { font-size: 14px; font-weight: 700; color: var(--ink); }
-.tl-meta { font-size: 11px; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tl-body p { margin: 3px 0 0; font-size: 12.5px; font-weight: 500; color: var(--ink3); line-height: 1.44; }
+/* Illustrated Guide Steps (Sheet 06) & Key-Figure Ledger (Sheet 35) */
+.guide-list { display: flex; flex-direction: column; }
+.gl-item { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; }
+.gl-item + .gl-item { border-top: 1px solid #F2EDE2; }
+.gl-art { width: 44px; height: 44px; border-radius: 12px; background: #FAF6ED; border: 1px solid #EDE6D6; display: flex; align-items: center; justify-content: center; flex: none; margin-top: 1px; }
+.gl-art img { width: 33px; height: 33px; object-fit: contain; }
+.gl-body { flex: 1; min-width: 0; }
+.gl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.gl-head b { font-size: 14px; font-weight: 700; color: var(--ink); }
+.gl-meta { font-size: 11px; font-weight: 600; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gl-body p { margin: 3px 0 0; font-size: 12.5px; font-weight: 500; color: var(--ink3); line-height: 1.44; }
 
 .fact-ledger { border-top: 1px solid #EFEAE0; border-bottom: 1px solid #EFEAE0; }
 .fact-row { display: grid; grid-template-columns: 82px 1fr; column-gap: 12px; padding: 12px 0; align-items: start; }

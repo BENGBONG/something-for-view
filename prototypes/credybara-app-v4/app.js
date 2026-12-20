@@ -392,12 +392,14 @@
               <div class="pillars">
                 <span>$500 – $35,000</span><i></i><span>Direct US lenders</span><i></i><span>Free to compare</span>
               </div>
-              <button class="guide-rail" data-act="open-guide">
+              <button class="how-card" data-act="open-guide">
                 <span class="gh"><b>How it works</b><span>Guide <span class="ms">chevron_right</span></span></span>
-                <span class="rail-steps">
-                  <span class="rail-st"><span class="nd">01</span><small>Set plan</small></span>
-                  <span class="rail-st"><span class="nd">02</span><small>Compare APR</small></span>
-                  <span class="rail-st"><span class="nd">03</span><small>Sign direct</small></span>
+                <span class="how-cols">
+                  <span class="how-st"><span class="art"><img src="assets/how-1-plan.png" alt="" /></span><small>Set plan</small></span>
+                  <span class="how-sep">›</span>
+                  <span class="how-st"><span class="art"><img src="assets/how-2-compare.png" alt="" /></span><small>Compare APR</small></span>
+                  <span class="how-sep">›</span>
+                  <span class="how-st"><span class="art"><img src="assets/how-3-direct.png" alt="" /></span><small>Sign direct</small></span>
                 </span>
               </button>
               ${legalFooter()}
@@ -475,12 +477,12 @@
               </div>
               <div class="list-group">
                 <button class="list-row" data-go="36">
-                  <span class="mono-stack"><i style="background:var(--cedar)">C</i><i style="background:var(--lone)">L</i></span>
+                  <span class="art-tile"><img src="assets/icon-ledger-dossier.png" alt="" /></span>
                   <span class="grow"><b>Comparison breakdown</b><small>Full terms, APR & submitted summary</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
                 <button class="list-row" data-go="02">
-                  <span class="l-ic"><span class="ms">refresh</span></span>
+                  <span class="art-tile"><img src="assets/icon-refresh-compass.png" alt="" /></span>
                   <span class="grow"><b>Start a new loan check</b><small>Try a different amount or goal</small></span>
                   <span class="ms chev">chevron_right</span>
                 </button>
@@ -513,14 +515,14 @@
               <div class="sec-h"><span>Past activity</span><small>Saved 7+ days</small></div>
               <div class="list-group">
                 <button class="list-row" data-go="36">
-                  <span class="date-col"><em>Nov</em><strong>28</strong></span>
-                  <span class="grow"><b>$3,000 · Pay off cards</b><small>Cedar Lending · LoneStar (TX)</small></span>
+                  <span class="art-tile"><img src="assets/spot-cards.png" alt="" /></span>
+                  <span class="grow"><b>$3,000 · Pay off cards</b><small>Nov 28 · Cedar Lending, LoneStar (TX)</small></span>
                   <span class="stat-dot">Expired</span>
                   <span class="ms chev">chevron_right</span>
                 </button>
                 <button class="list-row" data-go="36">
-                  <span class="date-col"><em>Oct</em><strong>12</strong></span>
-                  <span class="grow"><b>$1,500 · Home & auto fix</b><small>Continued to Brightpath</small></span>
+                  <span class="art-tile"><img src="assets/spot-home.png" alt="" /></span>
+                  <span class="grow"><b>$1,500 · Home & auto fix</b><small>Oct 12 · Continued to Brightpath</small></span>
                   <span class="stat-dot ok">Visited</span>
                   <span class="ms chev">chevron_right</span>
                 </button>
@@ -546,32 +548,32 @@
                 </div>
                 <button class="icon-btn" data-act="close-guide" aria-label="Close"><span class="ms">close</span></button>
               </div>
-              <div class="timeline">
-                <div class="tl-item">
-                  <span class="tl-num">01</span>
-                  <div class="tl-body">
-                    <div class="tl-head"><b>Set your loan plan</b><span class="tl-meta">~60 sec</span></div>
+              <div class="guide-list">
+                <div class="gl-item">
+                  <span class="gl-art"><img src="assets/how-1-plan.png" alt="" /></span>
+                  <div class="gl-body">
+                    <div class="gl-head"><b>Set your loan plan</b><span class="gl-meta">~60 sec</span></div>
                     <p>Pick your goal, loan amount, repayment priority, and self-reported credit tier.</p>
                   </div>
                 </div>
-                <div class="tl-item">
-                  <span class="tl-num">02</span>
-                  <div class="tl-body">
-                    <div class="tl-head"><b>Compare examples side by side</b><span class="tl-meta">Upfront APR</span></div>
+                <div class="gl-item">
+                  <span class="gl-art"><img src="assets/how-2-compare.png" alt="" /></span>
+                  <div class="gl-body">
+                    <div class="gl-head"><b>Compare examples side by side</b><span class="gl-meta">Upfront APR</span></div>
                     <p>Review estimated monthly payments, APR, and total repayment before choosing lenders.</p>
                   </div>
                 </div>
-                <div class="tl-item">
-                  <span class="tl-num">03</span>
-                  <div class="tl-body">
-                    <div class="tl-head"><b>Soft check with chosen lenders</b><span class="tl-meta">0 score impact</span></div>
+                <div class="gl-item">
+                  <span class="gl-art"><img src="assets/how-soft-shield.png" alt="" /></span>
+                  <div class="gl-body">
+                    <div class="gl-head"><b>Soft check with chosen lenders</b><span class="gl-meta">0 score impact</span></div>
                     <p>Check real prequalified offers across direct US lenders without hurting your score.</p>
                   </div>
                 </div>
-                <div class="tl-item">
-                  <span class="tl-num">04</span>
-                  <div class="tl-body">
-                    <div class="tl-head"><b>Finish on the lender's site</b><span class="tl-meta">No obligation</span></div>
+                <div class="gl-item">
+                  <span class="gl-art"><img src="assets/how-3-direct.png" alt="" /></span>
+                  <div class="gl-body">
+                    <div class="gl-head"><b>Finish on the lender's site</b><span class="gl-meta">No obligation</span></div>
                     <p>Inspect final federal TILA disclosures and sign only if an offer fits your budget.</p>
                   </div>
                 </div>
@@ -1418,7 +1420,7 @@
               </div>
               <div class="list-group">
                 <button class="list-row" data-go="36">
-                  <span class="mono-stack"><i style="background:var(--cedar)">C</i><i style="background:var(--lone)">L</i></span>
+                  <span class="art-tile"><img src="assets/icon-ledger-dossier.png" alt="" /></span>
                   <span class="grow"><b>$3,000 · Pay off cards</b><small>2 accepted offers · 6 days left</small></span>
                   <span class="stat-dot ok">Active</span>
                   <span class="ms chev">chevron_right</span>
@@ -1722,7 +1724,7 @@
             <div class="handle"></div>
             <div style="padding:14px 20px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
               <div class="row">
-                <img src="assets/v3-score-gauge.png" alt="" style="width:28px;height:28px;object-fit:contain" />
+                <img src="assets/how-soft-shield.png" alt="" style="width:36px;height:36px;object-fit:contain" />
                 <div class="grow">
                   <div class="t15" style="font-size:18px;font-family:Manrope,sans-serif;font-weight:800">Your credit score stays intact</div>
                   <div class="t12" style="margin-top:2px">Soft check & marketplace disclosures</div>
