@@ -48,7 +48,7 @@ body.mobile .dir-fab { display: block; }
 .app { position: relative; width: 390px; height: var(--h); background: var(--bg); overflow: hidden; }
 .scr { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
 .scr.white { background: #fff; }
-.statusbar { height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 26px; font-size: 13.5px; font-weight: 600; }
+.statusbar { width: 100%; height: 38px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 22px 0 26px; font-size: 13.5px; font-weight: 600; }
 .statusbar .ms { font-size: 16px; font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20; }
 .gesture { height: 16px; flex: none; display: flex; align-items: center; justify-content: center; }
 .gesture i { width: 108px; height: 4px; border-radius: 2px; background: rgba(26,35,31,.82); }
@@ -109,12 +109,17 @@ body.mobile .dir-fab { display: block; }
 /* ---------- Tactile Trays, Cards & Home 2x2 Grid ---------- */
 .tray { background: var(--bg2); border: 1px solid #EAE2D3; border-radius: 18px; padding: 6px; display: flex; flex-direction: column; gap: 6px; }
 .pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-.pcard { position: relative; overflow: hidden; height: 112px; border-radius: 14px; background: #fff; border: 1px solid #E8E1D2; padding: 11px 10px 10px 11px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; box-shadow: 0 2px 5px -2px rgba(26,35,31,.05); transition: transform .12s, border-color .12s; }
+.pcard { position: relative; overflow: hidden; height: 106px; border-radius: 14px; background: #fff; border: 1px solid #E8E1D2; padding: 10px 10px 10px 11px; display: flex; flex-direction: column; justify-content: space-between; text-align: left; box-shadow: 0 2px 5px -2px rgba(26,35,31,.05); transition: transform .12s, border-color .12s; }
 .pcard:active { transform: scale(.985); background: var(--mint); border-color: var(--green); }
 .pcard .pt { font-size: 14px; font-weight: 700; line-height: 1.22; color: var(--ink); max-width: 96px; z-index: 1; }
 .pcard .pr { align-self: flex-start; padding: 3px 7px; border-radius: 999px; background: var(--bg2); font-size: 11px; font-weight: 600; color: var(--ink2); z-index: 1; font-variant-numeric: tabular-nums; }
-.pcard .parch { position: absolute; right: -8px; bottom: -8px; width: 68px; height: 68px; border-radius: 34px 0 14px 0; background: #F6F1E6; pointer-events: none; }
-.pcard img { position: absolute; right: 5px; bottom: 5px; width: 52px; height: 52px; object-fit: contain; z-index: 1; pointer-events: none; }
+.pcard .parch { position: absolute; right: -8px; bottom: -8px; width: 66px; height: 66px; border-radius: 33px 0 14px 0; background: #F6F1E6; pointer-events: none; }
+.pcard img { position: absolute; right: 5px; bottom: 5px; width: 50px; height: 50px; object-fit: contain; z-index: 1; pointer-events: none; }
+.more-purp { padding: 4px 4px 2px; display: flex; flex-direction: column; gap: 6px; }
+.more-purp .mlab { font-size: 11.5px; font-weight: 600; color: var(--ink3); padding-left: 2px; }
+.more-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.more-tag { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px; background: #fff; border: 1px solid #E4DCCB; font-size: 12px; font-weight: 600; color: var(--ink2); transition: background .12s, border-color .12s, color .12s; }
+.more-tag:active, .more-tag:hover { background: var(--mint); border-color: var(--green); color: var(--gink); }
 
 .guide-bar { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); text-align: left; box-shadow: 0 2px 5px -2px rgba(26,35,31,.04); }
 .guide-bar:active { background: var(--bg2); }

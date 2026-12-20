@@ -12,6 +12,14 @@
     { id: 'bills', label: 'Everyday bills', range: '$300 – $3k', img: 'assets/spot-bills.png', def: 1200 },
   ];
 
+  const MORE_PURPOSES = [
+    { id: 'medical', label: 'Medical', def: 2000 },
+    { id: 'purchase', label: 'Major purchase', def: 4000 },
+    { id: 'moving', label: 'Moving', def: 2500 },
+    { id: 'wedding', label: 'Wedding', def: 5000 },
+    { id: 'other', label: 'Other', def: 2000 },
+  ];
+
   const PRIORITIES = [
     { id: 'lowest_total', label: 'Lowest total cost', desc: 'Pay less interest and fees overall', img: 'assets/prio-1-total.png' },
     { id: 'lowest_monthly', label: 'Lowest monthly payment', desc: 'Keep each monthly bill smaller', img: 'assets/prio-2-monthly.png' },
@@ -373,6 +381,13 @@
                       <span class="parch"></span>
                       <img src="${p.img}" alt="" />
                     </button>`).join('')}
+                </div>
+                <div class="more-purp">
+                  <div class="mlab">More purposes</div>
+                  <div class="more-tags">
+                    ${MORE_PURPOSES.map((m) => `
+                      <button class="more-tag" data-act="pick-purpose" data-val="${esc(m.label)}" data-def="${m.def}">${esc(m.label)}</button>`).join('')}
+                  </div>
                 </div>
               </div>
               <div class="pillars">
@@ -1925,7 +1940,7 @@
   }
 
   /* ---------- Event Delegation ---------- */
-  app.addEventListener('click', (e) => {
+  app?.addEventListener('click', (e) => {
     const actEl = e.target.closest('[data-act]');
     if (actEl) {
       const a = actEl.dataset.act;
@@ -2168,11 +2183,35 @@
       app.style.height = '844px';
     }
   }
-  window.addEventListener('resize', fit);
-  window.addEventListener('hashchange', () => {
-    const m = location.hash.match(/s=(\d{2})/);
-    if (m && m[1] !== S.s) go(m[1], { noHash: true, dirJump: true });
-  });
+  if (!window.CREDYBARA_OVERVIEW_MODE) {
+    window.addEventListener('resize', fit);
+    window.addEventListener('hashchange', () => {
+      const m = location.hash.match(/s=(\d{2})/);
+      if (m && m[1] !== S.s) go(m[1], { noHash: true, dirJump: true });
+    });
+  }
+
+  function applyAssetPrefix(html) {
+    const pref = window.CREDYBARA_ASSET_PREFIX || '';
+    return pref ? html.replace(/src="assets\//g, 'src="' + pref + 'assets/') : html;
+  }
+
+  if (window.CREDYBARA_OVERVIEW_MODE) {
+    window.CredybaraV4 = {
+      GROUPS,
+      renderScreenForOverview(id) {
+        S = DEFAULT_STATE();
+        S.s = id;
+        S.dirJump = true;
+        S.guideBg = '02';
+        S.discBg = '02';
+        S.prevBg = '04';
+        S.bioSheetOpen = true;
+        return applyAssetPrefix(renderScreen(id));
+      },
+    };
+    return;
+  }
 
   fit();
   const initM = location.hash.match(/s=(\d{2})/);

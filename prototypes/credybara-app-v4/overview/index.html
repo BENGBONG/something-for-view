@@ -3,107 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Credybara 安卓原型 V4 · 36 页全景（初版无 AI · 纯流程适配）</title>
+  <title>Credybara 安卓原型 V4 · 36 页 DOM 全景（可逐元素点选批注）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..700,0..1,0&icon_names=add,arrow_back,arrow_drop_down,arrow_forward,arrow_upward,battery_full,check,check_circle,chevron_right,close,description,error,fingerprint,help,home,hourglass_top,info,lock,mail,more_vert,no_photography,notifications,open_in_new,percent,person,privacy_tip,receipt_long,refresh,remove,schedule,shield,signal_cellular_4_bar,trending_down,verified,verified_user,visibility,visibility_off,wifi&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../app.css?v=v4-20261220a" />
   <style>
-    :root { --bg: #F4EFE4; --card: #FBF7EF; --ink: #1A231F; --ink2: #48534E; --ink3: #6E7873; --green: #1F4D3A; --line: #E3DBC9; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "PingFang SC", sans-serif; -webkit-font-smoothing: antialiased; }
-    header { position: sticky; top: 0; z-index: 20; background: rgba(251,247,239,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    header h1 { margin: 0; font-size: 17px; font-weight: 800; color: var(--green); }
-    header p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink3); }
-    .actions { display: flex; gap: 10px; align-items: center; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: var(--green); color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
-    .btn.sec { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    main { max-width: 1520px; margin: 0 auto; padding: 24px 28px 64px; }
-    section { margin-bottom: 36px; }
-    h2 { font-size: 15px; font-weight: 700; margin: 0 0 14px; color: var(--ink); display: flex; align-items: center; gap: 8px; }
-    h2 span { font-size: 12px; font-weight: 600; color: var(--ink3); }
-    .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-    @media (max-width: 1120px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-    figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 12px; display: flex; flex-direction: column; gap: 10px; transition: transform .14s, box-shadow .14s; }
-    figure:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -16px rgba(26,35,31,.25); }
-    figure a { display: block; text-decoration: none; color: inherit; }
-    figure img { display: block; width: 100%; aspect-ratio: 390 / 844; object-fit: cover; border-radius: 18px; box-shadow: 0 8px 20px -12px rgba(26,35,31,.24), 0 0 0 1px rgba(26,35,31,.06); background: #FBF7EF; }
-    figcaption { font-size: 12.5px; font-weight: 600; color: var(--ink2); display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
-    figcaption b { color: var(--green); font-variant-numeric: tabular-nums; margin-right: 6px; }
+    html, body.overview { height: auto; overflow-x: hidden; overflow-y: auto; background: #EDE7DA; }
+    body.overview .scrim, body.overview .sheet, body.overview .fade-in { animation: none !important; }
+    .ov-header { position: sticky; top: 0; z-index: 40; background: rgba(251,247,239,.95); backdrop-filter: blur(10px); border-bottom: 1px solid #E3DBC9; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .ov-header h1 { margin: 0; font-size: 16.5px; font-weight: 800; color: #1F4D3A; font-family: "Manrope", "PingFang SC", sans-serif; }
+    .ov-header p { margin: 3px 0 0; font-size: 12.5px; color: #6E7873; }
+    .ov-actions { display: flex; gap: 10px; align-items: center; }
+    .ov-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; background: #1F4D3A; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .ov-main { max-width: 1560px; margin: 0 auto; padding: 22px 28px 64px; }
+    .ov-sec { margin-bottom: 34px; }
+    .ov-sec > h2 { font-size: 15px; font-weight: 700; margin: 0 0 14px; color: #1A231F; display: flex; align-items: center; gap: 8px; }
+    .ov-sec > h2 span { font-size: 12px; font-weight: 600; color: #6E7873; }
+    .ov-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 1180px) { .ov-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .ov-grid { grid-template-columns: 1fr; } }
+    .board-card { background: #FBF7EF; border: 1px solid #E3DBC9; border-radius: 22px; padding: 10px 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+    .board-cap { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 4px 0; }
+    .board-cap .ttl { font-size: 12.5px; font-weight: 700; color: #2A3530; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .board-cap .ttl b { color: #1F4D3A; margin-right: 6px; font-variant-numeric: tabular-nums; }
+    .board-cap .try-link { flex: none; font-size: 11.5px; font-weight: 600; color: #1F4D3A; text-decoration: none; padding: 3px 8px; border-radius: 999px; background: #E6F4EC; }
+    .board-cap .try-link:hover { background: #D8EDE1; }
+    .phone-slot { position: relative; width: 100%; overflow: hidden; border-radius: 28px; box-shadow: 0 10px 26px -14px rgba(26,35,31,.26), 0 0 0 1px rgba(26,35,31,.08); background: #FBF7EF; }
+    .phone-slot > .app { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: top left; border-radius: 36px; }
   </style>
 </head>
-<body>
-  <header>
+<body class="overview">
+  <header class="ov-header">
     <div>
-      <h1>Credybara 安卓原型 V4 · 36 页全景总览（初版零 AI · Web 流程全量适配）</h1>
-      <p>完全剥离 AI 输入与多轮问答，100% 承接 Web 端比价、邮箱纠错、三段式资料、软查询与德州补件流程；保留拟对话骨架，便于二期同步接入 AI</p>
+      <h1>Credybara 安卓原型 V4 · 36 页全景（真实 DOM · 一排 4 页）</h1>
+      <p>零 AI · 100% 承接 Web 端流程（已补齐首页 More purposes 次级用途）；每一页均为真实 HTML 组件，可直接点选单个按钮/气泡/卡片批注</p>
     </div>
-    <div class="actions">
-      <a class="btn" href="../#s=02">进入可交互原型 V4 ↗</a>
+    <div class="ov-actions">
+      <a class="ov-btn" href="../#s=02">进入可交互原型 V4 ↗</a>
     </div>
   </header>
-  <main id="root"></main>
+  <main class="ov-main" id="cb-canvas-stage"></main>
   <script>
-    const GROUPS = [
-      { title: '1 · 启动与首页四态 & 流程指南', sub: '01–06', items: [
-        ['01', '启动页 · 持盾徽章', 'dvLd9.png'],
-        ['02', '首页 · 新用户探索', 'BeLxx.png'],
-        ['03', '首页 · 草稿续填', 'xEz8n.png'],
-        ['04', '首页 · 报价生效', 'nsczq.png'],
-        ['05', '首页 · 报价已过期', 'MMYwr.png'],
-        ['06', '流程指南 · How it works', 'O7dfGY.png'],
-      ]},
-      { title: '2 · 核心比价流程（Step 1–4）', sub: '07–11', items: [
-        ['07', 'Step 1 · 选金额', 'LiUHW.png'],
-        ['08', 'Step 2 · 还款偏好（点选即走）', 'sBZFQ.png'],
-        ['09', 'Step 3 · 自评信用（点选即走）', 'U4zIm.png'],
-        ['10', 'Step 3b · 接收比价副本邮箱', 'brY4j.png'],
-        ['11', 'Step 4 · 示例比价与多选', 'gWvfJ.png'],
-      ]},
-      { title: '3 · 三段式资料与软查询授权（Step 5）', sub: '12–16', items: [
-        ['12', 'Step 5 (1/3) · 基本信息', 'NQUk7.png'],
-        ['13', 'Step 5 (2/3) · 手机与住址', 'uZdjQ.png'],
-        ['14', 'Step 5 (3/3) · 收入信息', 'XFaBA.png'],
-        ['15', 'Step 5 · 核对与 SSN 授权', 'P6oeEi.png'],
-        ['16', '协议弹窗 · FCRA 与 E-Sign', 'zb8Gg.png'],
-      ]},
-      { title: '4 · 预审、德州补件、承接与兜底（Step 6）', sub: '17–23', items: [
-        ['17', 'Step 6 · 预审轮询等待', 't2mtm.png'],
-        ['18', 'Step 6 · 预审结果多选', 'XZSAS.png'],
-        ['19', 'Step 6 · 德州直连补件', 'wAw8o.png'],
-        ['20', 'Step 6 · 投递结果与 5s 跳转', 'xnuDb.png'],
-        ['21', '机构承接 · Chrome Custom Tab', 'vNqbq.png'],
-        ['22', '兜底 A · 合作贷超推荐', 'id2SN.png'],
-        ['23', '兜底 B · 全拒无贷超自救', 'XXM36.png'],
-      ]},
-      { title: '5 · 账户与生物识别', sub: '24–31', items: [
-        ['24', '账户 · 未登录访客', 'U8dL4.png'],
-        ['25', '账户 · 已登录', 'c0Jho8.png'],
-        ['26', '注册 · 发送验证码前', 'Z3Mkr.png'],
-        ['27', '注册 · 验证码倒计时（42s）', 'r31GC.png'],
-        ['28', '注册 · 重发验证码（无框）', 'kW10n.png'],
-        ['29', '开启指纹与面容', 'NnSgU.png'],
-        ['30', '登录 · BiometricPrompt', 'ZnkiA.png'],
-        ['31', '找回密码 · 邮件已发送', 'uKDwX.png'],
-      ]},
-      { title: '6 · 异常、披露抽屉与历史明细', sub: '32–36', items: [
-        ['32', '异常 · 连接超时', 'vi9M8.png'],
-        ['33', '异常 · 预审无匹配', 'kaP4f.png'],
-        ['34', '异常 · 表单校验报错', 'huzyB.png'],
-        ['35', '弹窗 · 软查询 0 扣分披露', 'wjxHv.png'],
-        ['36', '历史比价详情 · Saved Offers', 'dPQsI.png'],
-      ]},
-    ];
-    document.getElementById('root').innerHTML = GROUPS.map(g => `
-      <section>
-        <h2>${g.title} <span>${g.sub}</span></h2>
-        <div class="grid">
-          ${g.items.map(([id, label, file]) => `
-            <figure>
-              <a href="../#s=${id}" target="_blank">
-                <img src="screens/${file}" alt="${id} ${label}" loading="lazy" />
-              </a>
-              <figcaption><span><b>${id}</b>${label}</span></figcaption>
-            </figure>`).join('')}
-        </div>
-      </section>`).join('');
+    window.CREDYBARA_OVERVIEW_MODE = true;
+    window.CREDYBARA_ASSET_PREFIX = '../';
+    window.CREDYBARA_APP_URL = '../';
+  </script>
+  <script src="../app.js?v=v4-20261220a"></script>
+  <script>
+    (function () {
+      const api = window.CredybaraV4;
+      const stage = document.getElementById('cb-canvas-stage');
+      const appUrl = window.CREDYBARA_APP_URL || 'app/index.html';
+      stage.innerHTML = api.GROUPS.map(g => `
+        <section class="ov-sec">
+          <h2>${g.name} <span>${g.items[0][0]}–${g.items[g.items.length - 1][0]}</span></h2>
+          <div class="ov-grid">
+            ${g.items.map(([id, label]) => `
+              <article class="board-card" data-screen="${id}">
+                <div class="board-cap">
+                  <span class="ttl"><b>${id}</b>${label}</span>
+                  <a class="try-link" href="${appUrl}#s=${id}" target="_blank">交互 ↗</a>
+                </div>
+                <div class="phone-slot">
+                  <div class="app">${api.renderScreenForOverview(id)}</div>
+                </div>
+              </article>`).join('')}
+          </div>
+        </section>`).join('');
+
+      function fitBoards() {
+        document.querySelectorAll('.phone-slot').forEach(slot => {
+          const w = slot.clientWidth;
+          if (!w) return;
+          const s = w / 390;
+          slot.style.height = Math.round(844 * s) + 'px';
+          const appEl = slot.firstElementChild;
+          if (appEl) appEl.style.transform = `scale(${s.toFixed(4)})`;
+        });
+      }
+      window.addEventListener('resize', fitBoards);
+      fitBoards();
+      requestAnimationFrame(fitBoards);
+    })();
   </script>
 </body>
 </html>
