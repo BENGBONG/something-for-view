@@ -121,15 +121,15 @@ body.mobile .dir-fab { display: block; }
 .more-tag { display: inline-flex; align-items: center; height: 30px; padding: 0 11px; border-radius: 999px; background: #fff; border: 1px solid #E4DCCB; font-size: 12px; font-weight: 600; color: var(--ink2); transition: background .12s, border-color .12s, color .12s; }
 .more-tag:active, .more-tag:hover { background: var(--mint); border-color: var(--green); color: var(--gink); }
 
-.how-card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 11px 12px 12px; border-radius: 16px; background: #fff; border: 1px solid #E6DFCE; text-align: left; box-shadow: 0 2px 6px -2px rgba(26,35,31,.045); transition: border-color .12s, background .12s; }
-.how-card:active { background: #FAF6ED; border-color: var(--field); }
+.how-card { display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 11px 12px 12px; border-radius: 16px; background: var(--bg2); border: 1px solid #EAE2D3; text-align: left; transition: border-color .12s, background .12s; }
+.how-card:active { background: var(--bg3); border-color: var(--field); }
 .how-card .gh { display: flex; align-items: center; justify-content: space-between; padding: 0 2px; }
 .how-card .gh b { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
 .how-card .gh span { display: inline-flex; align-items: center; gap: 1px; font-size: 12px; font-weight: 600; color: var(--green); }
 .how-card .gh .ms { font-size: 16px; }
 .how-cols { display: grid; grid-template-columns: 1fr 12px 1fr 12px 1fr; align-items: center; gap: 2px; }
 .how-st { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
-.how-st .art { width: 46px; height: 46px; border-radius: 13px; background: #FAF6ED; border: 1px solid #EDE6D6; display: flex; align-items: center; justify-content: center; }
+.how-st .art { width: 46px; height: 46px; border-radius: 13px; background: #FFFDF9; border: 1px solid #E8E0CE; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(26,35,31,.04); }
 .how-st .art img { width: 34px; height: 34px; object-fit: contain; }
 .how-st small { font-size: 11.5px; font-weight: 600; color: var(--ink2); line-height: 1.2; }
 .how-sep { text-align: center; color: #C5BCA8; font-size: 13px; font-weight: 700; margin-top: -16px; }
