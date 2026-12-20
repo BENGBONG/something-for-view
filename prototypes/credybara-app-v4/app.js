@@ -14,9 +14,8 @@
 
   const MORE_PURPOSES = [
     { id: 'medical', label: 'Medical', def: 2000 },
-    { id: 'purchase', label: 'Major purchase', def: 4000 },
+    { id: 'purchase', label: 'Major purchase', def: 4000, wide: true },
     { id: 'moving', label: 'Moving', def: 2500 },
-    { id: 'wedding', label: 'Wedding', def: 5000 },
     { id: 'other', label: 'Other', def: 2000 },
   ];
 
@@ -369,9 +368,9 @@
           <div class="scr">
             ${statusBar()}
             ${homeAppBar()}
-            <main class="chat home">
-              ${baraMsg(`Hi, I'm Bara. Compare direct US lenders in 2 minutes.<span class="sub-q">What do you need a loan for?</span>`, { label: true })}
-              <div class="tray">
+            <main class="chat home" style="gap:11px">
+              ${baraMsg(`Hi, I'm Bara. Compare direct US lenders in 2 minutes.<span class="sub-q">What do you need a loan for?</span>`)}
+              <div class="home-purp">
                 <div class="pgrid">
                   ${PURPOSES.map((p) => `
                     <button class="pcard" data-act="pick-purpose" data-val="${esc(p.label)}" data-def="${p.def}">
@@ -382,24 +381,21 @@
                     </button>`).join('')}
                 </div>
                 <div class="more-purp">
-                  <div class="mlab">More purposes</div>
+                  <div class="more-head"><span>More purposes</span><span>$500 – $35,000 · Free</span></div>
                   <div class="more-tags">
                     ${MORE_PURPOSES.map((m) => `
-                      <button class="more-tag" data-act="pick-purpose" data-val="${esc(m.label)}" data-def="${m.def}">${esc(m.label)}</button>`).join('')}
+                      <button class="more-tag ${m.wide ? 'wide' : ''}" data-act="pick-purpose" data-val="${esc(m.label)}" data-def="${m.def}">${esc(m.label)}</button>`).join('')}
                   </div>
                 </div>
               </div>
-              <div class="pillars">
-                <span>$500 – $35,000</span><i></i><span>Direct US lenders</span><i></i><span>Free to compare</span>
-              </div>
-              <button class="how-card" data-act="open-guide">
-                <span class="gh"><b>How it works</b><span>Guide <span class="ms">chevron_right</span></span></span>
+              <button class="how-band" data-act="open-guide">
+                <span class="gh"><b>How it works</b><span>Full guide <span class="ms">chevron_right</span></span></span>
                 <span class="how-cols">
-                  <span class="how-st"><span class="art"><img src="assets/how-1-plan.png" alt="" /></span><small>Set plan</small></span>
+                  <span class="how-st"><img src="assets/how-1-plan.png" alt="" /><small>Set plan</small></span>
                   <span class="how-sep">›</span>
-                  <span class="how-st"><span class="art"><img src="assets/how-2-compare.png" alt="" /></span><small>Compare APR</small></span>
+                  <span class="how-st"><img src="assets/how-2-compare.png" alt="" /><small>Compare APR</small></span>
                   <span class="how-sep">›</span>
-                  <span class="how-st"><span class="art"><img src="assets/how-3-direct.png" alt="" /></span><small>Sign direct</small></span>
+                  <span class="how-st"><img src="assets/how-3-direct.png" alt="" /><small>Sign direct</small></span>
                 </span>
               </button>
               ${legalFooter()}
